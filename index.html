@@ -105,6 +105,7 @@ document.getElementById('city').value=city;
 document.getElementById('city').scrollIntoView({behavior:'smooth',block:'center'});
 }
 
+function 
 function searchHotels(){
 const city=document.getElementById('city').value;
 const arrival=document.getElementById('arrival').value;
@@ -113,28 +114,50 @@ const guests=document.getElementById('guests').value;
 const results=document.getElementById('results');
 
 if(!city){
-alert('من فضلك اختر وجهتك السياحية');
+alert('من فضلك اختر وجهتك');
 return;
 }
-if(!arrival||!departure){
-alert('من فضلك اختر تاريخ الوصول والمغادرة');
+
+if(!arrival || !departure){
+alert('اختر تاريخ الوصول والمغادرة');
 return;
 }
+
 if(departure<=arrival){
-alert('تاريخ المغادرة يجب أن يكون بعد تاريخ الوصول');
+alert('تاريخ المغادرة يجب أن يكون بعد الوصول');
 return;
 }
 
 results.style.display='block';
-results.innerHTML=
-'<h3>تفاصيل بحثك</h3>'+
-'الوجهة: '+city+'<br>'+
-'الوصول: '+arrival+'<br>'+
-'المغادرة: '+departure+'<br>'+
-'عدد الضيوف: '+guests+
-'<p>تم تسجيل بيانات البحث بنجاح. سيتم ربط البحث بقائمة الفنادق المتاحة عند إضافة مصدر بيانات الحجز.</p>';
+
+results.innerHTML=`
+<h3>نتائج البحث في ${city}</h3>
+<p>تاريخ الوصول: ${arrival}</p>
+<p>تاريخ المغادرة: ${departure}</p>
+<p>عدد الضيوف: ${guests}</p>
+
+<hr>
+
+<div style="padding:15px;background:#f5f7fa;border-radius:10px;margin:12px 0">
+<h3>🏨 فندق تجريبي رقم 1</h3>
+<p>نتيجة تجريبية في ${city}</p>
+<p>تفاصيل الفندق والأسعار ستضاف لاحقاً.</p>
+</div>
+
+<div style="padding:15px;background:#f5f7fa;border-radius:10px;margin:12px 0">
+<h3>🏨 فندق تجريبي رقم 2</h3>
+<p>نتيجة تجريبية في ${city}</p>
+<p>تفاصيل الفندق والأسعار ستضاف لاحقاً.</p>
+</div>
+
+<p style="color:#a36e20">
+هذه نتائج تجريبية وليست فنادق متاحة للحجز الفعلي.
+</p>
+`;
+
 results.scrollIntoView({behavior:'smooth'});
 }
+
 </script>
 </body>
 </html>
