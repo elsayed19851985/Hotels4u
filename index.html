@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotels4u | احجز إقامتك</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fa;color:#172b40}
+header{background:#102d46;color:white;padding:22px 6%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:bold;color:#e5bd72}
+header a{color:white;text-decoration:none}
+.hero{padding:65px 6%;text-align:center;background:linear-gradient(120deg,#102d46,#28536d);color:white}
+.hero h1{font-size:36px}
+.hero p{font-size:18px}
+.search{background:white;color:#172b40;max-width:850px;margin:30px auto 0;padding:20px;border-radius:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+input,button{padding:14px;border:1px solid #ddd;border-radius:8px;font-size:15px}
+button{background:#c99d54;color:white;border:0;font-weight:bold;cursor:pointer}
+section{padding:35px 6%}
+.hotels{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.card{background:white;border-radius:14px;overflow:hidden;box-shadow:0 3px 12px #0001}
+.card img{width:100%;height:170px;object-fit:cover}
+.card div{padding:16px}
+.price{color:#b18439;font-weight:bold}
+footer{text-align:center;background:#102d46;color:white;padding:25px}
+@media(max-width:600px){
+.hero h1{font-size:27px}
+.search{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">Hotels4u</div>
+<a href="#hotels">الفنادق</a>
+</header>
+<div class="hero">
+<h1>اكتشف إقامتك المثالية</h1>
+<p>أفضل الفنادق والمنتجعات في مكان واحد</p>
+<div class="search">
+<input id="city" placeholder="المدينة أو الوجهة">
+<input id="arrival" type="date" aria-label="تاريخ الوصول">
+<input id="guests" type="number" min="1" value="2" placeholder="عدد الضيوف">
+<button onclick="searchHotels()">ابحث عن فندق</button>
+</div>
+</div>
+<section id="hotels">
+<h2>اكتشف وجهتك القادمة</h2>
+<div class="hotels">
+<div class="card">
+<img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=700" alt="فندق">
+<div><h3>فنادق فاخرة</h3><p>استمتع بإقامة مميزة.</p><p class="price">اكتشف أفضل العروض</p></div>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=700" alt="منتجع">
+<div><h3>منتجعات سياحية</h3><p>استمتع بالراحة والاستجمام.</p><p class="price">اكتشف أفضل العروض</p></div>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=700" alt="غرفة فندقية">
+<div><h3>إقامة مميزة</h3><p>اختر الإقامة المناسبة لك.</p><p class="price">اكتشف أفضل العروض</p></div>
+</div>
+</div>
+</section>
+<footer>
+<p>Hotels4u © 2026</p>
+<p>رحلتك تبدأ من هنا</p>
+</footer>
+<script>
+function searchHotels(){
+const city=document.getElementById('city').value;
+if(!city){alert('من فضلك اكتب وجهتك أولاً');return;}
+alert('قريباً ستظهر لك الفنادق المتاحة في: '+city);
+}
+</script>
+</body>
+</html>
