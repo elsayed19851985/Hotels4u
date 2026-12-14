@@ -1,158 +1,216 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hotels4u | احجز إقامتك</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f5f7fa;color:#172b40}
-header{background:#102d46;color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:27px;font-weight:bold;color:#e5bd72}
-header a{color:white;text-decoration:none}
-.hero{padding:65px 6% 85px;text-align:center;background:linear-gradient(120deg,#102d46,#28536d);color:white}
-.hero h1{font-size:34px}
-.hero p{font-size:18px;line-height:1.8}
-.search{background:white;color:#172b40;max-width:850px;margin:30px auto 0;padding:22px;border-radius:16px;display:grid;grid-template-columns:1fr 1fr;gap:13px}
-input,select,button{width:100%;padding:15px;border:1px solid #ddd;border-radius:9px;font-size:15px;background:white}
-button{background:#c99d54;color:white;border:0;font-weight:bold;cursor:pointer}
-.search button{grid-column:1/-1}
-section{padding:35px 6%}
-h2{font-size:27px}
-.destinations{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px}
-.destination{background:white;border:1px solid #e5e8ed;padding:18px 10px;text-align:center;border-radius:12px;font-weight:bold;cursor:pointer}
-.destination:active{background:#f5ead5}
-.note{background:#fff8e9;border-right:4px solid #c99d54;padding:15px;border-radius:8px;line-height:1.8}
-.results{display:none;background:white;margin-top:18px;padding:18px;border-radius:12px;line-height:2}
-footer{text-align:center;background:#102d46;color:white;padding:25px;margin-top:30px}
-@media(max-width:500px){
-.hero h1{font-size:27px}
-.search{grid-template-columns:1fr}
-.search button{grid-column:auto}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102d46">
+  <title>Hotels4u | احجز إقامتك</title>
+  <style>
+    *{box-sizing:border-box}
+    :root{--navy:#102d46;--blue:#173f60;--gold:#c99d54;--ink:#172b3a;--muted:#647586;--paper:#f4f7fa}
+    body{margin:0;font-family:Arial,Tahoma,sans-serif;background:var(--paper);color:var(--ink);line-height:1.7}
+    header{background:var(--navy);color:#fff;padding:16px 6%;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+    .logo{font-size:26px;font-weight:800;letter-spacing:.3px}
+    header a{color:#fff;text-decoration:none;font-weight:700}
+    .hero{padding:58px 6% 64px;text-align:center;color:#fff;background:linear-gradient(135deg,#102d46,#1d5274)}
+    .hero h1{font-size:clamp(27px,5vw,42px);margin:0 0 8px}
+    .hero p{font-size:17px;margin:0 auto 26px;max-width:680px;color:#e3edf5}
+    .search{max-width:980px;margin:0 auto;background:#fff;color:var(--ink);padding:18px;border-radius:16px;display:grid;grid-template-columns:1.2fr 1fr 1fr .8fr auto;gap:12px;box-shadow:0 12px 35px #061b2c55;text-align:right}
+    label{display:block;font-size:13px;color:var(--muted);font-weight:700;margin:0 0 5px}
+    input,select,button{font:inherit}
+    input,select{width:100%;min-width:0;padding:12px;border:1px solid #d7e0e8;border-radius:9px;background:#fff;color:var(--ink);outline:none}
+    input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #c99d5422}
+    .search button{align-self:end;background:var(--gold);color:#fff;border:0;border-radius:9px;padding:12px 20px;font-weight:800;cursor:pointer;white-space:nowrap}
+    button:hover{filter:brightness(.96)}
+    main{max-width:1150px;margin:auto;padding:34px 6%}
+    section{margin:0 0 34px}
+    h2{font-size:25px;margin:0 0 14px;color:var(--navy)}
+    .intro{color:var(--muted);margin-top:-8px}
+    .destinations{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .destination{background:#fff;border:1px solid #e1e8ee;border-radius:12px;padding:18px;text-align:right;cursor:pointer;transition:.15s}
+    .destination:hover,.destination.active{border-color:var(--gold);background:#fffaf1;transform:translateY(-2px)}
+    .destination strong{display:block;font-size:18px;color:var(--navy)}
+    .destination span{font-size:13px;color:var(--muted)}
+    .note{background:#fff8e9;border-right:4px solid var(--gold);padding:18px;border-radius:10px}
+    .results{display:none;background:#fff;border:1px solid #e1e8ee;border-radius:14px;padding:20px;margin-top:22px}
+    .results h3{margin:0 0 10px;color:var(--navy)}
+    .result-meta{color:var(--muted);font-size:14px;margin:0 0 18px}
+    .hotel-list{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .hotel{border:1px solid #e3e9ef;border-radius:11px;padding:16px;background:#fbfcfd}
+    .hotel h4{margin:0 0 6px;color:var(--navy);font-size:18px}
+    .hotel p{margin:4px 0;color:#526575}
+    .tag{display:inline-block;background:#edf3f7;color:#31536c;border-radius:20px;padding:3px 9px;font-size:12px;margin-top:8px}
+    .warning{margin-top:16px;color:#9a4a20;background:#fff2eb;padding:12px;border-radius:8px;font-size:14px}
+    .error{display:none;color:#a32929;background:#fff0f0;padding:10px 12px;border-radius:8px;margin-top:12px}
+    footer{text-align:center;background:var(--navy);color:#dbe6ee;padding:25px 6%;font-size:14px}
+    footer strong{font-size:18px;color:#fff}
+    @media(max-width:760px){.search{grid-template-columns:1fr 1fr}.search button{grid-column:1/-1;width:100%}.destinations{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:480px){.hero{padding:42px 5%}.search{grid-template-columns:1fr}.destinations,.hotel-list{grid-template-columns:1fr}main{padding:26px 5%}header{padding:14px 5%}}
+  </style>
 </head>
 <body>
-<header>
-<div class="logo">Hotels4u</div>
-<a href="#destinations">الوجهات السياحية</a>
-</header>
+  <header>
+    <div class="logo">Hotels4u</div>
+    <a href="#destinations">الوجهات السياحية</a>
+  </header>
 
-<div class="hero">
-<h1>اكتشف إقامتك المثالية</h1>
-<p>ابحث عن أفضل الفنادق والمنتجعات في مصر والعالم</p>
+  <div class="hero">
+    <h1>اكتشف إقامتك المثالية</h1>
+    <p>ابحث عن وجهتك، وحدد موعد رحلتك وعدد الضيوف، واستعرض نموذجًا لنتائج البحث.</p>
 
-<div class="search">
-<select id="city">
-<option value="">اختر وجهتك</option>
-<option>القاهرة</option>
-<option>الإسكندرية</option>
-<option>شرم الشيخ</option>
-<option>الغردقة</option>
-<option>الأقصر</option>
-<option>أسوان</option>
-</select>
+    <form class="search" id="searchForm">
+      <div>
+        <label for="city">المدينة</label>
+        <select id="city" required>
+          <option value="">اختر وجهتك</option>
+          <option value="القاهرة">القاهرة</option>
+          <option value="الإسكندرية">الإسكندرية</option>
+          <option value="شرم الشيخ">شرم الشيخ</option>
+          <option value="الغردقة">الغردقة</option>
+          <option value="الأقصر">الأقصر</option>
+          <option value="أسوان">أسوان</option>
+        </select>
+      </div>
+      <div>
+        <label for="arrival">تاريخ الوصول</label>
+        <input type="date" id="arrival" required>
+      </div>
+      <div>
+        <label for="departure">تاريخ المغادرة</label>
+        <input type="date" id="departure" required>
+      </div>
+      <div>
+        <label for="guests">عدد الضيوف</label>
+        <select id="guests">
+          <option value="1">ضيف واحد</option>
+          <option value="2" selected>ضيفان</option>
+          <option value="3">3 ضيوف</option>
+          <option value="4">4 ضيوف</option>
+          <option value="5">5 ضيوف</option>
+          <option value="6">6 ضيوف</option>
+        </select>
+      </div>
+      <button type="submit">ابحث عن فندق</button>
+    </form>
+    <div class="error" id="error" role="alert"></div>
+  </div>
 
-<input type="date" id="arrival" aria-label="تاريخ الوصول">
+  <main>
+    <section id="results" class="results" aria-live="polite">
+      <h3 id="resultTitle">نتائج البحث</h3>
+      <p class="result-meta" id="resultMeta"></p>
+      <div class="hotel-list" id="hotelList"></div>
+      <div class="warning">تنبيه: هذه بيانات تجريبية لعرض شكل التطبيق واختبار البحث فقط، وليست عروض فنادق حقيقية أو حجوزات متاحة. يلزم ربط المنصة بمصدر بيانات أو واجهة حجز معتمدة لعرض الأسعار والتوافر الفعلي.</div>
+    </section>
 
-<input type="date" id="departure" aria-label="تاريخ المغادرة">
+    <section id="destinations">
+      <h2>اكتشف وجهتك القادمة</h2>
+      <p class="intro">اختر مدينة لتعبئتها تلقائيًا في نموذج البحث.</p>
+      <div class="destinations">
+        <button class="destination" type="button" data-city="القاهرة"><strong>القاهرة</strong><span>التاريخ والثقافة والحياة العصرية</span></button>
+        <button class="destination" type="button" data-city="الإسكندرية"><strong>الإسكندرية</strong><span>البحر المتوسط والأجواء الساحلية</span></button>
+        <button class="destination" type="button" data-city="شرم الشيخ"><strong>شرم الشيخ</strong><span>الشواطئ والأنشطة البحرية</span></button>
+        <button class="destination" type="button" data-city="الغردقة"><strong>الغردقة</strong><span>البحر الأحمر والمنتجعات</span></button>
+        <button class="destination" type="button" data-city="الأقصر"><strong>الأقصر</strong><span>الحضارة المصرية القديمة</span></button>
+        <button class="destination" type="button" data-city="أسوان"><strong>أسوان</strong><span>النيل والطبيعة الهادئة</span></button>
+      </div>
+    </section>
 
-<select id="guests">
-<option value="1">ضيف واحد</option>
-<option value="2" selected>ضيفان</option>
-<option value="3">3 ضيوف</option>
-<option value="4">4 ضيوف</option>
-<option value="5">5 ضيوف</option>
-<option value="6">6 ضيوف</option>
-</select>
+    <section>
+      <div class="note">
+        <strong>Hotels4u – رحلتك تبدأ من هنا</strong>
+        <p>منصة لاستكشاف الوجهات والبحث عن أماكن الإقامة. الخطوة التالية هي ربط التطبيق ببيانات الفنادق الحقيقية ونظام الحجز والدفع الإلكتروني بعد تجهيز مفاتيح الربط والاتفاق مع مزود الخدمة.</p>
+      </div>
+    </section>
+  </main>
 
-<button onclick="searchHotels()">ابحث عن فندق</button>
-</div>
+  <footer>
+    <strong>Hotels4u</strong>
+    <div>منصة استكشاف وحجز الفنادق والمنتجعات</div>
+    <div>© 2026 Hotels4u. جميع الحقوق محفوظة.</div>
+  </footer>
 
-<div class="results" id="results"></div>
-</div>
+  <script>
+    const citySelect = document.getElementById('city');
+    const arrivalInput = document.getElementById('arrival');
+    const departureInput = document.getElementById('departure');
+    const guestsSelect = document.getElementById('guests');
+    const results = document.getElementById('results');
+    const errorBox = document.getElementById('error');
 
-<section id="destinations">
-<h2>اكتشف وجهتك القادمة</h2>
-<p>ابدأ رحلتك من أجمل المدن السياحية في مصر</p>
-<div class="destinations">
-<div class="destination" onclick="chooseCity('القاهرة')">القاهرة</div>
-<div class="destination" onclick="chooseCity('الإسكندرية')">الإسكندرية</div>
-<div class="destination" onclick="chooseCity('شرم الشيخ')">شرم الشيخ</div>
-<div class="destination" onclick="chooseCity('الغردقة')">الغردقة</div>
-<div class="destination" onclick="chooseCity('الأقصر')">الأقصر</div>
-<div class="destination" onclick="chooseCity('أسوان')">أسوان</div>
-</div>
-</section>
+    function chooseCity(city) {
+      citySelect.value = city;
+      citySelect.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      document.querySelectorAll('.destination').forEach(card => {
+        card.classList.toggle('active', card.dataset.city === city);
+      });
+    }
 
-<section>
-<div class="note">
-<strong>Hotels4u – رحلتك تبدأ من هنا</strong>
-<p>نعمل على توفير خيارات متنوعة للفنادق والمنتجعات، مع تطوير نظام الحجز الإلكتروني والدفع بعملة Pi Network.</p>
-</div>
-</section>
+    document.querySelectorAll('.destination').forEach(card => {
+      card.addEventListener('click', () => chooseCity(card.dataset.city));
+    });
 
-<footer>
-<strong>Hotels4u</strong>
-<p>منصة حجز الفنادق والمنتجعات</p>
-<p>© 2026 Hotels4u. جميع الحقوق محفوظة.</p>
-</footer>
-<script>
-  function{chooseCity(city)
-document.getElementById('city').value=city;
-document.getElementById('city').scrollIntoView({behavior:'smooth',block:'center'});} function searchHotels
-const city=document.getElementById('city').value;
-const arrival=document.getElementById('arrival').value;
-const departure=document.getElementById('departure').value;
-const guests=document.getElementById('guests').value;
-const results=document.getElementById('results');
+    function showError(message) {
+      errorBox.textContent = message;
+      errorBox.style.display = 'block';
+      results.style.display = 'none';
+    }
 
-if(!city){
-alert('من فضلك اختر وجهتك');
-return;
-}
+    function searchHotels(event) {
+      event.preventDefault();
+      errorBox.style.display = 'none';
 
-if(!arrival || !departure){
-alert('اختر تاريخ الوصول والمغادرة');
-return;
-}
+      const city = citySelect.value;
+      const arrival = arrivalInput.value;
+      const departure = departureInput.value;
+      const guests = Number(guestsSelect.value);
 
-if(departure<=arrival){
-alert('تاريخ المغادرة يجب أن يكون بعد الوصول');
-return;
-}
+      if (!city) return showError('من فضلك اختر وجهتك أولًا.');
+      if (!arrival || !departure) return showError('من فضلك اختر تاريخ الوصول والمغادرة.');
+      if (new Date(departure + 'T00:00:00') <= new Date(arrival + 'T00:00:00')) {
+        return showError('يجب أن يكون تاريخ المغادرة بعد تاريخ الوصول.');
+      }
 
-results.style.display='block';
+      const dateOptions = { year: 'numeric', month: 'long', day: 'numeric' };
+      const arrivalText = new Date(arrival + 'T00:00:00').toLocaleDateString('ar-EG', dateOptions);
+      const departureText = new Date(departure + 'T00:00:00').toLocaleDateString('ar-EG', dateOptions);
 
-results.innerHTML=`
-<h3>نتائج البحث في ${city}</h3>
-<p>تاريخ الوصول: ${arrival}</p>
-<p>تاريخ المغادرة: ${departure}</p>
-<p>عدد الضيوف: ${guests}</p>
+      document.getElementById('resultTitle').textContent = 'نتائج البحث في ' + city;
+      document.getElementById('resultMeta').textContent =
+        'الوصول: ' + arrivalText + ' — المغادرة: ' + departureText + ' — عدد الضيوف: ' + guests;
 
-<hr>
+      const sampleHotels = [
+        { name: 'فندق تجريبي رقم 1', detail: 'نموذج إقامة مريح في ' + city, type: 'نموذج تجريبي' },
+        { name: 'فندق تجريبي رقم 2', detail: 'خيار إقامة آخر في ' + city, type: 'نموذج تجريبي' }
+      ];
 
-<div style="padding:15px;background:#f5f7fa;border-radius:10px;margin:12px 0">
-<h3>🏨 فندق تجريبي رقم 1</h3>
-<p>نتيجة تجريبية في ${city}</p>
-<p>تفاصيل الفندق والأسعار ستضاف لاحقاً.</p>
-</div>
+      document.getElementById('hotelList').innerHTML = sampleHotels.map(hotel => `
+        <article class="hotel">
+          <h4>${hotel.name}</h4>
+          <p>${hotel.detail}</p>
+          <p>عدد الضيوف المحدد: ${guests}</p>
+          <span class="tag">${hotel.type}</span>
+        </article>
+      `).join('');
 
-<div style="padding:15px;background:#f5f7fa;border-radius:10px;margin:12px 0">
-<h3>🏨 فندق تجريبي رقم 2</h3>
-<p>نتيجة تجريبية في ${city}</p>
-<p>تفاصيل الفندق والأسعار ستضاف لاحقاً.</p>
-</div>
+      results.style.display = 'block';
+      results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
 
-<p style="color:#a36e20">
-هذه نتائج تجريبية وليست فنادق متاحة للحجز الفعلي.
-</p>
-`;
+    document.getElementById('searchForm').addEventListener('submit', searchHotels);
 
-results.scrollIntoView({behavior:'smooth'});
-}
+    // Set the earliest selectable arrival date to today.
+    const today = new Date();
+    const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    arrivalInput.min = localToday;
+    departureInput.min = localToday;
 
-</script>
+    arrivalInput.addEventListener('change', () => {
+      departureInput.min = arrivalInput.value || localToday;
+      if (departureInput.value && departureInput.value <= arrivalInput.value) {
+        departureInput.value = '';
+      }
+    });
+  </script>
 </body>
 </html>
