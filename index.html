@@ -466,6 +466,14 @@ body{background:var(--bg);color:var(--ink)}
 /* ---------- language button: short code on narrow phones ---------- */
 .lang-code{display:none;font-size:12.5px;font-weight:800;letter-spacing:.04em;color:var(--turq-ink)}
 @media(max-width:420px){.lang-code{display:inline}}
+
+/* ---------- totals, estimate badge spacing, branded tile ---------- */
+.tag-est{margin-right:0;margin-inline-end:7px}
+.price .stay{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;white-space:normal;font-weight:600}
+.hcard .mark{position:relative;z-index:1;width:52px;height:52px;flex:0 0 auto;display:grid;place-items:center;border-radius:14px;background:var(--turq);color:#fff;box-shadow:0 6px 16px rgba(18,179,174,.28)}
+.booking .pricebox .tot{font-weight:700}
+.booking .pricebox .tot.muted{font-weight:600;color:var(--sky-ink)}
+.booking .pricebox .egpnote{font-size:12px;color:var(--sky-ink);margin-top:5px;font-weight:600}
 </style>
 </head>
 <body>
@@ -547,6 +555,10 @@ const I18N={
   "common.nights": "ليالٍ",
   "common.est": "تقديري",
   "common.estFull": "سعر تقديري للعرض، ويُأكَّد نهائيًا على واتساب",
+  "msg.total": "• الإجمالي التقديري: ",
+  "common.pickDatesTotal": "اختار التواريخ تشوف الإجمالي التقديري",
+  "common.pricesEgp": "الأسعار بالجنيه المصري",
+  "common.rooms": "غرف",
   "common.hotels": "فنادق",
   "common.details": "التفاصيل",
   "common.city": "المدينة",
@@ -725,6 +737,10 @@ const I18N={
   "common.nights": "nights",
   "common.est": "estimate",
   "common.estFull": "Estimated price for reference, confirmed on WhatsApp",
+  "msg.total": "• Estimated total: ",
+  "common.pickDatesTotal": "Pick your dates to see the total",
+  "common.pricesEgp": "Prices in EGP",
+  "common.rooms": "rooms",
   "common.hotels": "hotels",
   "common.details": "Details",
   "common.city": "City",
@@ -903,6 +919,10 @@ const I18N={
   "common.nights": "nuits",
   "common.est": "estimation",
   "common.estFull": "Prix estimé, à confirmer sur WhatsApp",
+  "msg.total": "• Total estimé : ",
+  "common.pickDatesTotal": "Choisissez vos dates pour voir le total",
+  "common.pricesEgp": "Prix en EGP",
+  "common.rooms": "chambres",
   "common.hotels": "hôtels",
   "common.details": "Détails",
   "common.city": "Ville",
@@ -1081,6 +1101,10 @@ const I18N={
   "common.nights": "notti",
   "common.est": "stima",
   "common.estFull": "Prezzo stimato, da confermare su WhatsApp",
+  "msg.total": "• Totale stimato: ",
+  "common.pickDatesTotal": "Scegli le date per vedere il totale",
+  "common.pricesEgp": "Prezzi in EGP",
+  "common.rooms": "camere",
   "common.hotels": "hotel",
   "common.details": "Dettagli",
   "common.city": "Città",
@@ -1257,8 +1281,12 @@ const I18N={
   "common.perNight": "за ночь",
   "common.night": "ночь",
   "common.nights": "ночей",
-  "common.est": "оценка",
+  "common.est": "ориентировочно",
   "common.estFull": "Ориентировочная цена, подтверждается в WhatsApp",
+  "msg.total": "• Итог ориентировочно: ",
+  "common.pickDatesTotal": "Выберите даты, чтобы увидеть итог",
+  "common.pricesEgp": "Цены в EGP",
+  "common.rooms": "номера",
   "common.hotels": "отелей",
   "common.details": "Подробнее",
   "common.city": "Город",
@@ -1515,6 +1543,18 @@ const ICON={
  map:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4l6 2 6-2v14l-6 2-6-2-6 2V6l6-2z"/><path d="M9 4v14M15 6v14"/></svg>'
 };
 
+const MARK='<svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><path d="M11.5 29V17.5a8.5 8.5 0 0 1 17 0V29" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/><path d="M20 9.2l1.55 3.3 3.6.5-2.6 2.55.65 3.6L20 17.45l-3.2 1.7.65-3.6-2.6-2.55 3.6-.5z" fill="#ffffff"/></svg>';
+function roomsFor(g){ var n=Number(g); if(!n||n<1) n=2; return Math.max(1,Math.ceil(n/2)); }
+function stayTotal(price,n,rooms){
+  var total=price*n*rooms;
+  if(rooms>1) return n+' '+t('common.nights')+' · '+rooms+' '+t('common.rooms')+' = '+money(total)+' '+t('common.egp');
+  return n+' '+t('common.nights')+' × '+money(price)+' '+t('common.egp')+' = '+money(total)+' '+t('common.egp');
+}
+function stayTotalPlain(price,n,rooms){
+  var total=price*n*rooms;
+  return money(total)+' '+t('common.egp')+(rooms>1?' · '+rooms+' '+t('common.rooms'):'')+' · '+n+' '+t('common.nights');
+}
+
 const AR_MONTHS=[t('month.1'),t('month.2'),t('month.3'),t('month.4'),t('month.5'),t('month.6'),t('month.7'),t('month.8'),t('month.9'),t('month.10'),t('month.11'),t('month.12')];
 const AR_DAYS=[t('day.0'),t('day.1'),t('day.2'),t('day.3'),t('day.4'),t('day.5'),t('day.6')];
 
@@ -1768,25 +1808,40 @@ function goSearch(v){
 }
 
 /* ---------- صفحة الفندق ---------- */
-function hotelCard(h){
+function hotelLink(h,st){
+  const q=new URLSearchParams();
+  if(st&&st.in) q.set('in',st.in);
+  if(st&&st.out) q.set('out',st.out);
+  if(st&&st.guests) q.set('guests',st.guests);
+  const qs=q.toString();
+  return '#/hotel/'+h.id+(qs?'?'+qs:'');
+}
+function hotelCard(h,st){
   const c=cityById(h.city);
+  const n=(st&&st.in&&st.out&&st.out>st.in)?nights(st.in,st.out):0;
+  const rooms=roomsFor(st&&st.guests);
+  const href=hotelLink(h,st);
   return '<article class="hcard">'
-    +'<div class="band"><div class="mono">'+hotelName(h).charAt(0)+'</div><div class="cityname">'+t('city.'+c.id+'.name')+' · '+hotelArea(h)+'</div></div>'
-    +'<div class="body"><h3><a href="#/hotel/'+h.id+'">'+hotelName(h)+'</a></h3>'
+    +'<div class="band"><span class="mark">'+MARK+'</span><div class="cityname">'+t('city.'+c.id+'.name')+' · '+hotelArea(h)+'</div></div>'
+    +'<div class="body"><h3><a href="'+href+'">'+hotelName(h)+'</a></h3>'
     +'<div class="en">'+h.en+'</div>'
     +'<p class="addr">'+ICON.pin+'<span>'+hotelAddr(h)+'</span></p>'
-    +'<div class="foot"><div class="price"><span class="tag-est">{{common.est}}</span><b>{{common.from}} '+money(h.from)+' {{common.egp}}</b> <span>{{common.perNight}}</span></div>'
-    +'<a class="btn btn-navy" href="#/hotel/'+h.id+'">{{common.details}}</a></div></div></article>';
+    +'<div class="foot"><div class="price"><span class="tag-est">{{common.est}}</span> <b>{{common.from}} '+money(h.from)+' {{common.egp}}</b> <span>{{common.perNight}}</span>'
+    +(n>0?'<span class="stay">'+stayTotal(h.from,n,rooms)+'</span>':'')
+    +'</div>'
+    +'<a class="btn btn-navy" href="'+href+'">{{common.details}}</a></div></div></article>';
 }
 function bbox(h){
   const dl=0.006,dla=0.004;
   return (h.lon-dl)+','+(h.lat-dla)+','+(h.lon+dl)+','+(h.lat+dla);
 }
 function bookingCard(h,st){
-  const n=(st.in&&st.out)?nights(st.in,st.out):0;
+  const n=(st.in&&st.out&&st.out>st.in)?nights(st.in,st.out):0;
+  const rooms=roomsFor(st.guests);
   return '<div class="pricebox"><div class="p">{{common.from}} '+money(h.from)+' {{common.egp}} <small>{{common.perNight}}</small></div>'
     +'<div class="est">{{common.estFull}}</div>'
-    +(n>0?'<div class="tot">'+n+' '+t('common.nights')+' ≈ '+money(h.from*n)+' {{common.egp}} ({{common.est}})</div>':'')
+    +'<div class="tot'+(n>0?'':' muted')+'">'+(n>0?stayTotal(h.from,n,rooms):t('common.pickDatesTotal'))+'</div>'
+    +'<div class="egpnote">{{common.pricesEgp}}</div>'
     +'</div><h2>{{book.title}}</h2>'
     +'<form id="booking-form" novalidate>'
     +'<div class="field"><label for="b-name">{{common.fullName}}</label><input class="control" id="b-name" type="text" autocomplete="name" placeholder="{{book.namePh}}"><div class="err-msg" id="e-b-name"></div></div>'
@@ -1802,11 +1857,12 @@ function updateTotal(form,h){
   if(!box)return;
   const a=form.querySelector('#b-in').dataset.date,b=form.querySelector('#b-out').dataset.date;
   const n=(a&&b&&b>a)?nights(a,b):0;
+  const gs=form.querySelector('#b-guests');
+  const rooms=roomsFor(gs?gs.value:2);
   let el=box.querySelector('.tot');
-  if(n>0){
-    if(!el){ el=document.createElement('div'); el.className='tot'; box.appendChild(el); }
-    el.textContent=n+' '+t('common.nights')+' ≈ '+money(h.from*n)+' '+t('common.egp')+' ('+t('common.est')+')';
-  } else if(el){ el.remove(); }
+  if(!el){ el=document.createElement('div'); el.className='tot'; const note=box.querySelector('.egpnote'); box.insertBefore(el,note||null); }
+  el.textContent=n>0?stayTotal(h.from,n,rooms):t('common.pickDatesTotal');
+  el.classList.toggle('muted',!(n>0));
 }
 function wireBooking(root,h){
   const form=root.querySelector('#booking-form'); if(!form)return;
@@ -1823,6 +1879,8 @@ function wireBooking(root,h){
     if(a){ const d=fromIso(a); d.setDate(d.getDate()+1); return iso(d); }
     return todayIso();
   },function(){ updateTotal(form,h); });
+  const gsel=form.querySelector('#b-guests');
+  if(gsel) gsel.addEventListener('change',function(){ updateTotal(form,h); });
   [name,phone].forEach(function(el){
     el.addEventListener('input',function(){ el.classList.remove('bad'); markErr('e-'+el.id,''); });
   });
@@ -1843,6 +1901,7 @@ function wireBooking(root,h){
       +t('msg.in')+fmt(a)+'\n'
       +t('msg.out')+fmt(b)+' ('+nights(a,b)+' '+t('common.nights')+')\n'
       +t('msg.guests')+form.querySelector('#b-guests').value+'\n'
+      +t('msg.total')+stayTotalPlain(h.from,nights(a,b),roomsFor(form.querySelector('#b-guests').value))+'\n'
       +t('msg.name')+name.value.trim()+'\n'
       +t('msg.phone')+phone.value.trim()+'\n\n'
       +'أرسلت من موقع فنادق فور يو.';
@@ -1917,7 +1976,7 @@ function viewSearch(r){
     +'<div class="sf-wrap" id="sf-wrap">'+searchForm(st)+'</div>'
     +'<div class="head-row" style="margin-top:26px"><div><h2>'+(c?'فنادق '+t('city.'+c.id+'.name'):t('results.allHotels'))+'</h2>'
     +'<p class="sub">'+list.length+' {{results.sub}}</p></div></div>'
-    +(list.length?'<div class="hotels">'+list.map(hotelCard).join('')+'</div>':'<div class="empty">{{results.empty}}</div>')
+    +(list.length?'<div class="hotels">'+list.map(function(h){return hotelCard(h,st);}).join('')+'</div>':'<div class="empty">{{results.empty}}</div>')
     +'<div class="notice" style="margin-top:24px"><b>{{results.noteB}}</b> {{results.note}}</div>'
     +'</div></section>';
 }
