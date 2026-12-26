@@ -507,6 +507,18 @@ body{background:var(--bg);color:var(--ink)}
 .sf-wrap{display:none}
 .sf-wrap.open{display:block}
 .only-mob{display:inline-flex}
+
+/* ---------- phone: credits, select arrows, floating button, international phone ---------- */
+body.is-search .fab{display:none}
+.hero .cap{margin:14px 0 0;max-width:100%}
+.hero .cap span{white-space:normal}
+.booking .row2 select.control{padding-left:34px;padding-right:8px}
+.phone-row{display:grid;grid-template-columns:92px 1fr;gap:8px;align-items:center}
+.phone-row select.control{background-image:none;padding:0 8px;font-size:13px;font-weight:700;text-align:center}
+@media(max-width:760px){
+  .hero .cap{padding-left:0;display:block;line-height:1.7}
+  .hero .cap span{display:block;margin:0}
+}
 </style>
 </head>
 <body>
@@ -588,7 +600,7 @@ const I18N={
   "common.nights": "ليالٍ",
   "common.est": "تقديري",
   "common.estFull": "سعر تقديري للعرض، ويُأكَّد نهائيًا على واتساب",
-  "meta.desc": "فنادق حقيقية في القاهرة والإسكندرية وشرم الشيخ والغردقة والأقصر وأسوان. اختر المدينة والتواريخ وعدد الضيوف، وأرسل طلب الحجز على واتساب في دقيقة.",
+  "meta.desc": "فنادق في القاهرة والإسكندرية وشرم الشيخ والغردقة والأقصر وأسوان. اختر المدينة والتواريخ وعدد الضيوف، وأرسل طلب الحجز على واتساب في دقيقة.",
   "credits.p9": "النيل عند الغروب",
   "credits.p8": "أسوان",
   "credits.p7": "معبد الأقصر",
@@ -654,7 +666,7 @@ const I18N={
   "day.6": "سبت",
   "hero.title": "اعرف فندقك قبل ما تحجز",
   "hero.lead": "اختار المدينة والتواريخ وعدد الضيوف، شوف الفنادق وأسعارها التقديرية، وابعت طلب الحجز على واتساب في دقيقة.",
-  "hero.kickerA": "فندقًا موثّقًا في",
+  "hero.kickerA": "فندقًا في",
   "hero.kickerB": "مدن مصرية",
   "hero.credit1": "أهرامات الجيزة — Ricardo Liberato (CC BY-SA 2.0)",
   "hero.credit2": "خليج نعمة، شرم الشيخ — Marc Ryckaert (CC BY 3.0)",
@@ -717,10 +729,13 @@ const I18N={
   "hotel.backHome": "ارجع للرئيسية",
   "book.title": "طلب حجز",
   "book.namePh": "مثال: محمد أحمد",
+  "book.phoneIntPh": "رقم الموبايل",
+  "book.ccLabel": "كود الدولة",
   "book.btn": "احجز الآن على واتساب",
   "book.hint": "هتفتح رسالة واتساب فيها كل تفاصيل الطلب. ابعتها وهنرد عليك للتأكيد.",
   "book.errName": "اكتب الاسم الكامل (3 حروف على الأقل)",
   "book.errPhone": "اكتب رقم موبايل صحيح، مثال: 01012345678",
+  "book.errPhoneInt": "اكتب رقم صحيح مع كود الدولة",
   "msg.hotel": "• الفندق: ",
   "msg.city": "• المدينة: ",
   "msg.in": "• الوصول: ",
@@ -743,7 +758,7 @@ const I18N={
   "amen.spa": "سبا",
   "amen.gym": "جيم",
   "amen.garden": "حديقة",
-  "footer.about": "دليل فنادق مصرية حقيقية في ست مدن، مع طلب حجز يوصلك على واتساب في دقيقة. بدون تسجيل وبدون دفع أونلاين.",
+  "footer.about": "دليل فنادق مصرية في ست مدن، مع طلب حجز يوصلك على واتساب في دقيقة. بدون تسجيل وبدون دفع أونلاين.",
   "footer.cities": "المدن",
   "footer.contact": "تواصل",
   "footer.wa": "اطلب على واتساب",
@@ -858,13 +873,13 @@ const I18N={
   "day.6": "Sat",
   "hero.title": "Know your hotel before you book",
   "hero.lead": "Pick a city and your dates, see the hotels with their estimated prices, and send your booking request on WhatsApp in a minute.",
-  "hero.kickerA": "real hotels across",
+  "hero.kickerA": "hotels across",
   "hero.kickerB": "Egyptian cities",
   "hero.credit1": "Giza pyramids — Ricardo Liberato (CC BY-SA 2.0)",
   "hero.credit2": "Naama Bay, Sharm El Sheikh — Marc Ryckaert (CC BY 3.0)",
   "hero.credit3": "The Nile at sunset — Merlin UK (CC BY-SA 3.0)",
   "home.cities.title": "Choose your destination",
-  "home.cities.sub": "Six cities, each with its real hotels and their addresses on the map.",
+  "home.cities.sub": "Six cities, each with its hotels and their addresses on the map.",
   "home.how.title": "How it works",
   "home.how.sub": "Three steps. No account, no online payment.",
   "home.how.s1t": "Pick a city and your dates",
@@ -921,10 +936,13 @@ const I18N={
   "hotel.backHome": "Back to the home page",
   "book.title": "Booking request",
   "book.namePh": "e.g. Ahmed Mohamed",
+  "book.phoneIntPh": "Mobile number",
+  "book.ccLabel": "Country code",
   "book.btn": "Book now on WhatsApp",
   "book.hint": "A WhatsApp message opens with all the details of your request. Send it and we will reply to confirm.",
   "book.errName": "Enter your full name (at least 3 letters)",
   "book.errPhone": "Enter a valid mobile number, e.g. 01012345678",
+  "book.errPhoneInt": "Enter a valid number for the selected country",
   "msg.hotel": "• Hotel: ",
   "msg.city": "• City: ",
   "msg.in": "• Arrival: ",
@@ -1062,13 +1080,13 @@ const I18N={
   "day.6": "sam",
   "hero.title": "Choisissez votre hôtel avant de réserver",
   "hero.lead": "Choisissez une ville et vos dates, consultez les hôtels et leurs prix estimés, puis envoyez votre demande de réservation sur WhatsApp en une minute.",
-  "hero.kickerA": "hôtels réels dans",
+  "hero.kickerA": "hôtels dans",
   "hero.kickerB": "villes égyptiennes",
   "hero.credit1": "Pyramides de Gizeh — Ricardo Liberato (CC BY-SA 2.0)",
   "hero.credit2": "Naama Bay, Charm el-Cheikh — Marc Ryckaert (CC BY 3.0)",
   "hero.credit3": "Le Nil au coucher du soleil — Merlin UK (CC BY-SA 3.0)",
   "home.cities.title": "Choisissez votre destination",
-  "home.cities.sub": "Six villes, chacune avec ses hôtels réels et leurs adresses sur la carte.",
+  "home.cities.sub": "Six villes, chacune avec ses hôtels et leurs adresses sur la carte.",
   "home.how.title": "Comment ça marche",
   "home.how.sub": "Trois étapes. Sans compte et sans paiement en ligne.",
   "home.how.s1t": "Choisissez une ville et vos dates",
@@ -1125,10 +1143,13 @@ const I18N={
   "hotel.backHome": "Retour à l'accueil",
   "book.title": "Demande de réservation",
   "book.namePh": "ex. Ahmed Mohamed",
+  "book.phoneIntPh": "Numéro de mobile",
+  "book.ccLabel": "Indicatif",
   "book.btn": "Réserver sur WhatsApp",
   "book.hint": "Un message WhatsApp s'ouvre avec tous les détails de votre demande. Envoyez-le et nous vous répondons pour confirmer.",
   "book.errName": "Indiquez votre nom complet (3 lettres minimum)",
   "book.errPhone": "Indiquez un numéro valide, ex. 01012345678",
+  "book.errPhoneInt": "Indiquez un numéro valide pour le pays choisi",
   "msg.hotel": "• Hôtel : ",
   "msg.city": "• Ville : ",
   "msg.in": "• Arrivée : ",
@@ -1266,13 +1287,13 @@ const I18N={
   "day.6": "sab",
   "hero.title": "Conosci l'hotel prima di prenotare",
   "hero.lead": "Scegli la città e le date, guarda gli hotel con i prezzi stimati e invia la richiesta di prenotazione su WhatsApp in un minuto.",
-  "hero.kickerA": "hotel veri in",
+  "hero.kickerA": "hotel in",
   "hero.kickerB": "città egiziane",
   "hero.credit1": "Piramidi di Giza — Ricardo Liberato (CC BY-SA 2.0)",
   "hero.credit2": "Naama Bay, Sharm el-Sheikh — Marc Ryckaert (CC BY 3.0)",
   "hero.credit3": "Il Nilo al tramonto — Merlin UK (CC BY-SA 3.0)",
   "home.cities.title": "Scegli la destinazione",
-  "home.cities.sub": "Sei città, ognuna con i suoi hotel veri e gli indirizzi sulla mappa.",
+  "home.cities.sub": "Sei città, ognuna con i suoi hotel e gli indirizzi sulla mappa.",
   "home.how.title": "Come funziona",
   "home.how.sub": "Tre passaggi. Nessun account, nessun pagamento online.",
   "home.how.s1t": "Scegli città e date",
@@ -1329,10 +1350,13 @@ const I18N={
   "hotel.backHome": "Torna alla home",
   "book.title": "Richiesta di prenotazione",
   "book.namePh": "es. Ahmed Mohamed",
+  "book.phoneIntPh": "Numero di cellulare",
+  "book.ccLabel": "Prefisso",
   "book.btn": "Prenota su WhatsApp",
   "book.hint": "Si apre un messaggio WhatsApp con tutti i dettagli della richiesta. Invialo e ti rispondiamo per confermare.",
   "book.errName": "Scrivi nome e cognome (almeno 3 lettere)",
   "book.errPhone": "Scrivi un numero valido, es. 01012345678",
+  "book.errPhoneInt": "Scrivi un numero valido per il paese scelto",
   "msg.hotel": "• Hotel: ",
   "msg.city": "• Città: ",
   "msg.in": "• Arrivo: ",
@@ -1470,13 +1494,13 @@ const I18N={
   "day.6": "сб",
   "hero.title": "Узнайте отель до бронирования",
   "hero.lead": "Выберите город и даты, посмотрите отели с ориентировочными ценами и отправьте заявку в WhatsApp за минуту.",
-  "hero.kickerA": "настоящих отелей в",
+  "hero.kickerA": "отелей в",
   "hero.kickerB": "городах Египта",
   "hero.credit1": "Пирамиды Гизы — Ricardo Liberato (CC BY-SA 2.0)",
   "hero.credit2": "Наама Бэй, Шарм-эль-Шейх — Marc Ryckaert (CC BY 3.0)",
   "hero.credit3": "Нил на закате — Merlin UK (CC BY-SA 3.0)",
   "home.cities.title": "Выберите направление",
-  "home.cities.sub": "Шесть городов, в каждом настоящие отели и их адреса на карте.",
+  "home.cities.sub": "Шесть городов, в каждом отели и их адреса на карте.",
   "home.how.title": "Как это работает",
   "home.how.sub": "Три шага. Без регистрации и без оплаты онлайн.",
   "home.how.s1t": "Выберите город и даты",
@@ -1533,10 +1557,13 @@ const I18N={
   "hotel.backHome": "Вернуться на главную",
   "book.title": "Заявка на бронирование",
   "book.namePh": "например, Ахмед Мохамед",
+  "book.phoneIntPh": "Номер мобильного",
+  "book.ccLabel": "Код страны",
   "book.btn": "Забронировать в WhatsApp",
   "book.hint": "Откроется сообщение WhatsApp со всеми деталями заявки. Отправьте его, и мы ответим для подтверждения.",
   "book.errName": "Укажите имя и фамилию (не менее 3 букв)",
   "book.errPhone": "Укажите корректный номер, например 01012345678",
+  "book.errPhoneInt": "Укажите корректный номер для выбранной страны",
   "msg.hotel": "• Отель: ",
   "msg.city": "• Город: ",
   "msg.in": "• Заезд: ",
@@ -1808,6 +1835,32 @@ const HOTELS=[
 
 const cityById=id=>CITIES.find(c=>c.id===id);
 const hotelById=id=>HOTELS.find(h=>h.id===id);
+
+/* ---------- international phone ---------- */
+const CC=[['EG','20'],['SA','966'],['AE','971'],['KW','965'],['QA','974'],['BH','973'],['OM','968'],['JO','962'],['LB','961'],['IQ','964'],['PS','970'],['LY','218'],['TN','216'],['DZ','213'],['MA','212'],['SD','249'],['YE','967'],['RU','7'],['UA','380'],['TR','90'],['GB','44'],['FR','33'],['IT','39'],['DE','49'],['NL','31'],['BE','32'],['ES','34'],['PT','351'],['CH','41'],['AT','43'],['SE','46'],['NO','47'],['DK','45'],['PL','48'],['CZ','420'],['US','1'],['CA','1'],['BR','55'],['IN','91'],['CN','86'],['JP','81']];
+function ccDefault(){
+  try{ var s=localStorage.getItem('hotels4u-cc'); if(s&&CC.some(function(c){return c[0]===s;})) return s; }catch(e){}
+  if(LOCALE==='ru') return 'RU';
+  if(LOCALE==='fr') return 'FR';
+  if(LOCALE==='it') return 'IT';
+  return 'EG';
+}
+function ccOpts(){
+  const d=ccDefault();
+  return CC.map(function(c){ return '<option value="'+c[0]+'"'+(c[0]===d?' selected':'')+'>'+c[0]+' +'+c[1]+'</option>'; }).join('');
+}
+function dialOf(iso){ const f=CC.filter(function(c){return c[0]===iso;})[0]; return f?f[1]:'20'; }
+function phoneNat(iso,val){
+  const d=String(val).replace(/\D/g,''), dial=dialOf(iso);
+  let nat=(d.indexOf(dial)===0 && d.length>dial.length+5)? d.slice(dial.length) : d;
+  return nat.replace(/^0+/,'');
+}
+function phoneFull(iso,val){ return '+'+dialOf(iso)+phoneNat(iso,val); }
+function phoneOk(iso,val){
+  const nat=phoneNat(iso,val);
+  if(iso==='EG') return /^1[0125]\d{8}$/.test(nat);
+  return nat.length>=6 && nat.length<=13;
+}
 function hotelCount(n){
   n=Number(n)||0;
   if(LOCALE==='ru'){
@@ -2021,7 +2074,10 @@ function bookingCard(h,st){
     +'</div><h2>{{book.title}}</h2>'
     +'<form id="booking-form" novalidate>'
     +'<div class="field"><label for="b-name">{{common.fullName}}</label><input class="control" id="b-name" type="text" autocomplete="name" placeholder="{{book.namePh}}"><div class="err-msg" id="e-b-name"></div></div>'
-    +'<div class="field"><label for="b-phone">{{common.phone}}</label><input class="control" id="b-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"><div class="err-msg" id="e-b-phone"></div></div>'
+    +'<div class="field"><label for="b-phone">{{common.phone}}</label>'
+    +'<div class="phone-row"><select class="control" id="b-cc" aria-label="'+t('book.ccLabel')+'">'+ccOpts()+'</select>'
+    +'<input class="control" id="b-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="'+(ccDefault()==='EG'?'01012345678':t('book.phoneIntPh'))+'"></div>'
+    +'<div class="err-msg" id="e-b-phone"></div></div>'
     +'<div class="row2">'+dateField('b-in',t('common.arrival'),st.in)+dateField('b-out',t('common.departure'),st.out)+'</div>'
     +'<div class="row2">'
     +'<div class="field"><label for="b-guests">{{common.guests}}</label><select class="control" id="b-guests">'+guestsOpts(st.guests)+'</select></div>'
@@ -2058,6 +2114,14 @@ function wireBooking(root,h){
     if(a){ const d=fromIso(a); d.setDate(d.getDate()+1); return iso(d); }
     return todayIso();
   },function(){ updateTotal(form,h); });
+  const ccSel=form.querySelector('#b-cc');
+  if(ccSel){
+    ccSel.addEventListener('change',function(){
+      phone.placeholder = ccSel.value==='EG' ? '01012345678' : t('book.phoneIntPh');
+      phone.classList.remove('bad'); markErr('e-b-phone','');
+      try{ localStorage.setItem('hotels4u-cc',ccSel.value); }catch(e){}
+    });
+  }
   const gsel=form.querySelector('#b-guests'), rsel=form.querySelector('#b-rooms');
   if(gsel) gsel.addEventListener('change',function(){ updateTotal(form,h); });
   if(rsel) rsel.addEventListener('change',function(){ updateTotal(form,h); });
@@ -2069,7 +2133,8 @@ function wireBooking(root,h){
     let ok=true,first=null;
     [['e-b-name',name],['e-b-phone',phone],['e-b-in',inB],['e-b-out',outB]].forEach(function(p){ markErr(p[0],''); p[1].classList.remove('bad'); });
     if(name.value.trim().length<3){ markErr('e-b-name',t('book.errName')); name.classList.add('bad'); ok=false; first=first||name; }
-    if(phone.value.replace(/\D/g,'').length<9){ markErr('e-b-phone',t('book.errPhone')); phone.classList.add('bad'); ok=false; first=first||phone; }
+    const ccSel=form.querySelector('#b-cc'), cc=ccSel?ccSel.value:'EG';
+    if(!phoneOk(cc,phone.value.trim())){ markErr('e-b-phone',cc==='EG'?t('book.errPhone'):t('book.errPhoneInt')); phone.classList.add('bad'); ok=false; first=first||phone; }
     const a=inB.dataset.date,b=outB.dataset.date;
     if(!a){ markErr('e-b-in',t('common.pickCheckin')); inB.classList.add('bad'); ok=false; first=first||inB; }
     if(!b){ markErr('e-b-out',t('common.pickCheckout')); outB.classList.add('bad'); ok=false; first=first||outB; }
@@ -2083,7 +2148,7 @@ function wireBooking(root,h){
       +t('msg.guests')+form.querySelector('#b-guests').value+'\n'
       +t('msg.total')+stayTotalPlain(h.from,nights(a,b),roomsOf(form.querySelector('#b-rooms').value))+'\n'
       +t('msg.name')+name.value.trim()+'\n'
-      +t('msg.phone')+phone.value.trim()+'\n\n'
+      +t('msg.phone')+phoneFull(cc,phone.value.trim())+'\n\n'
       +t('msg.footer');
     window.open(waLink(msg),'_blank','noopener');
   });
@@ -2098,11 +2163,12 @@ function viewHome(){
     +'<span class="eyebrow">'+ICON.pin+' '+HOTELS.length+' '+t('hero.kickerA')+' '+CITIES.length+' '+t('hero.kickerB')+'</span>'
     +'<h1>{{hero.title}}</h1>'
     +'<p class="lead">{{hero.lead}}</p>'
+    +'</div></section>'
+    +'<div class="search-wrap"><div class="wrap">'+searchForm(st)
     +'<p class="cap"><span>{{hero.credit1}}</span>'
     +'<span>{{hero.credit2}}</span>'
     +'<span>{{hero.credit3}}</span></p>'
-    +'</div></section>'
-    +'<div class="search-wrap"><div class="wrap">'+searchForm(st)+'</div></div>'
+    +'</div></div>'
     +'<section class="sec" id="cities"><div class="wrap">'
     +'<div class="head-row"><div><h2>{{home.cities.title}}</h2><p class="sub">{{home.cities.sub}}</p></div></div>'
     +'<div class="cities">'
@@ -2221,6 +2287,7 @@ function render(){
   else html=viewHome();
   app.innerHTML=tr(html);
   document.body.classList.toggle('is-hotel', r.path.indexOf('/hotel/')===0);
+  document.body.classList.toggle('is-search', r.path==='/search');
   if(app.querySelector('#search-form')) wireSearch(app,goSearch);
   if(r.path==='/search'){
     const qi=app.querySelector('#q-in'), qo=app.querySelector('#q-out'), qa=app.querySelector('#q-apply');
