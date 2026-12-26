@@ -510,6 +510,7 @@ body{background:var(--bg);color:var(--ink)}
 
 /* ---------- phone: credits, select arrows, floating button, international phone ---------- */
 body.is-search .fab{display:none}
+.fab{display:none}
 .hero .cap{margin:14px 0 0;max-width:100%}
 .hero .cap span{white-space:normal}
 .booking .row2 select.control{padding-left:34px;padding-right:8px}
@@ -523,6 +524,24 @@ body.is-search .fab{display:none}
   .booking .row2 .date-btn{font-size:12px;gap:4px;padding:0 8px}
   .booking .row2 .date-btn svg{width:13px;height:13px}
 }
+
+/* ---------- trust batch ---------- */
+.photo-note{font-size:12.5px;color:var(--muted);margin:0 0 12px;line-height:1.7;max-width:70ch}
+.nextsteps{background:var(--sky-2);border:1px solid var(--sky);border-radius:16px;padding:16px 18px;margin-bottom:16px}
+.nextsteps h2{font-size:16px;margin:0 0 10px;color:var(--ink)}
+.nextsteps ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.nextsteps li{display:flex;gap:9px;font-size:13.5px;line-height:1.65;color:var(--ink)}
+.nextsteps .n{flex:0 0 auto;width:22px;height:22px;border-radius:7px;background:var(--turq);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800;margin-top:2px}
+.paynotes .shortflow{color:var(--ink)}
+.site-footer .about-block{border-top:1px solid var(--line);margin-top:24px;padding-top:18px}
+.site-footer .about-block p{max-width:640px;margin:0 0 8px;font-size:13.5px;line-height:1.9;color:var(--muted)}
+.site-footer .about-reply{font-weight:700;color:var(--ink)!important}
+.site-footer .about-link{display:inline-flex;align-items:center;min-height:44px;color:var(--turq-ink);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.about-wrap{max-width:760px}
+.about-block p{font-size:15px;line-height:1.9}
+.about-block .contact-list{list-style:none;margin:14px 0 6px;padding:0;display:grid;gap:6px;font-size:14px}
+.about-block .contact-list li{display:flex;gap:8px;flex-wrap:wrap}
+.about-block .contact-list a{color:var(--turq-ink);font-weight:700;direction:ltr;unicode-bidi:embed}
 </style>
 </head>
 <body>
@@ -569,6 +588,12 @@ body.is-search .fab{display:none}
       </ul>
       <p class="contact-line" data-i18n="footer.line">Hotels4u منصة مصرية لحجز الفنادق في مصر. الأسعار المعروضة تقديرية، والسعر النهائي بيتأكد على واتساب قبل الدفع.</p>
     </div>
+    <div class="about-block">
+      <b data-i18n="about.title">مين إحنا</b>
+      <p data-i18n="about.body">إحنا Hotels4u، منصة مصرية صغيرة بتعرض فنادق مصر. إحنا مش الفندق، ومش بناخد أي فلوس على الموقع. شغلنا إننا نوصلك بالفندق بسعر واضح، ونتأكدلك من التوفر قبل ما تدفع أي حاجة.</p>
+      <p class="about-reply" data-i18n="about.reply">بنجاوب في أسرع وقت، وعادة في نفس اليوم.</p>
+      <a class="about-link" href="#/about" data-i18n="about.more">اعرف أكتر</a>
+    </div>
     <div class="credits">
       <span data-i18n="footer.credits1">الأسعار المعروضة تقديرية للعرض فقط وليست عروضًا مؤكدة، وتُحدَّد نهائيًا عند تأكيد الحجز عبر واتساب.</span><br>
       <span data-i18n="footer.credits2a">بيانات الفنادق والمواقع الجغرافية من</span> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> <span data-i18n="footer.credits2b">© مساهمو OpenStreetMap (رخصة ODbL).</span><br>
@@ -604,6 +629,14 @@ const I18N={
   "common.nights": "ليالٍ",
   "common.est": "تقديري",
   "common.estFull": "سعر تقديري للعرض، ويُأكَّد نهائيًا على واتساب",
+  "steps.short": "تبعت الطلب على واتساب، بنكلم الفندق في نفس اليوم، ونرد عليك بالسعر النهائي ونوع الغرفة وسياسة الإلغاء وصور الفندق، وانت اللي تقرر. مفيش أي مبلغ بيتدفع قبل كده.",
+  "steps.s4": "انت اللي تقرر تأكد ولا لأ. مفيش أي مبلغ بيتدفع قبل كده.",
+  "steps.s3": "نرد عليك بالسعر النهائي، ونوع الغرفة، وسياسة الإلغاء، وصور الفندق.",
+  "steps.s2": "بنكلم الفندق في نفس اليوم ونسأل عن التوفر والسعر الحقيقي.",
+  "steps.s1": "تبعت الطلب على واتساب.",
+  "steps.title": "إيه اللي بيحصل بعد كده",
+  "photo.noteB": "، مش صورة الفندق نفسه. عايز تشوف صور الفندق الحقيقية؟ ابعتلنا على واتساب وهنبعتلك صوره ونوع الغرفة المتاحة.",
+  "photo.noteA": "الصورة دي صورة عامة لمنطقة ",
   "meta.desc": "فنادق في القاهرة والإسكندرية وشرم الشيخ والغردقة والأقصر وأسوان. اختر المدينة والتواريخ وعدد الضيوف، وأرسل طلب الحجز على واتساب في دقيقة.",
   "credits.p9": "النيل عند الغروب",
   "credits.p8": "أسوان",
@@ -735,7 +768,7 @@ const I18N={
   "book.namePh": "مثال: محمد أحمد",
   "book.phoneIntPh": "رقم الموبايل",
   "book.ccLabel": "كود الدولة",
-  "book.btn": "احجز الآن على واتساب",
+  "book.btn": "اطلب السعر الحقيقي والتوفر",
   "book.hint": "هتفتح رسالة واتساب فيها كل تفاصيل الطلب. ابعتها وهنرد عليك للتأكيد.",
   "book.errName": "اكتب الاسم الكامل (3 حروف على الأقل)",
   "book.errPhone": "اكتب رقم موبايل صحيح، مثال: 01012345678",
@@ -772,6 +805,11 @@ const I18N={
   "footer.waLabel": "واتساب:",
   "footer.emailLabel": "البريد:",
   "footer.line": "Hotels4u منصة مصرية لحجز الفنادق في مصر. الأسعار المعروضة تقديرية، والسعر النهائي بيتأكد على واتساب قبل الدفع.",
+  "num.4": "٤",
+  "about.more": "اعرف أكتر",
+  "about.reply": "بنجاوب في أسرع وقت، وعادة في نفس اليوم.",
+  "about.body": "إحنا Hotels4u، منصة مصرية صغيرة بتعرض فنادق مصر. إحنا مش الفندق، ومش بناخد أي فلوس على الموقع. شغلنا إننا نوصلك بالفندق بسعر واضح، ونتأكدلك من التوفر قبل ما تدفع أي حاجة.",
+  "about.title": "مين إحنا",
   "footer.credits1": "الأسعار المعروضة تقديرية للاسترشاد فقط وليست عروضًا مؤكدة، وتُحدَّد نهائيًا عند تأكيد الحجز عبر واتساب.",
   "footer.credits2a": "بيانات الفنادق والمواقع الجغرافية من",
   "footer.credits2b": "© مساهمو OpenStreetMap (رخصة ODbL).",
@@ -811,6 +849,14 @@ const I18N={
   "common.nights": "nights",
   "common.est": "estimate",
   "common.estFull": "Estimated price for reference, confirmed on WhatsApp",
+  "steps.short": "You send the request on WhatsApp, we call the hotel the same day, then we reply with the final price, the room type, the cancellation policy and photos of the hotel. You decide whether to confirm, and nothing is paid before that.",
+  "steps.s4": "You decide whether to confirm. Nothing is paid before that.",
+  "steps.s3": "We reply with the final price, the room type, the cancellation policy and photos of the hotel.",
+  "steps.s2": "We call the hotel the same day and ask about availability and the real price.",
+  "steps.s1": "You send the request on WhatsApp.",
+  "steps.title": "What happens next",
+  "photo.noteB": " area, not a photo of the hotel itself. Want to see the hotel's real photos? Message us on WhatsApp and we will send you its photos and the room type available.",
+  "photo.noteA": "This is a general photo of the ",
   "meta.desc": "Hotels in Cairo, Alexandria, Sharm El Sheikh, Hurghada, Luxor and Aswan. Pick your city, dates and guests, and send your booking request on WhatsApp in a minute.",
   "credits.p9": "The Nile at sunset",
   "credits.p8": "Aswan",
@@ -942,7 +988,7 @@ const I18N={
   "book.namePh": "e.g. Ahmed Mohamed",
   "book.phoneIntPh": "Mobile number",
   "book.ccLabel": "Country code",
-  "book.btn": "Book now on WhatsApp",
+  "book.btn": "Request the real price and availability",
   "book.hint": "A WhatsApp message opens with all the details of your request. Send it and we will reply to confirm.",
   "book.errName": "Enter your full name (at least 3 letters)",
   "book.errPhone": "Enter a valid mobile number, e.g. 01012345678",
@@ -979,6 +1025,11 @@ const I18N={
   "footer.waLabel": "WhatsApp:",
   "footer.emailLabel": "Email:",
   "footer.line": "Hotels4u is an Egyptian hotel booking platform for stays in Egypt. Prices shown are estimates; the final rate is confirmed on WhatsApp before you pay.",
+  "num.4": "4",
+  "about.more": "More about us",
+  "about.reply": "We reply as fast as we can, usually the same day.",
+  "about.body": "We are Hotels4u, a small Egyptian platform that lists hotels in Egypt. We are not the hotel, and we take no money on this site. Our job is to connect you with the hotel at a clear price and to confirm availability before you pay anything.",
+  "about.title": "Who we are",
   "footer.credits1": "Prices shown are estimates for reference only and not confirmed offers. The final rate is set when the booking is confirmed on WhatsApp.",
   "footer.credits2a": "Hotel and location data from",
   "footer.credits2b": "© OpenStreetMap contributors (ODbL licence).",
@@ -1018,6 +1069,14 @@ const I18N={
   "common.nights": "nuits",
   "common.est": "estimation",
   "common.estFull": "Prix estimé, à confirmer sur WhatsApp",
+  "steps.short": "Vous envoyez la demande sur WhatsApp, nous appelons l'hôtel le jour même, puis nous vous répondons avec le prix final, le type de chambre, la politique d'annulation et les photos de l'hôtel. C'est vous qui décidez, et rien n'est payé avant.",
+  "steps.s4": "C'est vous qui décidez de confirmer. Rien n'est payé avant.",
+  "steps.s3": "Nous vous répondons avec le prix final, le type de chambre, la politique d'annulation et les photos de l'hôtel.",
+  "steps.s2": "Nous appelons l'hôtel le jour même pour connaître la disponibilité et le vrai prix.",
+  "steps.s1": "Vous envoyez la demande sur WhatsApp.",
+  "steps.title": "Ce qui se passe ensuite",
+  "photo.noteB": ", et non de l'hôtel. Vous voulez voir les vraies photos de l'hôtel ? Écrivez-nous sur WhatsApp et nous vous enverrons ses photos et le type de chambre disponible.",
+  "photo.noteA": "Photo générale de la zone de ",
   "meta.desc": "Des hôtels au Caire, à Alexandrie, Charm el-Cheikh, Hurghada, Louxor et Assouan. Choisissez ville, dates et voyageurs, puis envoyez votre demande sur WhatsApp en une minute.",
   "credits.p9": "Le Nil au coucher du soleil",
   "credits.p8": "Assouan",
@@ -1149,7 +1208,7 @@ const I18N={
   "book.namePh": "ex. Ahmed Mohamed",
   "book.phoneIntPh": "Numéro de mobile",
   "book.ccLabel": "Indicatif",
-  "book.btn": "Réserver sur WhatsApp",
+  "book.btn": "Demander le vrai prix et la disponibilité",
   "book.hint": "Un message WhatsApp s'ouvre avec tous les détails de votre demande. Envoyez-le et nous vous répondons pour confirmer.",
   "book.errName": "Indiquez votre nom complet (3 lettres minimum)",
   "book.errPhone": "Indiquez un numéro valide, ex. 01012345678",
@@ -1186,6 +1245,11 @@ const I18N={
   "footer.waLabel": "WhatsApp :",
   "footer.emailLabel": "E-mail :",
   "footer.line": "Hotels4u est une plateforme égyptienne de réservation d'hôtels en Égypte. Les prix affichés sont des estimations ; le tarif final est confirmé sur WhatsApp avant paiement.",
+  "num.4": "4",
+  "about.more": "En savoir plus",
+  "about.reply": "Nous répondons au plus vite, en général le jour même.",
+  "about.body": "Nous sommes Hotels4u, une petite plateforme égyptienne qui présente des hôtels en Égypte. Nous ne sommes pas l'hôtel et nous n'encaissons rien sur ce site. Notre travail est de vous mettre en relation avec l'hôtel à un prix clair et de confirmer la disponibilité avant tout paiement.",
+  "about.title": "Qui nous sommes",
   "footer.credits1": "Les prix affichés sont des estimations et non des offres confirmées. Le tarif final est fixé lors de la confirmation de la réservation sur WhatsApp.",
   "footer.credits2a": "Données des hôtels et des lieux issues de",
   "footer.credits2b": "© contributeurs OpenStreetMap (licence ODbL).",
@@ -1225,6 +1289,14 @@ const I18N={
   "common.nights": "notti",
   "common.est": "stima",
   "common.estFull": "Prezzo stimato, da confermare su WhatsApp",
+  "steps.short": "Invii la richiesta su WhatsApp, chiamiamo l'hotel lo stesso giorno, poi ti rispondiamo con prezzo finale, tipo di camera, politica di cancellazione e foto dell'hotel. Decidi tu se confermare e non si paga nulla prima.",
+  "steps.s4": "Decidi tu se confermare. Non si paga nulla prima.",
+  "steps.s3": "Ti rispondiamo con il prezzo finale, il tipo di camera, la politica di cancellazione e le foto dell'hotel.",
+  "steps.s2": "Chiamiamo l'hotel lo stesso giorno e chiediamo disponibilità e prezzo reale.",
+  "steps.s1": "Invii la richiesta su WhatsApp.",
+  "steps.title": "Cosa succede dopo",
+  "photo.noteB": ", non dell'hotel. Vuoi vedere le foto reali dell'hotel? Scrivici su WhatsApp e ti mandiamo le sue foto e il tipo di camera disponibile.",
+  "photo.noteA": "Foto generale della zona di ",
   "meta.desc": "Hotel a Il Cairo, Alessandria, Sharm el-Sheikh, Hurghada, Luxor e Assuan. Scegli città, date e ospiti e invia la richiesta su WhatsApp in un minuto.",
   "credits.p9": "Il Nilo al tramonto",
   "credits.p8": "Assuan",
@@ -1356,7 +1428,7 @@ const I18N={
   "book.namePh": "es. Ahmed Mohamed",
   "book.phoneIntPh": "Numero di cellulare",
   "book.ccLabel": "Prefisso",
-  "book.btn": "Prenota su WhatsApp",
+  "book.btn": "Chiedi il prezzo reale e la disponibilità",
   "book.hint": "Si apre un messaggio WhatsApp con tutti i dettagli della richiesta. Invialo e ti rispondiamo per confermare.",
   "book.errName": "Scrivi nome e cognome (almeno 3 lettere)",
   "book.errPhone": "Scrivi un numero valido, es. 01012345678",
@@ -1393,6 +1465,11 @@ const I18N={
   "footer.waLabel": "WhatsApp:",
   "footer.emailLabel": "Email:",
   "footer.line": "Hotels4u è una piattaforma egiziana per prenotare hotel in Egitto. I prezzi mostrati sono stime; la tariffa finale si conferma su WhatsApp prima del pagamento.",
+  "num.4": "4",
+  "about.more": "Scopri di più",
+  "about.reply": "Rispondiamo il prima possibile, di solito lo stesso giorno.",
+  "about.body": "Siamo Hotels4u, una piccola piattaforma egiziana che presenta hotel in Egitto. Non siamo l'hotel e non incassiamo nulla su questo sito. Il nostro lavoro è metterti in contatto con l'hotel a un prezzo chiaro e confermare la disponibilità prima di qualsiasi pagamento.",
+  "about.title": "Chi siamo",
   "footer.credits1": "I prezzi mostrati sono stime e non offerte confermate. La tariffa finale si definisce alla conferma della prenotazione su WhatsApp.",
   "footer.credits2a": "Dati su hotel e luoghi da",
   "footer.credits2b": "© collaboratori OpenStreetMap (licenza ODbL).",
@@ -1432,6 +1509,14 @@ const I18N={
   "common.nights": "ночей",
   "common.est": "ориентировочно",
   "common.estFull": "Ориентировочная цена, подтверждается в WhatsApp",
+  "steps.short": "Вы отправляете заявку в WhatsApp, мы в тот же день звоним в отель и отвечаем вам с итоговой ценой, типом номера, условиями отмены и фото отеля. Решаете вы, и до этого ничего не платится.",
+  "steps.s4": "Вы решаете, подтверждать или нет. До этого ничего не платится.",
+  "steps.s3": "Мы отвечаем с итоговой ценой, типом номера, условиями отмены и фото отеля.",
+  "steps.s2": "В тот же день мы звоним в отель и спрашиваем о наличии и реальной цене.",
+  "steps.s1": "Вы отправляете заявку в WhatsApp.",
+  "steps.title": "Что происходит дальше",
+  "photo.noteB": ", а не самого отеля. Хотите увидеть настоящие фото отеля? Напишите нам в WhatsApp, и мы пришлём его фото и доступный тип номера.",
+  "photo.noteA": "Это общее фото района ",
   "meta.desc": "Отели в Каире, Александрии, Шарм-эль-Шейхе, Хургаде, Луксоре и Асуане. Выберите город, даты и гостей и отправьте заявку в WhatsApp за минуту.",
   "credits.p9": "Нил на закате",
   "credits.p8": "Асуан",
@@ -1563,7 +1648,7 @@ const I18N={
   "book.namePh": "например, Ахмед Мохамед",
   "book.phoneIntPh": "Номер мобильного",
   "book.ccLabel": "Код страны",
-  "book.btn": "Забронировать в WhatsApp",
+  "book.btn": "Узнать реальную цену и наличие",
   "book.hint": "Откроется сообщение WhatsApp со всеми деталями заявки. Отправьте его, и мы ответим для подтверждения.",
   "book.errName": "Укажите имя и фамилию (не менее 3 букв)",
   "book.errPhone": "Укажите корректный номер, например 01012345678",
@@ -1600,6 +1685,11 @@ const I18N={
   "footer.waLabel": "WhatsApp:",
   "footer.emailLabel": "Почта:",
   "footer.line": "Hotels4u — египетская платформа бронирования отелей в Египте. Указанные цены ориентировочные; итоговую стоимость подтверждаем в WhatsApp до оплаты.",
+  "num.4": "4",
+  "about.more": "Подробнее о нас",
+  "about.reply": "Мы отвечаем как можно быстрее, обычно в тот же день.",
+  "about.body": "Мы Hotels4u — небольшая египетская платформа, которая показывает отели Египта. Мы не отель и не принимаем деньги на сайте. Наша работа — связать вас с отелем по понятной цене и подтвердить наличие до любой оплаты.",
+  "about.title": "Кто мы",
   "footer.credits1": "Указанные цены ориентировочные и не являются подтверждённым предложением. Итоговая стоимость определяется при подтверждении брони в WhatsApp.",
   "footer.credits2a": "Данные об отелях и местах из",
   "footer.credits2b": "© участники OpenStreetMap (лицензия ODbL).",
@@ -2068,6 +2158,12 @@ function bbox(h){
   const dl=0.006,dla=0.004;
   return (h.lon-dl)+','+(h.lat-dla)+','+(h.lon+dl)+','+(h.lat+dla);
 }
+function nextSteps(){
+  const rows=[['num.1','steps.s1'],['num.2','steps.s2'],['num.3','steps.s3'],['num.4','steps.s4']];
+  return '<div class="nextsteps"><h2>'+t('steps.title')+'</h2><ol>'
+    +rows.map(function(r){return '<li><span class="n">'+t(r[0])+'</span><span>'+t(r[1])+'</span></li>';}).join('')
+    +'</ol></div>';
+}
 function bookingCard(h,st){
   const n=(st.in&&st.out&&st.out>st.in)?nights(st.in,st.out):0;
   const rooms=roomsOf(st.rooms);
@@ -2202,11 +2298,24 @@ function viewHome(){
     +'</ol>'
     +'<div class="paynotes">'
     +'<p>{{home.pay.n1}}</p>'
+    +'<p class="shortflow">{{steps.short}}</p>'
     +'<p>{{home.pay.n2}}</p>'
     +'</div>'
     +'</div></div></section>';
 }
 
+function viewAbout(){
+  return '<section class="sec"><div class="wrap about-wrap">'
+    +'<h1 class="dtitle">{{about.title}}</h1>'
+    +'<div class="block about-block">'
+    +'<p>{{about.body}}</p>'
+    +'<ul class="contact-list">'
+    +'<li><span>{{footer.waLabel}}</span><a href="'+waLink(t('wa.general'))+'" target="_blank" rel="noopener">01098609035</a></li>'
+    +'<li><span>{{footer.emailLabel}}</span><a href="mailto:elsayednabil11@gmail.com">elsayednabil11@gmail.com</a></li>'
+    +'</ul>'
+    +'<p class="fineprint">{{about.reply}}</p>'
+    +'</div></div></section>';
+}
 function viewSearch(r){
   const st={city:r.params.get('city')||'',in:r.params.get('in')||'',out:r.params.get('out')||'',guests:r.params.get('guests')||'2',rooms:r.params.get('rooms')||'1'};
   const c=cityById(st.city);
@@ -2250,13 +2359,14 @@ function viewHotel(r){
   const st={in:r.params.get('in')||'',out:r.params.get('out')||'',guests:r.params.get('guests')||'2',rooms:r.params.get('rooms')||'1'};
   return '<div class="wrap"><div class="detail">'
     +'<div class="col d-head">'
+    +'<p class="photo-note">'+t('photo.noteA')+t('city.'+c.id+'.name')+t('photo.noteB')+'</p>'
     +'<div class="crumbs"><a href="#/">{{nav.home}}</a>'+ICON.back+'<a href="#/search?city='+c.id+'">'+t('city.'+c.id+'.name')+'</a>'+ICON.back+'<span>'+hotelName(h)+'</span></div>'
     +'<div class="photo"><img src="'+c.img+'" srcset="'+c.imgS+' 400w, '+c.img+' 760w" sizes="(max-width:960px) 92vw,695px" alt="'+t('city.'+c.id+'.photo')+'" fetchpriority="high" width="760" height="507">'
-    +'<div class="cap">{{hotel.photoCap}}'+t('city.'+c.id+'.name')+' ('+t('city.'+c.id+'.photo')+'){{hotel.photoCapEnd}}</div></div>'
+    +'</div>'
     +'<h1 class="dtitle">'+hotelName(h)+'</h1>'
     +'<p class="dsub"><span>'+ICON.pin+hotelArea(h)+t('common.comma')+t('city.'+c.id+'.name')+'</span>'+(h.en!==hotelName(h)?'<span dir="ltr">'+h.en+'</span>':'')+'</p>'
     +'</div>'
-    +'<aside class="col d-side"><div class="booking">'+bookingCard(h,st)+'</div></aside>'
+    +'<aside class="col d-side">'+nextSteps()+'<div class="booking">'+bookingCard(h,st)+'</div></aside>'
     +'<div class="col d-body">'
     +'<div class="block"><h2>{{hotel.about}}</h2><p>'+hotelDesc(h)+'</p>'
     +'<p class="fineprint">{{hotel.aboutFine}}</p></div>'
@@ -2288,6 +2398,7 @@ function render(){
   let html;
   if(r.path.indexOf('/hotel/')===0) html=viewHotel(r);
   else if(r.path==='/search') html=viewSearch(r);
+  else if(r.path==='/about') html=viewAbout();
   else html=viewHome();
   app.innerHTML=tr(html);
   document.body.classList.toggle('is-hotel', r.path.indexOf('/hotel/')===0);
