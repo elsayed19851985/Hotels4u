@@ -550,6 +550,8 @@ body.is-search .fab{display:none}
 .lh-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .lh-btns .btn{min-height:48px}
 .site-footer .about-link + .about-link{margin-inline-start:18px}
+
+.paynotes .promiseline{color:var(--ink);font-weight:600}
 </style>
 </head>
 <body>
@@ -731,7 +733,7 @@ const I18N={
   "home.how.notice": "الأسعار المعروضة تقديرية للعرض فقط، وبتتأكد نهائيًا مع الفندق على واتساب قبل أي دفع.",
   "home.pay.title": "إزاي بتحجز وتدفع",
   "home.pay.s1": "اختار الفندق والتواريخ وابعت طلب الحجز.",
-  "home.pay.s2": "نأكدلك التوفر والسعر النهائي على واتساب خلال ساعات.",
+  "home.pay.s2": "نأكدلك التوفر والسعر النهائي على واتساب.",
   "home.pay.s3": "بعد ما تأكد، بتحوّل المبلغ بإنستاباي أو تحويل بنكي، وبنبعتلك تأكيد الحجز باسمك.",
   "home.pay.n1": "مفيش أي مبلغ بيتخصم منك قبل ما نأكد الحجز.",
   "home.pay.n2": "ولو حبيت تلغي بعد الدفع، سياسة الإلغاء بتتكتب في تأكيد الحجز اللي بيوصلك على واتساب قبل ما تدفع، وبتتبع سياسة الفندق نفسه.",
@@ -749,7 +751,8 @@ const I18N={
   "dp.today": "اليوم",
   "results.allCities": "كل المدن",
   "results.allHotels": "كل الفنادق",
-  "results.sub": "، مرتبة من الأرخص للأغلى. الأسعار تقديرية للاسترشاد فقط.",
+  "results.sub": "%n في %city، مرتبة من الأرخص للأغلى. الأسعار تقديرية للاسترشاد فقط.",
+  "results.subAll": "%n، مرتبة من الأرخص للأغلى. الأسعار تقديرية للاسترشاد فقط.",
   "results.apply": "اعرض الأسعار",
   "results.pickDates": "اختار تواريخك",
   "results.edit": "تعديل البحث",
@@ -816,6 +819,12 @@ const I18N={
   "footer.line": "Hotels4u منصة مصرية لحجز الفنادق في مصر. الأسعار المعروضة تقديرية، والسعر النهائي بيتأكد على واتساب قبل الدفع.",
   "num.4": "٤",
   "about.more": "اعرف أكتر",
+  "sel.many": "%n فنادق مختارة",
+  "sel.few": "فندقان مختاران",
+  "sel.one": "فندق واحد مختار",
+  "num.5": "٥",
+  "steps.cancel": "سياسة الإلغاء هي سياسة الفندق، وهنبعتلك نسخة مكتوبة منها قبل أي دفع.",
+  "promise.line": "بنرد على كل طلب في أسرع وقت، وعادة في نفس اليوم.",
   "hotels.p4": "ابعتلنا على واتساب أو على الإيميل، وهنرد عليك.",
   "hotels.p3": "عايزين منكم: سعر صافي للغرفة المزدوجة بالفطار، سياسة الإلغاء المكتوبة، و٣ أو ٤ صور بجودة عالية.",
   "hotels.p2": "إحنا قناة جديدة بتجيب لكم ضيوف. الضيف بيدفع لنا، وإحنا بندفعلكم صافي بعد إقامته.",
@@ -826,7 +835,7 @@ const I18N={
   "money.body2": "إحنا بنكسب فرق بسيط بين سعر الفندق الصافي والسعر اللي بتشوفه على المنصة.",
   "money.body1": "الفندق مش بيدفع لنا حاجة. مفيش عمولة، مفيش اشتراك، مفيش رسوم إضافة.",
   "money.title": "إحنا بنكسب إزاي",
-  "about.reply": "بنجاوب في أسرع وقت، وعادة في نفس اليوم.",
+  "about.reply": "بنرد على كل طلب في أسرع وقت، وعادة في نفس اليوم.",
   "about.body": "إحنا Hotels4u، منصة مصرية صغيرة بتعرض فنادق مصر. إحنا مش الفندق، ومش بناخد أي فلوس على الموقع. شغلنا إننا نوصلك بالفندق بسعر واضح، ونتأكدلك من التوفر قبل ما تدفع أي حاجة.",
   "about.title": "مين إحنا",
   "footer.credits1": "الأسعار المعروضة تقديرية للاسترشاد فقط وليست عروضًا مؤكدة، وتُحدَّد نهائيًا عند تأكيد الحجز عبر واتساب.",
@@ -961,7 +970,7 @@ const I18N={
   "home.how.notice": "The prices shown are estimates for reference only. The final rate is confirmed with the hotel on WhatsApp before any payment.",
   "home.pay.title": "How booking and payment work",
   "home.pay.s1": "Choose your hotel and dates and send the booking request.",
-  "home.pay.s2": "We confirm availability and the final price on WhatsApp within a few hours.",
+  "home.pay.s2": "We confirm availability and the final price on WhatsApp.",
   "home.pay.s3": "Once it is confirmed, you transfer the amount by InstaPay or bank transfer and we send you the booking confirmation in your name.",
   "home.pay.n1": "Nothing is charged to you before we confirm the booking.",
   "home.pay.n2": "If you cancel after paying, the cancellation policy is written in the confirmation you receive on WhatsApp before you pay, and it follows the hotel's own policy.",
@@ -979,7 +988,8 @@ const I18N={
   "dp.today": "Today",
   "results.allCities": "All cities",
   "results.allHotels": "All hotels",
-  "results.sub": ", cheapest first. Prices are estimates for reference only.",
+  "results.sub": "%n in %city, cheapest first. Prices are estimates for reference only.",
+  "results.subAll": "%n, cheapest first. Prices are estimates for reference only.",
   "results.apply": "Show prices",
   "results.pickDates": "Pick your dates",
   "results.edit": "Change search",
@@ -1046,6 +1056,12 @@ const I18N={
   "footer.line": "Hotels4u is an Egyptian hotel booking platform for stays in Egypt. Prices shown are estimates; the final rate is confirmed on WhatsApp before you pay.",
   "num.4": "4",
   "about.more": "More about us",
+  "sel.many": "%n selected hotels",
+  "sel.few": "%n selected hotels",
+  "sel.one": "1 selected hotel",
+  "num.5": "5",
+  "steps.cancel": "The cancellation policy is the hotel's own policy, and we will send you a written copy of it before any payment.",
+  "promise.line": "We answer every request as fast as we can, usually the same day.",
   "hotels.p4": "Write to us on WhatsApp or by email, and we will reply.",
   "hotels.p3": "What we need from you: a net rate for a double room with breakfast, your cancellation policy in writing, and three or four high-quality photos.",
   "hotels.p2": "We are a new channel that brings you guests. The guest pays us, and we pay you the net amount after the stay.",
@@ -1056,7 +1072,7 @@ const I18N={
   "money.body2": "We earn a small difference between the hotel's net price and the price you see on the platform.",
   "money.body1": "The hotel pays us nothing. No commission, no subscription, no listing fee.",
   "money.title": "How we make money",
-  "about.reply": "We reply as fast as we can, usually the same day.",
+  "about.reply": "We answer every request as fast as we can, usually the same day.",
   "about.body": "We are Hotels4u, a small Egyptian platform that lists hotels in Egypt. We are not the hotel, and we take no money on this site. Our job is to connect you with the hotel at a clear price and to confirm availability before you pay anything.",
   "about.title": "Who we are",
   "footer.credits1": "Prices shown are estimates for reference only and not confirmed offers. The final rate is set when the booking is confirmed on WhatsApp.",
@@ -1191,7 +1207,7 @@ const I18N={
   "home.how.notice": "Les prix affichés sont des estimations. Le tarif final est confirmé avec l'hôtel sur WhatsApp avant tout paiement.",
   "home.pay.title": "Réserver et payer",
   "home.pay.s1": "Choisissez votre hôtel et vos dates, puis envoyez la demande de réservation.",
-  "home.pay.s2": "Nous confirmons la disponibilité et le prix final sur WhatsApp en quelques heures.",
+  "home.pay.s2": "Nous confirmons la disponibilité et le prix final sur WhatsApp.",
   "home.pay.s3": "Une fois la réservation confirmée, vous réglez par InstaPay ou virement bancaire et nous vous envoyons la confirmation à votre nom.",
   "home.pay.n1": "Rien ne vous est débité avant la confirmation de la réservation.",
   "home.pay.n2": "En cas d'annulation après paiement, les conditions sont écrites dans la confirmation que vous recevez sur WhatsApp avant de payer, et suivent la politique de l'hôtel.",
@@ -1209,7 +1225,8 @@ const I18N={
   "dp.today": "Aujourd'hui",
   "results.allCities": "Toutes les villes",
   "results.allHotels": "Tous les hôtels",
-  "results.sub": ", du moins cher au plus cher. Les prix sont des estimations.",
+  "results.sub": "%n · %city, du moins cher au plus cher. Les prix sont des estimations.",
+  "results.subAll": "%n, du moins cher au plus cher. Les prix sont des estimations.",
   "results.apply": "Voir les prix",
   "results.pickDates": "Choisissez vos dates",
   "results.edit": "Modifier la recherche",
@@ -1276,6 +1293,12 @@ const I18N={
   "footer.line": "Hotels4u est une plateforme égyptienne de réservation d'hôtels en Égypte. Les prix affichés sont des estimations ; le tarif final est confirmé sur WhatsApp avant paiement.",
   "num.4": "4",
   "about.more": "En savoir plus",
+  "sel.many": "%n hôtels sélectionnés",
+  "sel.few": "%n hôtels sélectionnés",
+  "sel.one": "1 hôtel sélectionné",
+  "num.5": "5",
+  "steps.cancel": "La politique d'annulation est celle de l'hôtel, et nous vous en enverrons une copie écrite avant tout paiement.",
+  "promise.line": "Nous répondons à chaque demande au plus vite, en général le jour même.",
   "hotels.p4": "Écrivez-nous sur WhatsApp ou par e-mail, et nous vous répondrons.",
   "hotels.p3": "Ce dont nous avons besoin : un tarif net pour une chambre double avec petit-déjeuner, votre politique d'annulation par écrit et trois ou quatre photos de bonne qualité.",
   "hotels.p2": "Nous sommes un nouveau canal qui vous apporte des clients. Le client nous paie et nous vous versons le montant net après le séjour.",
@@ -1286,7 +1309,7 @@ const I18N={
   "money.body2": "Nous gagnons une petite différence entre le prix net de l'hôtel et le prix affiché sur la plateforme.",
   "money.body1": "L'hôtel ne nous paie rien. Pas de commission, pas d'abonnement, pas de frais d'inscription.",
   "money.title": "Comment nous gagnons de l'argent",
-  "about.reply": "Nous répondons au plus vite, en général le jour même.",
+  "about.reply": "Nous répondons à chaque demande au plus vite, en général le jour même.",
   "about.body": "Nous sommes Hotels4u, une petite plateforme égyptienne qui présente des hôtels en Égypte. Nous ne sommes pas l'hôtel et nous n'encaissons rien sur ce site. Notre travail est de vous mettre en relation avec l'hôtel à un prix clair et de confirmer la disponibilité avant tout paiement.",
   "about.title": "Qui nous sommes",
   "footer.credits1": "Les prix affichés sont des estimations et non des offres confirmées. Le tarif final est fixé lors de la confirmation de la réservation sur WhatsApp.",
@@ -1421,7 +1444,7 @@ const I18N={
   "home.how.notice": "I prezzi mostrati sono stime. La tariffa finale si conferma con l'hotel su WhatsApp prima di qualsiasi pagamento.",
   "home.pay.title": "Come si prenota e si paga",
   "home.pay.s1": "Scegli l'hotel e le date e invia la richiesta di prenotazione.",
-  "home.pay.s2": "Confermiamo disponibilità e prezzo finale su WhatsApp in poche ore.",
+  "home.pay.s2": "Confermiamo disponibilità e prezzo finale su WhatsApp.",
   "home.pay.s3": "Dopo la conferma paghi con InstaPay o bonifico bancario e ti inviamo la conferma della prenotazione a tuo nome.",
   "home.pay.n1": "Non ti viene addebitato nulla prima della conferma della prenotazione.",
   "home.pay.n2": "Se cancelli dopo il pagamento, le condizioni sono scritte nella conferma che ricevi su WhatsApp prima di pagare e seguono la politica dell'hotel.",
@@ -1439,7 +1462,8 @@ const I18N={
   "dp.today": "Oggi",
   "results.allCities": "Tutte le città",
   "results.allHotels": "Tutti gli hotel",
-  "results.sub": ", dal più economico. I prezzi sono stime.",
+  "results.sub": "%n · %city, dal più economico. I prezzi sono stime.",
+  "results.subAll": "%n, dal più economico. I prezzi sono stime.",
   "results.apply": "Mostra i prezzi",
   "results.pickDates": "Scegli le date",
   "results.edit": "Modifica ricerca",
@@ -1506,6 +1530,12 @@ const I18N={
   "footer.line": "Hotels4u è una piattaforma egiziana per prenotare hotel in Egitto. I prezzi mostrati sono stime; la tariffa finale si conferma su WhatsApp prima del pagamento.",
   "num.4": "4",
   "about.more": "Scopri di più",
+  "sel.many": "%n hotel selezionati",
+  "sel.few": "%n hotel selezionati",
+  "sel.one": "1 hotel selezionato",
+  "num.5": "5",
+  "steps.cancel": "La politica di cancellazione è quella dell'hotel e te ne invieremo una copia scritta prima di qualsiasi pagamento.",
+  "promise.line": "Rispondiamo a ogni richiesta il prima possibile, di solito lo stesso giorno.",
   "hotels.p4": "Scrivici su WhatsApp o via email e ti risponderemo.",
   "hotels.p3": "Ci serve da voi: una tariffa netta per una camera doppia con colazione, la politica di cancellazione per iscritto e tre o quattro foto di buona qualità.",
   "hotels.p2": "Siamo un nuovo canale che ti porta ospiti. L'ospite paga noi e noi ti paghiamo l'importo netto dopo il soggiorno.",
@@ -1516,7 +1546,7 @@ const I18N={
   "money.body2": "Guadagniamo una piccola differenza tra il prezzo netto dell'hotel e il prezzo che vedi sulla piattaforma.",
   "money.body1": "L'hotel non ci paga nulla. Nessuna commissione, nessun abbonamento, nessun costo di inserimento.",
   "money.title": "Come guadagniamo",
-  "about.reply": "Rispondiamo il prima possibile, di solito lo stesso giorno.",
+  "about.reply": "Rispondiamo a ogni richiesta il prima possibile, di solito lo stesso giorno.",
   "about.body": "Siamo Hotels4u, una piccola piattaforma egiziana che presenta hotel in Egitto. Non siamo l'hotel e non incassiamo nulla su questo sito. Il nostro lavoro è metterti in contatto con l'hotel a un prezzo chiaro e confermare la disponibilità prima di qualsiasi pagamento.",
   "about.title": "Chi siamo",
   "footer.credits1": "I prezzi mostrati sono stime e non offerte confermate. La tariffa finale si definisce alla conferma della prenotazione su WhatsApp.",
@@ -1651,7 +1681,7 @@ const I18N={
   "home.how.notice": "Указанные цены ориентировочные. Итоговую стоимость мы подтверждаем с отелем в WhatsApp до любой оплаты.",
   "home.pay.title": "Как проходит бронирование и оплата",
   "home.pay.s1": "Выберите отель и даты и отправьте заявку на бронирование.",
-  "home.pay.s2": "Мы подтверждаем наличие и итоговую цену в WhatsApp в течение нескольких часов.",
+  "home.pay.s2": "Мы подтверждаем наличие и итоговую цену в WhatsApp.",
   "home.pay.s3": "После подтверждения вы переводите сумму через InstaPay или банковским переводом, и мы присылаем подтверждение брони на ваше имя.",
   "home.pay.n1": "С вас ничего не списывают до подтверждения бронирования.",
   "home.pay.n2": "При отмене после оплаты условия указаны в подтверждении, которое вы получаете в WhatsApp до оплаты, и соответствуют правилам отеля.",
@@ -1669,7 +1699,8 @@ const I18N={
   "dp.today": "Сегодня",
   "results.allCities": "Все города",
   "results.allHotels": "Все отели",
-  "results.sub": ", от дешёвых к дорогим. Цены ориентировочные.",
+  "results.sub": "%n · %city, от дешёвых к дорогим. Цены ориентировочные.",
+  "results.subAll": "%n, от дешёвых к дорогим. Цены ориентировочные.",
   "results.apply": "Показать цены",
   "results.pickDates": "Выберите даты",
   "results.edit": "Изменить поиск",
@@ -1736,6 +1767,12 @@ const I18N={
   "footer.line": "Hotels4u — египетская платформа бронирования отелей в Египте. Указанные цены ориентировочные; итоговую стоимость подтверждаем в WhatsApp до оплаты.",
   "num.4": "4",
   "about.more": "Подробнее о нас",
+  "sel.many": "%n отобранных отелей",
+  "sel.few": "%n отобранных отеля",
+  "sel.one": "1 отобранный отель",
+  "num.5": "5",
+  "steps.cancel": "Условия отмены — это условия отеля, и мы пришлём вам их письменную копию до любой оплаты.",
+  "promise.line": "Мы отвечаем на каждую заявку как можно быстрее, обычно в тот же день.",
   "hotels.p4": "Напишите нам в WhatsApp или на почту, и мы ответим.",
   "hotels.p3": "Что нам нужно от вас: нетто-цена за двухместный номер с завтраком, условия отмены в письменном виде и три-четыре качественных фото.",
   "hotels.p2": "Мы новый канал, который приводит вам гостей. Гость платит нам, а мы переводим вам сумму нетто после проживания.",
@@ -1746,7 +1783,7 @@ const I18N={
   "money.body2": "Мы зарабатываем небольшую разницу между чистой ценой отеля и ценой, которую вы видите на платформе.",
   "money.body1": "Отель нам ничего не платит. Без комиссии, без подписки, без платы за размещение.",
   "money.title": "Как мы зарабатываем",
-  "about.reply": "Мы отвечаем как можно быстрее, обычно в тот же день.",
+  "about.reply": "Мы отвечаем на каждую заявку как можно быстрее, обычно в тот же день.",
   "about.body": "Мы Hotels4u — небольшая египетская платформа, которая показывает отели Египта. Мы не отель и не принимаем деньги на сайте. Наша работа — связать вас с отелем по понятной цене и подтвердить наличие до любой оплаты.",
   "about.title": "Кто мы",
   "footer.credits1": "Указанные цены ориентировочные и не являются подтверждённым предложением. Итоговая стоимость определяется при подтверждении брони в WhatsApp.",
@@ -1988,9 +2025,23 @@ const HOTELS=[
 
 const cityById=id=>CITIES.find(c=>c.id===id);
 const hotelById=id=>HOTELS.find(h=>h.id===id);
+function selCount(n){
+  n=Number(n)||0;
+  var key='sel.many';
+  if(LOCALE==='ru'){
+    const n10=n%10,n100=n%100;
+    key=(n10===1&&n100!==11)?'sel.one':((n10>=2&&n10<=4&&(n100<12||n100>14))?'sel.few':'sel.many');
+  } else if(n===1){ key='sel.one'; }
+  else if(LOCALE==='ar'&&n===2){ key='sel.few'; }
+  return t(key).replace('%n',n);
+}
+function resultsSub(n,cityName){
+  const tpl=cityName?t('results.sub'):t('results.subAll');
+  return tpl.replace('%n',selCount(n)).replace('%city',cityName||'');
+}
 
 /* ---------- international phone ---------- */
-const CC=[['EG','20'],['SA','966'],['AE','971'],['KW','965'],['QA','974'],['BH','973'],['OM','968'],['JO','962'],['LB','961'],['IQ','964'],['PS','970'],['LY','218'],['TN','216'],['DZ','213'],['MA','212'],['SD','249'],['YE','967'],['RU','7'],['UA','380'],['TR','90'],['GB','44'],['FR','33'],['IT','39'],['DE','49'],['NL','31'],['BE','32'],['ES','34'],['PT','351'],['CH','41'],['AT','43'],['SE','46'],['NO','47'],['DK','45'],['PL','48'],['CZ','420'],['US','1'],['CA','1'],['BR','55'],['IN','91'],['CN','86'],['JP','81']];
+const CC=[['RU','7'],['UA','380'],['GB','44'],['DE','49'],['PL','48'],['FR','33'],['IT','39'],['EG','20'],['SA','966'],['AE','971'],['KW','965'],['QA','974'],['BH','973'],['OM','968'],['JO','962'],['LB','961'],['IQ','964'],['PS','970'],['LY','218'],['TN','216'],['DZ','213'],['MA','212'],['SD','249'],['YE','967'],['TR','90'],['NL','31'],['BE','32'],['ES','34'],['PT','351'],['CH','41'],['AT','43'],['SE','46'],['NO','47'],['DK','45'],['CZ','420'],['US','1'],['CA','1'],['BR','55'],['IN','91'],['CN','86'],['JP','81']];
 function ccDefault(){
   try{ var s=localStorage.getItem('hotels4u-cc'); if(s&&CC.some(function(c){return c[0]===s;})) return s; }catch(e){}
   if(LOCALE==='ru') return 'RU';
@@ -2218,7 +2269,7 @@ function bbox(h){
   return (h.lon-dl)+','+(h.lat-dla)+','+(h.lon+dl)+','+(h.lat+dla);
 }
 function nextSteps(){
-  const rows=[['num.1','steps.s1'],['num.2','steps.s2'],['num.3','steps.s3'],['num.4','steps.s4']];
+  const rows=[['num.1','steps.s1'],['num.2','steps.s2'],['num.3','steps.s3'],['num.4','steps.cancel'],['num.5','steps.s4']];
   return '<div class="nextsteps"><h2>'+t('steps.title')+'</h2><ol>'
     +rows.map(function(r){return '<li><span class="n">'+t(r[0])+'</span><span>'+t(r[1])+'</span></li>';}).join('')
     +'</ol></div>';
@@ -2335,7 +2386,7 @@ function viewHome(){
       const n=HOTELS.filter(h=>h.city===c.id).length;
       return '<a class="city" href="#/search?city='+c.id+'&guests=2&rooms=1">'
         +'<img src="'+c.img+'" srcset="'+c.imgS+' 400w, '+c.img+' 760w" sizes="(max-width:560px) 92vw,(max-width:900px) 46vw,365px" alt="'+t('city.'+c.id+'.photo')+'" loading="lazy" decoding="async" width="760" height="507">'
-        +'<span class="txt"><b>'+t('city.'+c.id+'.name')+'</b><span>'+t('city.'+c.id+'.note')+'</span><em>'+hotelCount(n)+'</em></span></a>';
+        +'<span class="txt"><b>'+t('city.'+c.id+'.name')+'</b><span>'+t('city.'+c.id+'.note')+'</span><em>'+selCount(n)+'</em></span></a>';
     }).join('')
     +'</div></div></section>'
     +'<section class="sec tight" id="how"><div class="wrap">'
@@ -2359,6 +2410,7 @@ function viewHome(){
     +'<p>{{home.pay.n1}}</p>'
     +'<p class="shortflow">{{steps.short}}</p>'
     +'<p class="moneyshort">{{money.short}}</p>'
+    +'<p class="promiseline">{{promise.line}}</p>'
     +'<p>{{home.pay.n2}}</p>'
     +'</div>'
     +'</div></div></section>';
@@ -2387,6 +2439,7 @@ function viewListHotel(){
     +'<p>{{hotels.p2}}</p>'
     +'<p>{{hotels.p3}}</p>'
     +'<p>{{hotels.p4}}</p>'
+    +'<p class="fineprint">{{promise.line}}</p>'
     +'<div class="lh-btns">'
     +'<a class="btn btn-wa" id="lh-wa" href="#">'+ICON.wa+' {{nav.wa}}</a>'
     +'<a class="btn btn-line" href="mailto:elsayednabil11@gmail.com">{{footer.emailLabel}} elsayednabil11@gmail.com</a>'
@@ -2420,7 +2473,7 @@ function viewSearch(r){
     +'<section class="sec tight"><div class="wrap">'
     +'<div class="sf-wrap" id="sf-wrap">'+searchForm(st)+'</div>'
     +'<div class="head-row" style="margin-top:26px"><div><h2>'+(c?t('results.hotelsPrefix')+t('city.'+c.id+'.name'):t('results.allHotels'))+'</h2>'
-    +'<p class="sub">'+hotelCount(list.length)+'{{results.sub}}</p></div></div>'
+    +'<p class="sub">'+resultsSub(list.length,c?t('city.'+c.id+'.name'):'')+'</p></div></div>'
     +(list.length?'<div class="hotels">'+list.map(function(h){return hotelCard(h,st);}).join('')+'</div>':'<div class="empty">{{results.empty}}</div>')
     +'<div class="notice" style="margin-top:24px"><b>{{results.noteB}}</b> {{results.note}}</div>'
     +'</div></section>';
