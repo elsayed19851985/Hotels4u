@@ -542,6 +542,14 @@ body.is-search .fab{display:none}
 .about-block .contact-list{list-style:none;margin:14px 0 6px;padding:0;display:grid;gap:6px;font-size:14px}
 .about-block .contact-list li{display:flex;gap:8px;flex-wrap:wrap}
 .about-block .contact-list a{color:var(--turq-ink);font-weight:700;direction:ltr;unicode-bidi:embed}
+
+/* ---------- how we make money + hotels page ---------- */
+.money-block h2{font-size:17px;margin:0 0 10px;color:var(--ink)}
+.money-block p,.hotels-block p{font-size:15px;line-height:1.9;color:var(--ink);margin:0 0 10px}
+.paynotes .moneyshort{color:var(--ink);border-top:1px dashed var(--line);padding-top:8px}
+.lh-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.lh-btns .btn{min-height:48px}
+.site-footer .about-link + .about-link{margin-inline-start:18px}
 </style>
 </head>
 <body>
@@ -593,6 +601,7 @@ body.is-search .fab{display:none}
       <p data-i18n="about.body">إحنا Hotels4u، منصة مصرية صغيرة بتعرض فنادق مصر. إحنا مش الفندق، ومش بناخد أي فلوس على الموقع. شغلنا إننا نوصلك بالفندق بسعر واضح، ونتأكدلك من التوفر قبل ما تدفع أي حاجة.</p>
       <p class="about-reply" data-i18n="about.reply">بنجاوب في أسرع وقت، وعادة في نفس اليوم.</p>
       <a class="about-link" href="#/about" data-i18n="about.more">اعرف أكتر</a>
+      <a class="about-link" href="#/list-your-hotel" data-i18n="hotels.title">ضيف فندقك مجانًا</a>
     </div>
     <div class="credits">
       <span data-i18n="footer.credits1">الأسعار المعروضة تقديرية للعرض فقط وليست عروضًا مؤكدة، وتُحدَّد نهائيًا عند تأكيد الحجز عبر واتساب.</span><br>
@@ -807,6 +816,16 @@ const I18N={
   "footer.line": "Hotels4u منصة مصرية لحجز الفنادق في مصر. الأسعار المعروضة تقديرية، والسعر النهائي بيتأكد على واتساب قبل الدفع.",
   "num.4": "٤",
   "about.more": "اعرف أكتر",
+  "hotels.p4": "ابعتلنا على واتساب أو على الإيميل، وهنرد عليك.",
+  "hotels.p3": "عايزين منكم: سعر صافي للغرفة المزدوجة بالفطار، سياسة الإلغاء المكتوبة، و٣ أو ٤ صور بجودة عالية.",
+  "hotels.p2": "إحنا قناة جديدة بتجيب لكم ضيوف. الضيف بيدفع لنا، وإحنا بندفعلكم صافي بعد إقامته.",
+  "hotels.p1": "ضيف فندقك على Hotels4u مجانًا. مفيش عمولة، مفيش اشتراك، مفيش رسوم إضافة.",
+  "hotels.title": "ضيف فندقك مجانًا",
+  "money.short": "الفندق مش بيدفع لنا حاجة: مفيش عمولة ولا اشتراك. إحنا بنكسب فرق بسيط بين سعر الفندق الصافي والسعر اللي بتشوفه.",
+  "money.body3": "يعني الفندق بياخد حقه كامل، وانت بتشوف سعر واضح، ومفيش أي مبلغ بيتدفع قبل ما نأكد الحجز.",
+  "money.body2": "إحنا بنكسب فرق بسيط بين سعر الفندق الصافي والسعر اللي بتشوفه على المنصة.",
+  "money.body1": "الفندق مش بيدفع لنا حاجة. مفيش عمولة، مفيش اشتراك، مفيش رسوم إضافة.",
+  "money.title": "إحنا بنكسب إزاي",
   "about.reply": "بنجاوب في أسرع وقت، وعادة في نفس اليوم.",
   "about.body": "إحنا Hotels4u، منصة مصرية صغيرة بتعرض فنادق مصر. إحنا مش الفندق، ومش بناخد أي فلوس على الموقع. شغلنا إننا نوصلك بالفندق بسعر واضح، ونتأكدلك من التوفر قبل ما تدفع أي حاجة.",
   "about.title": "مين إحنا",
@@ -1027,6 +1046,16 @@ const I18N={
   "footer.line": "Hotels4u is an Egyptian hotel booking platform for stays in Egypt. Prices shown are estimates; the final rate is confirmed on WhatsApp before you pay.",
   "num.4": "4",
   "about.more": "More about us",
+  "hotels.p4": "Write to us on WhatsApp or by email, and we will reply.",
+  "hotels.p3": "What we need from you: a net rate for a double room with breakfast, your cancellation policy in writing, and three or four high-quality photos.",
+  "hotels.p2": "We are a new channel that brings you guests. The guest pays us, and we pay you the net amount after the stay.",
+  "hotels.p1": "List your hotel on Hotels4u for free. No commission, no subscription, no listing fee.",
+  "hotels.title": "List your hotel for free",
+  "money.short": "The hotel pays us nothing: no commission, no subscription. We earn a small difference between the hotel's net price and the price you see.",
+  "money.body3": "So the hotel gets its full price, you see a clear price, and nothing is paid before we confirm the booking.",
+  "money.body2": "We earn a small difference between the hotel's net price and the price you see on the platform.",
+  "money.body1": "The hotel pays us nothing. No commission, no subscription, no listing fee.",
+  "money.title": "How we make money",
   "about.reply": "We reply as fast as we can, usually the same day.",
   "about.body": "We are Hotels4u, a small Egyptian platform that lists hotels in Egypt. We are not the hotel, and we take no money on this site. Our job is to connect you with the hotel at a clear price and to confirm availability before you pay anything.",
   "about.title": "Who we are",
@@ -1247,6 +1276,16 @@ const I18N={
   "footer.line": "Hotels4u est une plateforme égyptienne de réservation d'hôtels en Égypte. Les prix affichés sont des estimations ; le tarif final est confirmé sur WhatsApp avant paiement.",
   "num.4": "4",
   "about.more": "En savoir plus",
+  "hotels.p4": "Écrivez-nous sur WhatsApp ou par e-mail, et nous vous répondrons.",
+  "hotels.p3": "Ce dont nous avons besoin : un tarif net pour une chambre double avec petit-déjeuner, votre politique d'annulation par écrit et trois ou quatre photos de bonne qualité.",
+  "hotels.p2": "Nous sommes un nouveau canal qui vous apporte des clients. Le client nous paie et nous vous versons le montant net après le séjour.",
+  "hotels.p1": "Inscrivez votre hôtel sur Hotels4u gratuitement. Pas de commission, pas d'abonnement, pas de frais d'inscription.",
+  "hotels.title": "Inscrivez votre hôtel gratuitement",
+  "money.short": "L'hôtel ne nous paie rien : ni commission ni abonnement. Nous gagnons une petite différence entre le prix net de l'hôtel et le prix affiché.",
+  "money.body3": "L'hôtel reçoit donc son prix entier, vous voyez un prix clair, et rien n'est payé avant la confirmation.",
+  "money.body2": "Nous gagnons une petite différence entre le prix net de l'hôtel et le prix affiché sur la plateforme.",
+  "money.body1": "L'hôtel ne nous paie rien. Pas de commission, pas d'abonnement, pas de frais d'inscription.",
+  "money.title": "Comment nous gagnons de l'argent",
   "about.reply": "Nous répondons au plus vite, en général le jour même.",
   "about.body": "Nous sommes Hotels4u, une petite plateforme égyptienne qui présente des hôtels en Égypte. Nous ne sommes pas l'hôtel et nous n'encaissons rien sur ce site. Notre travail est de vous mettre en relation avec l'hôtel à un prix clair et de confirmer la disponibilité avant tout paiement.",
   "about.title": "Qui nous sommes",
@@ -1467,6 +1506,16 @@ const I18N={
   "footer.line": "Hotels4u è una piattaforma egiziana per prenotare hotel in Egitto. I prezzi mostrati sono stime; la tariffa finale si conferma su WhatsApp prima del pagamento.",
   "num.4": "4",
   "about.more": "Scopri di più",
+  "hotels.p4": "Scrivici su WhatsApp o via email e ti risponderemo.",
+  "hotels.p3": "Ci serve da voi: una tariffa netta per una camera doppia con colazione, la politica di cancellazione per iscritto e tre o quattro foto di buona qualità.",
+  "hotels.p2": "Siamo un nuovo canale che ti porta ospiti. L'ospite paga noi e noi ti paghiamo l'importo netto dopo il soggiorno.",
+  "hotels.p1": "Aggiungi il tuo hotel su Hotels4u gratuitamente. Nessuna commissione, nessun abbonamento, nessun costo di inserimento.",
+  "hotels.title": "Aggiungi il tuo hotel gratuitamente",
+  "money.short": "L'hotel non ci paga nulla: né commissione né abbonamento. Guadagniamo una piccola differenza tra il prezzo netto e il prezzo che vedi.",
+  "money.body3": "Così l'hotel riceve il suo prezzo intero, tu vedi un prezzo chiaro e non si paga nulla prima della conferma.",
+  "money.body2": "Guadagniamo una piccola differenza tra il prezzo netto dell'hotel e il prezzo che vedi sulla piattaforma.",
+  "money.body1": "L'hotel non ci paga nulla. Nessuna commissione, nessun abbonamento, nessun costo di inserimento.",
+  "money.title": "Come guadagniamo",
   "about.reply": "Rispondiamo il prima possibile, di solito lo stesso giorno.",
   "about.body": "Siamo Hotels4u, una piccola piattaforma egiziana che presenta hotel in Egitto. Non siamo l'hotel e non incassiamo nulla su questo sito. Il nostro lavoro è metterti in contatto con l'hotel a un prezzo chiaro e confermare la disponibilità prima di qualsiasi pagamento.",
   "about.title": "Chi siamo",
@@ -1687,6 +1736,16 @@ const I18N={
   "footer.line": "Hotels4u — египетская платформа бронирования отелей в Египте. Указанные цены ориентировочные; итоговую стоимость подтверждаем в WhatsApp до оплаты.",
   "num.4": "4",
   "about.more": "Подробнее о нас",
+  "hotels.p4": "Напишите нам в WhatsApp или на почту, и мы ответим.",
+  "hotels.p3": "Что нам нужно от вас: нетто-цена за двухместный номер с завтраком, условия отмены в письменном виде и три-четыре качественных фото.",
+  "hotels.p2": "Мы новый канал, который приводит вам гостей. Гость платит нам, а мы переводим вам сумму нетто после проживания.",
+  "hotels.p1": "Разместите свой отель на Hotels4u бесплатно. Без комиссии, без подписки, без платы за размещение.",
+  "hotels.title": "Добавьте свой отель бесплатно",
+  "money.short": "Отель нам ничего не платит: ни комиссии, ни подписки. Мы зарабатываем небольшую разницу между чистой ценой отеля и ценой, которую вы видите.",
+  "money.body3": "Так отель получает свою цену полностью, вы видите понятную цену, и ничего не платится до подтверждения брони.",
+  "money.body2": "Мы зарабатываем небольшую разницу между чистой ценой отеля и ценой, которую вы видите на платформе.",
+  "money.body1": "Отель нам ничего не платит. Без комиссии, без подписки, без платы за размещение.",
+  "money.title": "Как мы зарабатываем",
   "about.reply": "Мы отвечаем как можно быстрее, обычно в тот же день.",
   "about.body": "Мы Hotels4u — небольшая египетская платформа, которая показывает отели Египта. Мы не отель и не принимаем деньги на сайте. Наша работа — связать вас с отелем по понятной цене и подтвердить наличие до любой оплаты.",
   "about.title": "Кто мы",
@@ -2299,6 +2358,7 @@ function viewHome(){
     +'<div class="paynotes">'
     +'<p>{{home.pay.n1}}</p>'
     +'<p class="shortflow">{{steps.short}}</p>'
+    +'<p class="moneyshort">{{money.short}}</p>'
     +'<p>{{home.pay.n2}}</p>'
     +'</div>'
     +'</div></div></section>';
@@ -2314,6 +2374,23 @@ function viewAbout(){
     +'<li><span>{{footer.emailLabel}}</span><a href="mailto:elsayednabil11@gmail.com">elsayednabil11@gmail.com</a></li>'
     +'</ul>'
     +'<p class="fineprint">{{about.reply}}</p>'
+    +'</div>'
+    +'<div class="block money-block"><h2>{{money.title}}</h2>'
+    +'<p>{{money.body1}}</p><p>{{money.body2}}</p><p>{{money.body3}}</p></div>'
+    +'</div></section>';
+}
+function viewListHotel(){
+  return '<section class="sec"><div class="wrap about-wrap">'
+    +'<h1 class="dtitle">{{hotels.title}}</h1>'
+    +'<div class="block hotels-block">'
+    +'<p>{{hotels.p1}}</p>'
+    +'<p>{{hotels.p2}}</p>'
+    +'<p>{{hotels.p3}}</p>'
+    +'<p>{{hotels.p4}}</p>'
+    +'<div class="lh-btns">'
+    +'<a class="btn btn-wa" id="lh-wa" href="#">'+ICON.wa+' {{nav.wa}}</a>'
+    +'<a class="btn btn-line" href="mailto:elsayednabil11@gmail.com">{{footer.emailLabel}} elsayednabil11@gmail.com</a>'
+    +'</div>'
     +'</div></div></section>';
 }
 function viewSearch(r){
@@ -2399,6 +2476,7 @@ function render(){
   if(r.path.indexOf('/hotel/')===0) html=viewHotel(r);
   else if(r.path==='/search') html=viewSearch(r);
   else if(r.path==='/about') html=viewAbout();
+  else if(r.path==='/list-your-hotel') html=viewListHotel();
   else html=viewHome();
   app.innerHTML=tr(html);
   document.body.classList.toggle('is-hotel', r.path.indexOf('/hotel/')===0);
@@ -2463,7 +2541,7 @@ const PHOTOS=[
 ];
 function staticLinks(){
   const msg=t('wa.general');
-  ['hd-wa','fab-wa','ft-wa'].forEach(function(id){
+  ['hd-wa','fab-wa','ft-wa','lh-wa'].forEach(function(id){
     const el=document.getElementById(id);
     if(el) el.href=waLink(msg);
   });
