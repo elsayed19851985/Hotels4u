@@ -20,8 +20,8 @@ const WHATSAPP_NUMBER = "201098609035";
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>فنادق فور يو | احجز فندقك في مصر</title>
 <meta name="description" content="فنادق حقيقية في القاهرة والإسكندرية وشرم الشيخ والغردقة والأقصر وأسوان. اختر المدينة والتواريخ وعدد الضيوف، وأرسل طلب الحجز على واتساب في دقيقة.">
-<meta name="theme-color" content="#0d2437">
-<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNiIgZmlsbD0iIzBkMjQzNyIvPgogIDxwYXRoIGQ9Ik0xOCA0N1YyOGExNCAxNCAwIDAgMSAyOCAwdjE5IiBmaWxsPSJub25lIiBzdHJva2U9IiNkOWE5NGUiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTMyIDEzLjVsMi41IDUuMyA1LjguOC00LjIgNC4xIDEgNS44TDMyIDI2LjdsLTUuMSAyLjggMS01LjgtNC4yLTQuMSA1LjgtLjh6IiBmaWxsPSIjZDlhOTRlIi8+Cjwvc3ZnPgo=" type="image/svg+xml">
+<meta name="theme-color" content="#12B3AE">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNiIgZmlsbD0iIzEyQjNBRSIvPgogIDxwYXRoIGQ9Ik0xOCA0N1YyOGExNCAxNCAwIDAgMSAyOCAwdjE5IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTMyIDEzLjVsMi41IDUuMyA1LjguOC00LjIgNC4xIDEgNS44TDMyIDI2LjdsLTUuMSAyLjggMS01LjgtNC4yLTQuMSA1LjgtLjh6IiBmaWxsPSIjZmZmZmZmIi8+Cjwvc3ZnPgo=" type="image/svg+xml">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
@@ -47,9 +47,13 @@ const WHATSAPP_NUMBER = "201098609035";
 <style>
 *,*::before,*::after{box-sizing:border-box}
 :root{
-  --navy:#0d2437;--navy-2:#173c5c;--gold:#d9a94e;--gold-2:#e8bd68;--clay:#b96a3a;
-  --ink:#1b242b;--muted:#6d6a60;--paper:#faf6ef;--sand:#f3ead9;--cream:#fffdf8;
-  --line:#eadfce;--err:#b3261e;--ok:#1c7a4d;
+  /* palette: one block to swap */
+  --bg:#FFFDF8; --surface:#FDF1DC; --surface-2:#FFF6E5;
+  --turq:#12B3AE; --turq-ink:#0A7A76; --coral:#FF6B4A; --gold:#FFC145;
+  --ink:#2C2418; --muted:#6B5F4E; --line:#EADCC4;
+  --navy:var(--ink); --navy-2:#3C3223; --gold-2:var(--gold); --paper:var(--bg); --cream:#FFFFFF;
+  --sky:#CFEAF2; --sky-2:#E6F5F9; --sky-ink:#17576B; --sky-deep:#2E93B0; --wa:#0C8262; --wa-dark:#0A6E53;
+  --err:#B3261E; --ok:#1C7A4D;
 }
 html{scroll-behavior:smooth}
 body{margin:0;font-family:'Cairo',system-ui,-apple-system,Tahoma,sans-serif;background:var(--paper);color:var(--ink);line-height:1.75;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -329,20 +333,153 @@ body{background:var(--paper)}
 .city .txt span{font-size:13.5px;color:#f2f6f9;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .city .txt em{background:var(--gold);color:#12283b;font-size:11.5px;padding:3px 11px;margin-top:10px}
 @media(max-width:560px){.city{min-height:235px}}
+
+/* ---------- light palette overrides ---------- */
+body{background:var(--bg);color:var(--ink)}
+.site-header{background:rgba(255,253,248,.96);border-bottom:1px solid var(--line)}
+.brand b{color:var(--ink)}
+.nav{color:var(--ink)}
+.btn-gold,.btn-navy{background:var(--coral);color:var(--ink)}
+.btn-gold:hover,.btn-navy:hover{background:#FF7E62}
+.btn-line{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn-line:hover{border-color:var(--turq)}
+.search-card{background:#fff;box-shadow:0 22px 50px rgba(90,70,40,.16)}
+.control{background:#fff;border-color:var(--line);color:var(--ink)}
+.control:focus{border-color:var(--turq);box-shadow:0 0 0 3px rgba(18,179,174,.22)}
+.step,.notice,.paybox,.hcard,.block{background:#fff;border-color:var(--line)}
+.notice{border-right-color:var(--coral)}
+.step .n,.paylist .num{background:rgba(18,179,174,.14);color:var(--turq-ink)}
+.chip{background:var(--surface);color:#5A4A33}
+.chip b{color:var(--ink)}
+.amen li{background:var(--surface-2);border-color:var(--line);color:var(--ink)}
+.tag-est{background:#FFE9C9;color:#7A4E00}
+.bar{background:rgba(255,253,248,.97)}
+.hcard .band{background:linear-gradient(135deg,#FFE7C2,#FDEFD6)}
+.hcard .band .cityname{color:#6B5F4E}
+.hcard .mono{background:#fff;border-color:#F0D9B4;color:var(--turq-ink)}
+.hcard h3{color:var(--ink)}
+.price b{color:var(--ink)}
+.sec h2{color:var(--ink)}
+.site-footer{background:var(--surface);color:var(--ink)}
+.site-footer b{color:var(--ink)}
+.site-footer .credits{border-top-color:rgba(90,70,40,.16);color:#6B5F4E}
+.site-footer a{color:var(--turq-ink)}
+.contact-line{color:#5A4A33}
+.dtitle,.block h2,.crumbs{color:var(--ink)}
+.detail .block p,.addrline{color:#3B3327}
+.mlink{color:var(--turq-ink)}
+.paynotes{color:var(--muted)}
+.hero .eyebrow{background:rgba(18,179,174,.14);border:1px solid rgba(18,179,174,.45);color:var(--turq-ink)}
+
+/* hero: light page, photo as a rounded band, text below it */
+.hero{background:var(--bg);color:var(--ink);padding:18px 0 0;display:block;overflow:visible;min-height:0}
+.hero .hero-media{position:relative;inset:auto;height:min(46vh,400px);width:min(1140px,100% - 2.4rem);margin:0 auto;border-radius:24px;overflow:hidden;z-index:0}
+.hero-media::after{background:linear-gradient(180deg,rgba(255,253,248,0) 62%,rgba(255,253,248,.35) 100%)}
+.hero .wrap{padding-top:26px}
+.hero h1{color:var(--ink);text-shadow:none;font-size:clamp(31px,4.6vw,50px);max-width:20ch;margin-bottom:12px}
+.hero p.lead{color:#4A4133;max-width:640px}
+.hero .cap{color:var(--muted)}
+.hero .eyebrow{margin-bottom:16px}
+.search-wrap{margin-top:20px}
+@media(max-width:560px){
+  .hero{padding:10px 0 0}
+  .hero .hero-media{height:34vh;min-height:210px;border-radius:18px}
+  .hero .wrap{padding-top:18px}
+  .hero h1{font-size:clamp(27px,7.6vw,34px)}
+  .hero p.lead{font-size:15px;line-height:1.75}
+  .search-wrap{margin-top:14px}
+}
+@media(prefers-reduced-motion:reduce){.hero-media .hs{animation:none}.hero-media .hs1{opacity:1}}
+
+/* city cards stay photo-first with a warm scrim */
+.city::after{background:linear-gradient(180deg,rgba(44,36,24,.05) 0%,rgba(44,36,24,.45) 48%,rgba(44,36,24,.88) 100%)}
+.city .txt em{background:var(--gold);color:var(--ink)}
+.city{box-shadow:0 14px 30px rgba(120,95,55,.14)}
+
+/* ---------- language control ---------- */
+.lang-wrap{position:relative;display:inline-flex;align-items:center}
+.lang-btn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 14px;border-radius:12px;
+  background:var(--surface);border:1.5px solid var(--line);color:var(--ink);font-weight:700;font-size:14px;font-family:inherit}
+.lang-btn:hover{border-color:var(--turq)}
+.lang-btn svg{color:var(--turq-ink)}
+.lang-menu{position:absolute;top:calc(100% + 8px);inset-inline-end:0;min-width:186px;background:#fff;border:1px solid var(--line);
+  border-radius:14px;box-shadow:0 18px 40px rgba(90,70,40,.18);padding:6px;display:none;z-index:80}
+.lang-menu.open{display:block}
+.lang-menu button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;padding:8px 12px;
+  border-radius:10px;font-family:inherit;font-size:15px;font-weight:600;color:var(--ink);text-align:start}
+.lang-menu button:hover{background:var(--surface-2)}
+.lang-menu button[aria-current="true"]{background:rgba(18,179,174,.12);color:var(--turq-ink);font-weight:800}
+.lang-menu .code{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.06em}
+@media(max-width:860px){.hd{gap:8px}.brand b{font-size:15px}.nav{gap:10px}.lang-btn{padding:8px 11px;font-size:13.5px}}
+@media(max-width:420px){.brand i{display:none}.lang-btn span.lbl{display:none}.lang-btn{padding:8px 10px}}
+
+/* city cards: photo on top, label on the light surface below, no scrim */
+.cities{gap:22px}
+.city{display:block;background:transparent;box-shadow:none;min-height:0;border-radius:0;overflow:visible}
+.city::after{display:none}
+.city img{position:relative;inset:auto;width:100%;height:215px;object-fit:cover;border-radius:18px;opacity:1;transition:transform .5s}
+.city:hover{transform:none;box-shadow:none}
+.city:hover img{transform:scale(1.02)}
+.city .txt{position:static;padding:12px 2px 0;color:var(--ink);text-shadow:none}
+.city .txt b{color:var(--ink);font-size:19px;font-weight:800;margin-bottom:2px;text-shadow:none}
+.city .txt span{color:var(--muted);font-size:13px;line-height:1.6}
+.city .txt em{background:var(--surface);color:#7A4E00;margin-top:8px;font-size:11px;padding:3px 10px}
+@media(max-width:900px){.city img{height:200px}}
+@media(max-width:560px){.city img{height:190px}}
+
+/* ---------- sky blue: the fourth colour (soft sea tints, chips, washes) ---------- */
+.nav{color:var(--ink)}
+.btn-gold{color:var(--ink)}
+.notice{color:var(--ink)}
+.paylist li{color:var(--ink)}
+.photo{background:linear-gradient(135deg,var(--sky),var(--sky-2))}
+.hcard .band{background:linear-gradient(135deg,var(--sky),var(--sky-2))}
+.hcard .band .cityname{color:var(--sky-ink)}
+.mapwrap{background:var(--sky-2)}
+.chip{background:var(--sky);color:var(--sky-ink)}
+.amen li{background:var(--sky-2);border-color:var(--sky);color:var(--ink)}
+.city .txt em{background:var(--sky);color:var(--sky-ink)}
+.dp-day:hover:not(:disabled){background:var(--sky-2)}
+.dp-foot button{color:var(--turq-ink)}
+.booking .pricebox{background:linear-gradient(135deg,var(--sky) 0%,var(--sky-2) 100%);color:var(--ink);border:1px solid var(--sky-deep)}
+.booking .pricebox .p{color:var(--ink)}
+.booking .pricebox .p small{color:var(--sky-ink)}
+.booking .pricebox .est{color:#7A4E00}
+.booking .pricebox .tot{color:var(--ink);border-top-color:rgba(23,87,107,.28)}
+
+/* ---------- footer on the light surface ---------- */
+.site-footer{color:var(--ink)}
+.site-footer b{color:var(--ink)}
+.site-footer ul a{color:var(--turq-ink)}
+.site-footer a:hover{color:var(--ink)}
+.site-footer .credits{color:var(--muted);border-top-color:var(--line)}
+.site-footer .contact-block{border-top-color:var(--line)}
+.site-footer .contact-list a{color:var(--ink);border-bottom-color:rgba(44,36,24,.35)}
+.site-footer .contact-line{color:var(--muted)}
+.site-footer .credits a{color:var(--turq-ink)}
+
+/* ---------- anything that opens WhatsApp: WhatsApp green ---------- */
+.btn-wa,.btn-wa:hover,.fab{background:var(--wa);color:#fff}
+.btn-wa:hover,.fab:hover{background:var(--wa-dark)}
+.btn-wa svg{color:#fff}
+
+/* ---------- language button: short code on narrow phones ---------- */
+.lang-code{display:none;font-size:12.5px;font-weight:800;letter-spacing:.04em;color:var(--turq-ink)}
+@media(max-width:420px){.lang-code{display:inline}}
 </style>
 </head>
 <body>
 <header class="site-header">
   <div class="wrap hd">
     <a class="brand" href="#/" aria-label="فنادق فور يو — الصفحة الرئيسية" data-i18n-aria="brand.home">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0d2437"/><path d="M11.5 29V17.5a8.5 8.5 0 0 1 17 0V29" fill="none" stroke="#d9a94e" stroke-width="2.6" stroke-linecap="round"/><path d="M20 9.2l1.55 3.3 3.6.5-2.6 2.55.65 3.6L20 17.45l-3.2 1.7.65-3.6-2.6-2.55 3.6-.5z" fill="#d9a94e"/></svg>
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#12B3AE"/><path d="M11.5 29V17.5a8.5 8.5 0 0 1 17 0V29" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/><path d="M20 9.2l1.55 3.3 3.6.5-2.6 2.55.65 3.6L20 17.45l-3.2 1.7.65-3.6-2.6-2.55 3.6-.5z" fill="#ffffff"/></svg>
       <span><b data-i18n="brand.name">فنادق فور يو</b><i>HOTELS4U</i></span>
     </a>
     <nav class="nav">
       <a href="#/" data-i18n="nav.home">الرئيسية</a>
       <a href="#/#cities" data-i18n="nav.dest">الوجهات</a>
       <a href="#/#how" data-i18n="nav.how">كيف يعمل</a>
-      <a class="btn btn-wa" id="hd-wa" href="#" data-i18n="nav.wa">واتساب</a>
+      <span class="lang-wrap"><button type="button" class="lang-btn" id="lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18z"/></svg><span class="lbl" id="lang-label">العربية</span><span class="lang-code" id="lang-code">AR</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="lang-menu" id="lang-menu" role="listbox" aria-label="Language"></div></span><a class="btn btn-wa" id="hd-wa" href="#" data-i18n="nav.wa">واتساب</a>
     </nav>
   </div>
 </header>
@@ -427,6 +564,10 @@ const I18N={
   "common.guest1": "ضيف واحد",
   "common.guest2": "ضيفان",
   "common.guestN": "ضيوف",
+  "common.guest3": "3 ضيوف",
+  "common.guest4": "4 ضيوف",
+  "common.guest5": "5 ضيوف",
+  "common.guest6": "6 ضيوف",
   "month.1": "يناير",
   "month.2": "فبراير",
   "month.3": "مارس",
@@ -568,11 +709,727 @@ const I18N={
   "city.aswan.note": "النيل الهادئ وجزيرة إلفنتين والبيوت النوبية.",
   "city.aswan.photo": "النيل والفلوكة في أسوان"
  },
- en:{},
- fr:{},
- it:{},
- ru:{},
+ en:{
+  "meta.title": "Hotels4u | Book your hotel in Egypt",
+  "brand.name": "Hotels4u",
+  "brand.home": "Hotels4u — home page",
+  "nav.home": "Home",
+  "nav.dest": "Destinations",
+  "nav.how": "How it works",
+  "nav.wa": "WhatsApp",
+  "common.from": "from",
+  "common.to": "to",
+  "common.egp": "EGP",
+  "common.perNight": "per night",
+  "common.night": "night",
+  "common.nights": "nights",
+  "common.est": "estimate",
+  "common.estFull": "Estimated price for reference, confirmed on WhatsApp",
+  "common.hotels": "hotels",
+  "common.details": "Details",
+  "common.city": "City",
+  "common.guests": "Guests",
+  "common.checkin": "Check-in",
+  "common.checkout": "Check-out",
+  "common.arrival": "Arrival",
+  "common.departure": "Departure",
+  "common.pickDate": "Pick a date",
+  "common.pickCheckin": "Pick your arrival date",
+  "common.pickCheckout": "Pick your departure date",
+  "common.pickCity": "Choose a city",
+  "common.fullName": "Full name",
+  "common.phone": "Mobile / WhatsApp number",
+  "common.guest1": "1 guest",
+  "common.guest2": "2 guests",
+  "common.guestN": "guests",
+  "common.guest3": "3 guests",
+  "common.guest4": "4 guests",
+  "common.guest5": "5 guests",
+  "common.guest6": "6 guests",
+  "month.1": "January",
+  "month.2": "February",
+  "month.3": "March",
+  "month.4": "April",
+  "month.5": "May",
+  "month.6": "June",
+  "month.7": "July",
+  "month.8": "August",
+  "month.9": "September",
+  "month.10": "October",
+  "month.11": "November",
+  "month.12": "December",
+  "day.0": "Sun",
+  "day.1": "Mon",
+  "day.2": "Tue",
+  "day.3": "Wed",
+  "day.4": "Thu",
+  "day.5": "Fri",
+  "day.6": "Sat",
+  "hero.title": "Know your hotel before you book",
+  "hero.lead": "Pick a city and your dates, see the hotels with their estimated prices, and send your booking request on WhatsApp in a minute.",
+  "hero.kickerA": "real hotels across",
+  "hero.kickerB": "Egyptian cities",
+  "hero.credit1": "Giza pyramids — Ricardo Liberato (CC BY-SA 2.0)",
+  "hero.credit2": "Naama Bay, Sharm El Sheikh — Marc Ryckaert (CC BY 3.0)",
+  "hero.credit3": "The Nile at sunset — Merlin UK (CC BY-SA 3.0)",
+  "home.cities.title": "Choose your destination",
+  "home.cities.sub": "Six cities, each with its real hotels and their addresses on the map.",
+  "home.how.title": "How it works",
+  "home.how.sub": "Three steps. No account, no online payment.",
+  "home.how.s1t": "Pick a city and your dates",
+  "home.how.s1d": "Choose where you are going, your arrival and departure dates and how many guests, then search.",
+  "home.how.s2t": "See the hotels",
+  "home.how.s2d": "Open any hotel: address, facilities, map, and the estimated price per night.",
+  "home.how.s3t": "Send the request on WhatsApp",
+  "home.how.s3d": "Leave your name and number, and the message arrives ready with every detail.",
+  "home.how.noticeB": "Before you book:",
+  "home.how.notice": "The prices shown are estimates for reference only. The final rate is confirmed with the hotel on WhatsApp before any payment.",
+  "home.pay.title": "How booking and payment work",
+  "home.pay.s1": "Choose your hotel and dates and send the booking request.",
+  "home.pay.s2": "We confirm availability and the final price on WhatsApp within a few hours.",
+  "home.pay.s3": "Once it is confirmed, you transfer the amount by InstaPay or bank transfer and we send you the booking confirmation in your name.",
+  "home.pay.n1": "Nothing is charged to you before we confirm the booking.",
+  "home.pay.n2": "If you cancel after paying, the cancellation policy is written in the confirmation you receive on WhatsApp before you pay, and it follows the hotel's own policy.",
+  "num.1": "1",
+  "num.2": "2",
+  "num.3": "3",
+  "search.btn": "Search hotels",
+  "search.errCity": "Choose a city first",
+  "search.errDates": "Check-out has to be after check-in",
+  "search.maxNights": "Maximum stay is 30 nights",
+  "dp.title": "Choose a date",
+  "dp.prev": "Previous month",
+  "dp.next": "Next month",
+  "dp.clear": "Clear",
+  "dp.today": "Today",
+  "results.allCities": "All cities",
+  "results.allHotels": "All hotels",
+  "results.sub": "hotels, cheapest first. Prices are estimates for reference only.",
+  "results.edit": "Change search",
+  "results.hide": "Hide search",
+  "results.home": "Home",
+  "results.empty": "No hotels match. Try another city.",
+  "results.noteB": "Note:",
+  "results.note": "The final price and availability are confirmed with the hotel on WhatsApp. We do not take any payment on this site.",
+  "hotel.crumbHome": "Home",
+  "hotel.photoCap": "General photo of",
+  "hotel.photoCapEnd": ", not the hotel itself.",
+  "hotel.about": "About the hotel",
+  "hotel.aboutFine": "This description is based on the location, address and public hotel information. Room details are confirmed with the hotel.",
+  "hotel.amen": "Facilities",
+  "hotel.amenFine": "A general list for reference, confirmed with the hotel when you book.",
+  "hotel.loc": "Location and address",
+  "hotel.coords": "Coordinates:",
+  "hotel.openMap": "Open the location on the map",
+  "hotel.showMap": "Show the map here",
+  "hotel.mapTitle": "Map of",
+  "hotel.mapFine": "Location data from OpenStreetMap. The map only loads when you ask for it; if it does not appear, use the Google Maps button.",
+  "hotel.notFound": "That hotel was not found.",
+  "hotel.backHome": "Back to the home page",
+  "book.title": "Booking request",
+  "book.namePh": "e.g. Ahmed Mohamed",
+  "book.btn": "Book now on WhatsApp",
+  "book.hint": "A WhatsApp message opens with all the details of your request. Send it and we will reply to confirm.",
+  "book.errName": "Enter your full name (at least 3 letters)",
+  "book.errPhone": "Enter a valid mobile number, e.g. 01012345678",
+  "msg.hotel": "• Hotel: ",
+  "msg.city": "• City: ",
+  "msg.in": "• Arrival: ",
+  "msg.out": "• Departure: ",
+  "msg.guests": "• Guests: ",
+  "msg.name": "• Name: ",
+  "msg.phone": "• Phone: ",
+  "wa.booking": "Hello, I would like to book a room:",
+  "wa.general": "Hello, I have a question about booking a hotel from the Hotels4u site.",
+  "credits.photos": "Photos from Wikimedia Commons:",
+  "amen.wifi": "Free Wi-Fi",
+  "amen.breakfast": "Breakfast",
+  "amen.ac": "Air conditioning",
+  "amen.restaurant": "Restaurant",
+  "amen.roomservice": "Room service",
+  "amen.parking": "Parking",
+  "amen.nile": "Nile view",
+  "amen.pool": "Pool",
+  "amen.beach": "Private beach",
+  "amen.spa": "Spa",
+  "amen.gym": "Gym",
+  "amen.garden": "Garden",
+  "footer.about": "A guide to real Egyptian hotels in six cities, with a booking request that reaches us on WhatsApp in a minute. No account, no online payment.",
+  "footer.cities": "Cities",
+  "footer.contact": "Contact",
+  "footer.wa": "Order on WhatsApp",
+  "footer.how": "How to book",
+  "footer.home": "Home",
+  "footer.contactUs": "Talk to us",
+  "footer.waLabel": "WhatsApp:",
+  "footer.emailLabel": "Email:",
+  "footer.line": "Hotels4u is an Egyptian hotel booking platform for stays in Egypt. Prices shown are estimates; the final rate is confirmed on WhatsApp before you pay.",
+  "footer.credits1": "Prices shown are estimates for reference only and not confirmed offers. The final rate is set when the booking is confirmed on WhatsApp.",
+  "footer.credits2a": "Hotel and location data from",
+  "footer.credits2b": "© OpenStreetMap contributors (ODbL licence).",
+  "fab.aria": "Contact us on WhatsApp",
+  "city.cairo.name": "Cairo",
+  "city.cairo.note": "The capital on the Nile, between downtown, Garden City and Zamalek.",
+  "city.cairo.photo": "Cairo at night from Cairo Tower",
+  "city.alex.name": "Alexandria",
+  "city.alex.note": "The Mediterranean city with its long corniche and old buildings.",
+  "city.alex.photo": "Qaitbay Citadel on the Alexandria coast",
+  "city.sharm.name": "Sharm El Sheikh",
+  "city.sharm.note": "Coral reefs and quiet beaches in South Sinai.",
+  "city.sharm.photo": "Naama Bay with the Sinai mountains behind",
+  "city.hurghada.name": "Hurghada",
+  "city.hurghada.note": "Red Sea resorts, diving and boat trips.",
+  "city.hurghada.photo": "Hurghada beaches from the air",
+  "city.luxor.name": "Luxor",
+  "city.luxor.note": "Temples and tombs on both banks of the Nile, in the heart of ancient Egypt.",
+  "city.luxor.photo": "Luxor Temple",
+  "city.aswan.name": "Aswan",
+  "city.aswan.note": "The calm Nile, Elephant Island and the Nubian houses.",
+  "city.aswan.photo": "The Nile and a felucca in Aswan"
+ },
+ fr:{
+  "meta.title": "Hotels4u | Réservez votre hôtel en Égypte",
+  "brand.name": "Hotels4u",
+  "brand.home": "Hotels4u — page d'accueil",
+  "nav.home": "Accueil",
+  "nav.dest": "Destinations",
+  "nav.how": "Comment ça marche",
+  "nav.wa": "WhatsApp",
+  "common.from": "à partir de",
+  "common.to": "au",
+  "common.egp": "EGP",
+  "common.perNight": "la nuit",
+  "common.night": "nuit",
+  "common.nights": "nuits",
+  "common.est": "estimation",
+  "common.estFull": "Prix estimé, à confirmer sur WhatsApp",
+  "common.hotels": "hôtels",
+  "common.details": "Détails",
+  "common.city": "Ville",
+  "common.guests": "Voyageurs",
+  "common.checkin": "Arrivée",
+  "common.checkout": "Départ",
+  "common.arrival": "Arrivée",
+  "common.departure": "Départ",
+  "common.pickDate": "Choisir une date",
+  "common.pickCheckin": "Choisissez votre date d'arrivée",
+  "common.pickCheckout": "Choisissez votre date de départ",
+  "common.pickCity": "Choisissez une ville",
+  "common.fullName": "Nom complet",
+  "common.phone": "Mobile / WhatsApp",
+  "common.guest1": "1 voyageur",
+  "common.guest2": "2 voyageurs",
+  "common.guestN": "voyageurs",
+  "common.guest3": "3 voyageurs",
+  "common.guest4": "4 voyageurs",
+  "common.guest5": "5 voyageurs",
+  "common.guest6": "6 voyageurs",
+  "month.1": "janvier",
+  "month.2": "février",
+  "month.3": "mars",
+  "month.4": "avril",
+  "month.5": "mai",
+  "month.6": "juin",
+  "month.7": "juillet",
+  "month.8": "août",
+  "month.9": "septembre",
+  "month.10": "octobre",
+  "month.11": "novembre",
+  "month.12": "décembre",
+  "day.0": "dim",
+  "day.1": "lun",
+  "day.2": "mar",
+  "day.3": "mer",
+  "day.4": "jeu",
+  "day.5": "ven",
+  "day.6": "sam",
+  "hero.title": "Choisissez votre hôtel avant de réserver",
+  "hero.lead": "Choisissez une ville et vos dates, consultez les hôtels et leurs prix estimés, puis envoyez votre demande de réservation sur WhatsApp en une minute.",
+  "hero.kickerA": "hôtels réels dans",
+  "hero.kickerB": "villes égyptiennes",
+  "hero.credit1": "Pyramides de Gizeh — Ricardo Liberato (CC BY-SA 2.0)",
+  "hero.credit2": "Naama Bay, Charm el-Cheikh — Marc Ryckaert (CC BY 3.0)",
+  "hero.credit3": "Le Nil au coucher du soleil — Merlin UK (CC BY-SA 3.0)",
+  "home.cities.title": "Choisissez votre destination",
+  "home.cities.sub": "Six villes, chacune avec ses hôtels réels et leurs adresses sur la carte.",
+  "home.how.title": "Comment ça marche",
+  "home.how.sub": "Trois étapes. Sans compte et sans paiement en ligne.",
+  "home.how.s1t": "Choisissez une ville et vos dates",
+  "home.how.s1d": "Indiquez votre destination, vos dates d'arrivée et de départ et le nombre de voyageurs, puis lancez la recherche.",
+  "home.how.s2t": "Consultez les hôtels",
+  "home.how.s2d": "Ouvrez un hôtel : adresse, équipements, carte et prix estimé par nuit.",
+  "home.how.s3t": "Envoyez la demande sur WhatsApp",
+  "home.how.s3d": "Laissez votre nom et votre numéro : le message part déjà rempli avec tous les détails.",
+  "home.how.noticeB": "Avant de réserver :",
+  "home.how.notice": "Les prix affichés sont des estimations. Le tarif final est confirmé avec l'hôtel sur WhatsApp avant tout paiement.",
+  "home.pay.title": "Réserver et payer",
+  "home.pay.s1": "Choisissez votre hôtel et vos dates, puis envoyez la demande de réservation.",
+  "home.pay.s2": "Nous confirmons la disponibilité et le prix final sur WhatsApp en quelques heures.",
+  "home.pay.s3": "Une fois la réservation confirmée, vous réglez par InstaPay ou virement bancaire et nous vous envoyons la confirmation à votre nom.",
+  "home.pay.n1": "Rien ne vous est débité avant la confirmation de la réservation.",
+  "home.pay.n2": "En cas d'annulation après paiement, les conditions sont écrites dans la confirmation que vous recevez sur WhatsApp avant de payer, et suivent la politique de l'hôtel.",
+  "num.1": "1",
+  "num.2": "2",
+  "num.3": "3",
+  "search.btn": "Rechercher des hôtels",
+  "search.errCity": "Choisissez d'abord une ville",
+  "search.errDates": "La date de départ doit être après la date d'arrivée",
+  "search.maxNights": "Séjour de 30 nuits maximum",
+  "dp.title": "Choisir une date",
+  "dp.prev": "Mois précédent",
+  "dp.next": "Mois suivant",
+  "dp.clear": "Effacer",
+  "dp.today": "Aujourd'hui",
+  "results.allCities": "Toutes les villes",
+  "results.allHotels": "Tous les hôtels",
+  "results.sub": "hôtels, du moins cher au plus cher. Les prix sont des estimations.",
+  "results.edit": "Modifier la recherche",
+  "results.hide": "Masquer la recherche",
+  "results.home": "Accueil",
+  "results.empty": "Aucun hôtel ne correspond. Essayez une autre ville.",
+  "results.noteB": "À noter :",
+  "results.note": "Le prix final et la disponibilité sont confirmés avec l'hôtel sur WhatsApp. Aucun paiement n'est effectué sur ce site.",
+  "hotel.crumbHome": "Accueil",
+  "hotel.photoCap": "Photo générale de",
+  "hotel.photoCapEnd": ", et non de l'hôtel.",
+  "hotel.about": "À propos de l'hôtel",
+  "hotel.aboutFine": "Cette description s'appuie sur la situation, l'adresse et les informations publiques de l'hôtel. Les détails des chambres sont confirmés avec l'hôtel.",
+  "hotel.amen": "Équipements",
+  "hotel.amenFine": "Liste générale donnée à titre indicatif, confirmée avec l'hôtel à la réservation.",
+  "hotel.loc": "Situation et adresse",
+  "hotel.coords": "Coordonnées :",
+  "hotel.openMap": "Ouvrir la position sur la carte",
+  "hotel.showMap": "Afficher la carte ici",
+  "hotel.mapTitle": "Carte de",
+  "hotel.mapFine": "Données de localisation issues d'OpenStreetMap. La carte ne se charge que sur demande ; si elle ne s'affiche pas, utilisez le bouton Google Maps.",
+  "hotel.notFound": "Cet hôtel est introuvable.",
+  "hotel.backHome": "Retour à l'accueil",
+  "book.title": "Demande de réservation",
+  "book.namePh": "ex. Ahmed Mohamed",
+  "book.btn": "Réserver sur WhatsApp",
+  "book.hint": "Un message WhatsApp s'ouvre avec tous les détails de votre demande. Envoyez-le et nous vous répondons pour confirmer.",
+  "book.errName": "Indiquez votre nom complet (3 lettres minimum)",
+  "book.errPhone": "Indiquez un numéro valide, ex. 01012345678",
+  "msg.hotel": "• Hôtel : ",
+  "msg.city": "• Ville : ",
+  "msg.in": "• Arrivée : ",
+  "msg.out": "• Départ : ",
+  "msg.guests": "• Voyageurs : ",
+  "msg.name": "• Nom : ",
+  "msg.phone": "• Téléphone : ",
+  "wa.booking": "Bonjour, je souhaite réserver une chambre :",
+  "wa.general": "Bonjour, j'ai une question sur une réservation d'hôtel depuis le site Hotels4u.",
+  "credits.photos": "Photos de Wikimedia Commons :",
+  "amen.wifi": "Wi-Fi gratuit",
+  "amen.breakfast": "Petit-déjeuner",
+  "amen.ac": "Climatisation",
+  "amen.restaurant": "Restaurant",
+  "amen.roomservice": "Service en chambre",
+  "amen.parking": "Parking",
+  "amen.nile": "Vue sur le Nil",
+  "amen.pool": "Piscine",
+  "amen.beach": "Plage privée",
+  "amen.spa": "Spa",
+  "amen.gym": "Salle de sport",
+  "amen.garden": "Jardin",
+  "footer.about": "Un guide d'hôtels égyptiens réels dans six villes, avec une demande de réservation qui nous parvient sur WhatsApp en une minute. Sans compte et sans paiement en ligne.",
+  "footer.cities": "Villes",
+  "footer.contact": "Contact",
+  "footer.wa": "Commander sur WhatsApp",
+  "footer.how": "Comment réserver",
+  "footer.home": "Accueil",
+  "footer.contactUs": "Nous écrire",
+  "footer.waLabel": "WhatsApp :",
+  "footer.emailLabel": "E-mail :",
+  "footer.line": "Hotels4u est une plateforme égyptienne de réservation d'hôtels en Égypte. Les prix affichés sont des estimations ; le tarif final est confirmé sur WhatsApp avant paiement.",
+  "footer.credits1": "Les prix affichés sont des estimations et non des offres confirmées. Le tarif final est fixé lors de la confirmation de la réservation sur WhatsApp.",
+  "footer.credits2a": "Données des hôtels et des lieux issues de",
+  "footer.credits2b": "© contributeurs OpenStreetMap (licence ODbL).",
+  "fab.aria": "Nous contacter sur WhatsApp",
+  "city.cairo.name": "Le Caire",
+  "city.cairo.note": "La capitale sur le Nil, entre le centre-ville, Garden City et Zamalek.",
+  "city.cairo.photo": "Le Caire de nuit depuis la tour du Caire",
+  "city.alex.name": "Alexandrie",
+  "city.alex.note": "La ville méditerranéenne, sa longue corniche et ses immeubles anciens.",
+  "city.alex.photo": "La citadelle de Qaitbay sur la côte d'Alexandrie",
+  "city.sharm.name": "Charm el-Cheikh",
+  "city.sharm.note": "Récifs coralliens et plages calmes au sud du Sinaï.",
+  "city.sharm.photo": "Naama Bay avec les montagnes du Sinaï en fond",
+  "city.hurghada.name": "Hurghada",
+  "city.hurghada.note": "Stations de la mer Rouge, plongée et sorties en bateau.",
+  "city.hurghada.photo": "Les plages d'Hurghada vues du ciel",
+  "city.luxor.name": "Louxor",
+  "city.luxor.note": "Temples et tombeaux sur les deux rives du Nil, au cœur de l'Égypte ancienne.",
+  "city.luxor.photo": "Le temple de Louxor",
+  "city.aswan.name": "Assouan",
+  "city.aswan.note": "Le Nil paisible, l'île Éléphantine et les maisons nubiennes.",
+  "city.aswan.photo": "Le Nil et une felouque à Assouan"
+ },
+ it:{
+  "meta.title": "Hotels4u | Prenota il tuo hotel in Egitto",
+  "brand.name": "Hotels4u",
+  "brand.home": "Hotels4u — pagina iniziale",
+  "nav.home": "Home",
+  "nav.dest": "Destinazioni",
+  "nav.how": "Come funziona",
+  "nav.wa": "WhatsApp",
+  "common.from": "da",
+  "common.to": "a",
+  "common.egp": "EGP",
+  "common.perNight": "a notte",
+  "common.night": "notte",
+  "common.nights": "notti",
+  "common.est": "stima",
+  "common.estFull": "Prezzo stimato, da confermare su WhatsApp",
+  "common.hotels": "hotel",
+  "common.details": "Dettagli",
+  "common.city": "Città",
+  "common.guests": "Ospiti",
+  "common.checkin": "Arrivo",
+  "common.checkout": "Partenza",
+  "common.arrival": "Arrivo",
+  "common.departure": "Partenza",
+  "common.pickDate": "Scegli una data",
+  "common.pickCheckin": "Scegli la data di arrivo",
+  "common.pickCheckout": "Scegli la data di partenza",
+  "common.pickCity": "Scegli una città",
+  "common.fullName": "Nome e cognome",
+  "common.phone": "Cellulare / WhatsApp",
+  "common.guest1": "1 ospite",
+  "common.guest2": "2 ospiti",
+  "common.guestN": "ospiti",
+  "common.guest3": "3 ospiti",
+  "common.guest4": "4 ospiti",
+  "common.guest5": "5 ospiti",
+  "common.guest6": "6 ospiti",
+  "month.1": "gennaio",
+  "month.2": "febbraio",
+  "month.3": "marzo",
+  "month.4": "aprile",
+  "month.5": "maggio",
+  "month.6": "giugno",
+  "month.7": "luglio",
+  "month.8": "agosto",
+  "month.9": "settembre",
+  "month.10": "ottobre",
+  "month.11": "novembre",
+  "month.12": "dicembre",
+  "day.0": "dom",
+  "day.1": "lun",
+  "day.2": "mar",
+  "day.3": "mer",
+  "day.4": "gio",
+  "day.5": "ven",
+  "day.6": "sab",
+  "hero.title": "Conosci l'hotel prima di prenotare",
+  "hero.lead": "Scegli la città e le date, guarda gli hotel con i prezzi stimati e invia la richiesta di prenotazione su WhatsApp in un minuto.",
+  "hero.kickerA": "hotel veri in",
+  "hero.kickerB": "città egiziane",
+  "hero.credit1": "Piramidi di Giza — Ricardo Liberato (CC BY-SA 2.0)",
+  "hero.credit2": "Naama Bay, Sharm el-Sheikh — Marc Ryckaert (CC BY 3.0)",
+  "hero.credit3": "Il Nilo al tramonto — Merlin UK (CC BY-SA 3.0)",
+  "home.cities.title": "Scegli la destinazione",
+  "home.cities.sub": "Sei città, ognuna con i suoi hotel veri e gli indirizzi sulla mappa.",
+  "home.how.title": "Come funziona",
+  "home.how.sub": "Tre passaggi. Nessun account, nessun pagamento online.",
+  "home.how.s1t": "Scegli città e date",
+  "home.how.s1d": "Indica dove vai, le date di arrivo e partenza e quanti siete, poi avvia la ricerca.",
+  "home.how.s2t": "Guarda gli hotel",
+  "home.how.s2d": "Apri un hotel: indirizzo, servizi, mappa e prezzo stimato a notte.",
+  "home.how.s3t": "Invia la richiesta su WhatsApp",
+  "home.how.s3d": "Lascia nome e numero: il messaggio arriva già pronto con tutti i dettagli.",
+  "home.how.noticeB": "Prima di prenotare:",
+  "home.how.notice": "I prezzi mostrati sono stime. La tariffa finale si conferma con l'hotel su WhatsApp prima di qualsiasi pagamento.",
+  "home.pay.title": "Come si prenota e si paga",
+  "home.pay.s1": "Scegli l'hotel e le date e invia la richiesta di prenotazione.",
+  "home.pay.s2": "Confermiamo disponibilità e prezzo finale su WhatsApp in poche ore.",
+  "home.pay.s3": "Dopo la conferma paghi con InstaPay o bonifico bancario e ti inviamo la conferma della prenotazione a tuo nome.",
+  "home.pay.n1": "Non ti viene addebitato nulla prima della conferma della prenotazione.",
+  "home.pay.n2": "Se cancelli dopo il pagamento, le condizioni sono scritte nella conferma che ricevi su WhatsApp prima di pagare e seguono la politica dell'hotel.",
+  "num.1": "1",
+  "num.2": "2",
+  "num.3": "3",
+  "search.btn": "Cerca hotel",
+  "search.errCity": "Scegli prima una città",
+  "search.errDates": "La partenza deve essere dopo l'arrivo",
+  "search.maxNights": "Soggiorno massimo 30 notti",
+  "dp.title": "Scegli una data",
+  "dp.prev": "Mese precedente",
+  "dp.next": "Mese successivo",
+  "dp.clear": "Cancella",
+  "dp.today": "Oggi",
+  "results.allCities": "Tutte le città",
+  "results.allHotels": "Tutti gli hotel",
+  "results.sub": "hotel, dal più economico. I prezzi sono stime.",
+  "results.edit": "Modifica ricerca",
+  "results.hide": "Nascondi ricerca",
+  "results.home": "Home",
+  "results.empty": "Nessun hotel corrisponde. Prova un'altra città.",
+  "results.noteB": "Nota:",
+  "results.note": "Prezzo finale e disponibilità si confermano con l'hotel su WhatsApp. Non incassiamo pagamenti su questo sito.",
+  "hotel.crumbHome": "Home",
+  "hotel.photoCap": "Foto generale di",
+  "hotel.photoCapEnd": ", non dell'hotel.",
+  "hotel.about": "Sull'hotel",
+  "hotel.aboutFine": "Questa descrizione si basa sulla posizione, l'indirizzo e le informazioni pubbliche dell'hotel. I dettagli delle camere si confermano con l'hotel.",
+  "hotel.amen": "Servizi",
+  "hotel.amenFine": "Elenco generale indicativo, confermato con l'hotel al momento della prenotazione.",
+  "hotel.loc": "Posizione e indirizzo",
+  "hotel.coords": "Coordinate:",
+  "hotel.openMap": "Apri la posizione sulla mappa",
+  "hotel.showMap": "Mostra la mappa qui",
+  "hotel.mapTitle": "Mappa di",
+  "hotel.mapFine": "Dati di posizione da OpenStreetMap. La mappa si carica solo su richiesta; se non appare, usa il pulsante Google Maps.",
+  "hotel.notFound": "Hotel non trovato.",
+  "hotel.backHome": "Torna alla home",
+  "book.title": "Richiesta di prenotazione",
+  "book.namePh": "es. Ahmed Mohamed",
+  "book.btn": "Prenota su WhatsApp",
+  "book.hint": "Si apre un messaggio WhatsApp con tutti i dettagli della richiesta. Invialo e ti rispondiamo per confermare.",
+  "book.errName": "Scrivi nome e cognome (almeno 3 lettere)",
+  "book.errPhone": "Scrivi un numero valido, es. 01012345678",
+  "msg.hotel": "• Hotel: ",
+  "msg.city": "• Città: ",
+  "msg.in": "• Arrivo: ",
+  "msg.out": "• Partenza: ",
+  "msg.guests": "• Ospiti: ",
+  "msg.name": "• Nome: ",
+  "msg.phone": "• Telefono: ",
+  "wa.booking": "Buongiorno, vorrei prenotare una camera:",
+  "wa.general": "Buongiorno, ho una domanda su una prenotazione dal sito Hotels4u.",
+  "credits.photos": "Foto da Wikimedia Commons:",
+  "amen.wifi": "Wi-Fi gratuito",
+  "amen.breakfast": "Colazione",
+  "amen.ac": "Aria condizionata",
+  "amen.restaurant": "Ristorante",
+  "amen.roomservice": "Servizio in camera",
+  "amen.parking": "Parcheggio",
+  "amen.nile": "Vista sul Nilo",
+  "amen.pool": "Piscina",
+  "amen.beach": "Spiaggia privata",
+  "amen.spa": "Spa",
+  "amen.gym": "Palestra",
+  "amen.garden": "Giardino",
+  "footer.about": "Una guida a hotel egiziani veri in sei città, con una richiesta di prenotazione che ci arriva su WhatsApp in un minuto. Nessun account, nessun pagamento online.",
+  "footer.cities": "Città",
+  "footer.contact": "Contatti",
+  "footer.wa": "Ordina su WhatsApp",
+  "footer.how": "Come prenotare",
+  "footer.home": "Home",
+  "footer.contactUs": "Scrivici",
+  "footer.waLabel": "WhatsApp:",
+  "footer.emailLabel": "Email:",
+  "footer.line": "Hotels4u è una piattaforma egiziana per prenotare hotel in Egitto. I prezzi mostrati sono stime; la tariffa finale si conferma su WhatsApp prima del pagamento.",
+  "footer.credits1": "I prezzi mostrati sono stime e non offerte confermate. La tariffa finale si definisce alla conferma della prenotazione su WhatsApp.",
+  "footer.credits2a": "Dati su hotel e luoghi da",
+  "footer.credits2b": "© collaboratori OpenStreetMap (licenza ODbL).",
+  "fab.aria": "Scrivici su WhatsApp",
+  "city.cairo.name": "Il Cairo",
+  "city.cairo.note": "La capitale sul Nilo, tra centro città, Garden City e Zamalek.",
+  "city.cairo.photo": "Il Cairo di notte dalla torre del Cairo",
+  "city.alex.name": "Alessandria",
+  "city.alex.note": "La città mediterranea, il lungomare lungo e gli edifici antichi.",
+  "city.alex.photo": "La cittadella di Qaitbay sulla costa di Alessandria",
+  "city.sharm.name": "Sharm el-Sheikh",
+  "city.sharm.note": "Barriere coralline e spiagge tranquille nel Sinai del Sud.",
+  "city.sharm.photo": "Naama Bay con le montagne del Sinai sullo sfondo",
+  "city.hurghada.name": "Hurghada",
+  "city.hurghada.note": "Resort del Mar Rosso, immersioni e gite in barca.",
+  "city.hurghada.photo": "Le spiagge di Hurghada dall'alto",
+  "city.luxor.name": "Luxor",
+  "city.luxor.note": "Templi e tombe sulle due rive del Nilo, nel cuore dell'Egitto antico.",
+  "city.luxor.photo": "Il tempio di Luxor",
+  "city.aswan.name": "Assuan",
+  "city.aswan.note": "Il Nilo tranquillo, l'isola Elefantina e le case nubiane.",
+  "city.aswan.photo": "Il Nilo e una feluca ad Assuan"
+ },
+ ru:{
+  "meta.title": "Hotels4u | Забронируйте отель в Египте",
+  "brand.name": "Hotels4u",
+  "brand.home": "Hotels4u — главная страница",
+  "nav.home": "Главная",
+  "nav.dest": "Направления",
+  "nav.how": "Как это работает",
+  "nav.wa": "WhatsApp",
+  "common.from": "от",
+  "common.to": "до",
+  "common.egp": "EGP",
+  "common.perNight": "за ночь",
+  "common.night": "ночь",
+  "common.nights": "ночей",
+  "common.est": "оценка",
+  "common.estFull": "Ориентировочная цена, подтверждается в WhatsApp",
+  "common.hotels": "отелей",
+  "common.details": "Подробнее",
+  "common.city": "Город",
+  "common.guests": "Гости",
+  "common.checkin": "Заезд",
+  "common.checkout": "Выезд",
+  "common.arrival": "Заезд",
+  "common.departure": "Выезд",
+  "common.pickDate": "Выберите дату",
+  "common.pickCheckin": "Выберите дату заезда",
+  "common.pickCheckout": "Выберите дату выезда",
+  "common.pickCity": "Выберите город",
+  "common.fullName": "Имя и фамилия",
+  "common.phone": "Мобильный / WhatsApp",
+  "common.guest1": "1 гость",
+  "common.guest2": "2 гостя",
+  "common.guestN": "гостей",
+  "common.guest3": "3 гостя",
+  "common.guest4": "4 гостя",
+  "common.guest5": "5 гостей",
+  "common.guest6": "6 гостей",
+  "month.1": "января",
+  "month.2": "февраля",
+  "month.3": "марта",
+  "month.4": "апреля",
+  "month.5": "мая",
+  "month.6": "июня",
+  "month.7": "июля",
+  "month.8": "августа",
+  "month.9": "сентября",
+  "month.10": "октября",
+  "month.11": "ноября",
+  "month.12": "декабря",
+  "day.0": "вс",
+  "day.1": "пн",
+  "day.2": "вт",
+  "day.3": "ср",
+  "day.4": "чт",
+  "day.5": "пт",
+  "day.6": "сб",
+  "hero.title": "Узнайте отель до бронирования",
+  "hero.lead": "Выберите город и даты, посмотрите отели с ориентировочными ценами и отправьте заявку в WhatsApp за минуту.",
+  "hero.kickerA": "настоящих отелей в",
+  "hero.kickerB": "городах Египта",
+  "hero.credit1": "Пирамиды Гизы — Ricardo Liberato (CC BY-SA 2.0)",
+  "hero.credit2": "Наама Бэй, Шарм-эль-Шейх — Marc Ryckaert (CC BY 3.0)",
+  "hero.credit3": "Нил на закате — Merlin UK (CC BY-SA 3.0)",
+  "home.cities.title": "Выберите направление",
+  "home.cities.sub": "Шесть городов, в каждом настоящие отели и их адреса на карте.",
+  "home.how.title": "Как это работает",
+  "home.how.sub": "Три шага. Без регистрации и без оплаты онлайн.",
+  "home.how.s1t": "Выберите город и даты",
+  "home.how.s1d": "Укажите, куда едете, даты заезда и выезда и число гостей, затем начните поиск.",
+  "home.how.s2t": "Посмотрите отели",
+  "home.how.s2d": "Откройте отель: адрес, удобства, карта и ориентировочная цена за ночь.",
+  "home.how.s3t": "Отправьте заявку в WhatsApp",
+  "home.how.s3d": "Оставьте имя и номер: сообщение приходит уже готовым со всеми деталями.",
+  "home.how.noticeB": "Перед бронированием:",
+  "home.how.notice": "Указанные цены ориентировочные. Итоговую стоимость мы подтверждаем с отелем в WhatsApp до любой оплаты.",
+  "home.pay.title": "Как проходит бронирование и оплата",
+  "home.pay.s1": "Выберите отель и даты и отправьте заявку на бронирование.",
+  "home.pay.s2": "Мы подтверждаем наличие и итоговую цену в WhatsApp в течение нескольких часов.",
+  "home.pay.s3": "После подтверждения вы переводите сумму через InstaPay или банковским переводом, и мы присылаем подтверждение брони на ваше имя.",
+  "home.pay.n1": "С вас ничего не списывают до подтверждения бронирования.",
+  "home.pay.n2": "При отмене после оплаты условия указаны в подтверждении, которое вы получаете в WhatsApp до оплаты, и соответствуют правилам отеля.",
+  "num.1": "1",
+  "num.2": "2",
+  "num.3": "3",
+  "search.btn": "Найти отели",
+  "search.errCity": "Сначала выберите город",
+  "search.errDates": "Дата выезда должна быть позже даты заезда",
+  "search.maxNights": "Максимум 30 ночей",
+  "dp.title": "Выбор даты",
+  "dp.prev": "Предыдущий месяц",
+  "dp.next": "Следующий месяц",
+  "dp.clear": "Очистить",
+  "dp.today": "Сегодня",
+  "results.allCities": "Все города",
+  "results.allHotels": "Все отели",
+  "results.sub": "отелей, от дешёвых к дорогим. Цены ориентировочные.",
+  "results.edit": "Изменить поиск",
+  "results.hide": "Скрыть поиск",
+  "results.home": "Главная",
+  "results.empty": "Подходящих отелей нет. Попробуйте другой город.",
+  "results.noteB": "Обратите внимание:",
+  "results.note": "Итоговую цену и наличие мы подтверждаем с отелем в WhatsApp. На сайте мы не принимаем оплату.",
+  "hotel.crumbHome": "Главная",
+  "hotel.photoCap": "Общее фото",
+  "hotel.photoCapEnd": ", а не самого отеля.",
+  "hotel.about": "Об отеле",
+  "hotel.aboutFine": "Описание составлено по расположению, адресу и открытым данным об отеле. Детали номеров подтверждаются с отелем.",
+  "hotel.amen": "Удобства",
+  "hotel.amenFine": "Общий ориентировочный список, подтверждается с отелем при бронировании.",
+  "hotel.loc": "Расположение и адрес",
+  "hotel.coords": "Координаты:",
+  "hotel.openMap": "Открыть место на карте",
+  "hotel.showMap": "Показать карту здесь",
+  "hotel.mapTitle": "Карта",
+  "hotel.mapFine": "Данные о расположении из OpenStreetMap. Карта загружается только по запросу; если она не появилась, используйте кнопку Google Maps.",
+  "hotel.notFound": "Отель не найден.",
+  "hotel.backHome": "Вернуться на главную",
+  "book.title": "Заявка на бронирование",
+  "book.namePh": "например, Ахмед Мохамед",
+  "book.btn": "Забронировать в WhatsApp",
+  "book.hint": "Откроется сообщение WhatsApp со всеми деталями заявки. Отправьте его, и мы ответим для подтверждения.",
+  "book.errName": "Укажите имя и фамилию (не менее 3 букв)",
+  "book.errPhone": "Укажите корректный номер, например 01012345678",
+  "msg.hotel": "• Отель: ",
+  "msg.city": "• Город: ",
+  "msg.in": "• Заезд: ",
+  "msg.out": "• Выезд: ",
+  "msg.guests": "• Гостей: ",
+  "msg.name": "• Имя: ",
+  "msg.phone": "• Телефон: ",
+  "wa.booking": "Здравствуйте, хочу забронировать номер:",
+  "wa.general": "Здравствуйте, у меня вопрос о бронировании отеля на сайте Hotels4u.",
+  "credits.photos": "Фотографии с Wikimedia Commons:",
+  "amen.wifi": "Бесплатный Wi-Fi",
+  "amen.breakfast": "Завтрак",
+  "amen.ac": "Кондиционер",
+  "amen.restaurant": "Ресторан",
+  "amen.roomservice": "Обслуживание в номере",
+  "amen.parking": "Парковка",
+  "amen.nile": "Вид на Нил",
+  "amen.pool": "Бассейн",
+  "amen.beach": "Свой пляж",
+  "amen.spa": "Спа",
+  "amen.gym": "Тренажёрный зал",
+  "amen.garden": "Сад",
+  "footer.about": "Путеводитель по настоящим отелям Египта в шести городах: заявка приходит нам в WhatsApp за минуту. Без регистрации и без оплаты онлайн.",
+  "footer.cities": "Города",
+  "footer.contact": "Связаться",
+  "footer.wa": "Заказать в WhatsApp",
+  "footer.how": "Как забронировать",
+  "footer.home": "Главная",
+  "footer.contactUs": "Напишите нам",
+  "footer.waLabel": "WhatsApp:",
+  "footer.emailLabel": "Почта:",
+  "footer.line": "Hotels4u — египетская платформа бронирования отелей в Египте. Указанные цены ориентировочные; итоговую стоимость подтверждаем в WhatsApp до оплаты.",
+  "footer.credits1": "Указанные цены ориентировочные и не являются подтверждённым предложением. Итоговая стоимость определяется при подтверждении брони в WhatsApp.",
+  "footer.credits2a": "Данные об отелях и местах из",
+  "footer.credits2b": "© участники OpenStreetMap (лицензия ODbL).",
+  "fab.aria": "Написать нам в WhatsApp",
+  "city.cairo.name": "Каир",
+  "city.cairo.note": "Столица на Ниле, между центром, Гарден-Сити и Замалеком.",
+  "city.cairo.photo": "Каир ночью с Каирской башни",
+  "city.alex.name": "Александрия",
+  "city.alex.note": "Средиземноморский город с длинной набережной и старыми домами.",
+  "city.alex.photo": "Цитадель Кайт-Бей на побережье Александрии",
+  "city.sharm.name": "Шарм-эль-Шейх",
+  "city.sharm.note": "Коралловые рифы и тихие пляжи на юге Синая.",
+  "city.sharm.photo": "Наама Бэй на фоне синайских гор",
+  "city.hurghada.name": "Хургада",
+  "city.hurghada.note": "Курорты Красного моря, дайвинг и морские прогулки.",
+  "city.hurghada.photo": "Пляжи Хургады с высоты",
+  "city.luxor.name": "Луксор",
+  "city.luxor.note": "Храмы и гробницы на двух берегах Нила, в сердце Древнего Египта.",
+  "city.luxor.photo": "Луксорский храм",
+  "city.aswan.name": "Асуан",
+  "city.aswan.note": "Спокойный Нил, остров Элефантина и нубийские дома.",
+  "city.aswan.photo": "Нил и фелука в Асуане"
+ },
 };
+const HOTEL_I18N={"en": {"fs-nile-plaza": ["Garden City", "1089 Nile Corniche, Garden City, Cairo", "On the Nile Corniche in Garden City, with direct river views and downtown close by. One of Cairo's best-known luxury hotels, with several restaurants and indoor pools."], "semiramis": ["Downtown", "Nile Corniche, Tahrir Square, Cairo", "On the Nile Corniche downtown, a short walk from Tahrir Square. A tall building with Nile views and an inner garden."], "ramses-hilton": ["Bulaq", "1115 Nile Corniche, Bulaq, Cairo", "On the Nile Corniche at Bulaq, close to downtown and the metro station. Two towers with city and river views."], "steigenberger-tahrir": ["Abdin", "2 Champollion Street, Abdin, Cairo", "Downtown on Champollion Street, a few steps from Tahrir Square. A good fit for short stays and business trips."], "sheraton-cairo": ["Dokki, Giza", "Giza Bridge, Dokki, Giza", "In Dokki on the west bank of the Nile, near the Opera House and Cairo Tower. Towers, gardens and pools."], "kempinski-nile": ["Garden City", "12 Ahmed Pasha Street, Garden City, Cairo", "In Garden City on Ahmed Pasha Street, minutes from the Corniche. A smaller hotel with quieter service and Nile views."], "cecil": ["Al Mesallah", "Gamal El Din Yassin Street, Saad Zaghloul Square, Alexandria", "A 1920s building on the Alexandria Corniche at Saad Zaghloul Square, looking out to the sea."], "metropole": ["Al Mesallah", "53 Saad Zaghloul Street, Alexandria", "In an old building on Saad Zaghloul Street, near Raml station and the Corniche. An old lift, high ceilings and salons."], "windsor": ["Al Mesallah", "El Geish Road, Al Mesallah, Alexandria", "An old building on El Geish Road in Al Mesallah, with sea views and the tram close by."], "hilton-green-plaza": ["Abees", "14 May Street, Abees, Alexandria", "Inside Green Plaza Mall in Abees, good for families and shopping, about fifteen minutes from the airport."], "helnan-palestine": ["El Montazah", "El Montazah Gardens, El Mandara, Alexandria", "Inside the Montazah Gardens east of the city, between the gardens and the sea. A quiet spot away from downtown traffic."], "hilton-corniche": ["El Geish Road", "544 El Geish Road, Alexandria", "On El Geish Road along the Alexandria Corniche, with sea views and family rooms."], "fs-sharm": ["Shark's Bay", "Sheikh Zayed Street, Shark's Bay, Sharm El Sheikh", "A resort on the plateau above Shark's Bay, with a private beach and coral reefs close to the shore."], "savoy": ["Shark's Bay", "Sheikh Zayed Street, Shark's Bay, Sharm El Sheikh", "A resort in Shark's Bay near the airport, with a private beach and a reef area."], "movenpick-sharm": ["Naama Bay", "El Salam Road, Naama Bay, Sharm El Sheikh", "In Naama Bay, steps from restaurants and shops, with a private beach and gardens."], "rixos-sharm": ["Nabq Bay", "El Salam Road, Nabq Bay, Sharm El Sheikh", "An all-inclusive resort in Nabq Bay north of Sharm El Sheikh, with several pools and a long beach."], "baron": ["Ras Nasrani", "Baron Street, Ras Nasrani, Sharm El Sheikh", "In Ras Nasrani on a long sandy beach, close to Naama Bay."], "domina": ["Naama Bay", "El Salam Road, Naama Bay, Sharm El Sheikh", "A large holiday village in Naama Bay, with several pools, a beach and coral reefs."], "marriott-hurghada": ["Al Forsan", "El Sheraton Street, Al Forsan, Hurghada", "On Al Forsan beach north of Hurghada, with gardens, a sandy beach and a marina nearby."], "hilton-plaza": ["El Dahar", "El Bahr Street, El Dahar, Hurghada", "In El Dahar near the town centre and the port, with sea views."], "steigenberger-aldau": ["New Town", "Youssef Afifi Street, New Town, Hurghada", "A beach resort south of Hurghada, with pools, a private beach and a health club."], "sunrise-holidays": ["Saqala", "El Sheraton Street, Saqala, Hurghada", "In the Saqala area, with pools and a beach close to restaurants and shops."], "sheraton-miramar": ["El Gouna", "El Gouna, Red Sea", "Inside El Gouna on the sea, among the lagoons and the marina. A quiet spot about half an hour from Hurghada airport."], "desert-rose": ["Sahl Hasheesh", "Sahl Hasheesh Road, south of Hurghada", "A resort in Sahl Hasheesh south of Hurghada, with a long beach, pools and gardens."], "hilton-luxor": ["Karnak", "Pharaoh Hotel Street, Nag' El Taghtani, Luxor", "On the north bank of the Nile near Karnak, with wide gardens and pools."], "iberotel-luxor": ["Central Luxor", "Khaled Ibn El Walid Street, Luxor", "In the town centre near Luxor Temple, with a garden and pools."], "sonesta-stgeorge": ["Central Luxor", "Khaled Ibn El Walid Street, Luxor", "On the Nile in central Luxor, near the temple and the market."], "jolie-ville": ["Awameya Island", "El Gezira Street, Awameya Island, Luxor", "On Awameya Island in the middle of the Nile, with gardens and pools; the hotel brings you over by boat."], "old-cataract": ["Gabal Tagug", "Hotels Street, Gabal Tagug, Aswan", "A historic hotel on the granite rocks facing Elephantine Island, with wide Nile views. Agatha Christie stayed here; it has restaurants and pools."], "movenpick-aswan": ["Elephantine Island", "Elephantine Island, Aswan", "On Elephantine Island in the middle of the Nile, with gardens and pools; the hotel's own boat brings you over."], "tolip-aswan": ["Saleh Gahin", "Nile Corniche, Saleh Gahin, Aswan", "On the Nile Corniche in Saleh Gahin, with pools and Nile views."], "basma": ["Hotels Street", "Hotels Street, Aswan", "On a hill on Hotels Street with Nile views, close to the Nubian Museum."]}, "fr": {"fs-nile-plaza": ["Garden City", "1089 corniche du Nil, Garden City, Le Caire", "Sur la corniche du Nil à Garden City, avec vue directe sur le fleuve et le centre-ville tout proche. L'un des hôtels de luxe les plus connus du Caire, avec plusieurs restaurants et des piscines couvertes."], "semiramis": ["Centre-ville", "Corniche du Nil, place Tahrir, Le Caire", "Sur la corniche du Nil au centre-ville, à quelques pas de la place Tahrir. Une tour avec vue sur le Nil et un jardin intérieur."], "ramses-hilton": ["Boulaq", "1115 corniche du Nil, Boulaq, Le Caire", "Sur la corniche du Nil à Boulaq, près du centre-ville et de la station de métro. Deux tours avec vue sur la ville et le fleuve."], "steigenberger-tahrir": ["Abdin", "2 rue Champollion, Abdin, Le Caire", "Au centre-ville, rue Champollion, à quelques pas de la place Tahrir. Pratique pour les courts séjours et les voyages d'affaires."], "sheraton-cairo": ["Dokki, Gizeh", "Pont de Gizeh, Dokki, Gizeh", "À Dokki, sur la rive ouest du Nil, près de l'Opéra et de la tour du Caire. Des tours, des jardins et des piscines."], "kempinski-nile": ["Garden City", "12 rue Ahmed Pacha, Garden City, Le Caire", "À Garden City, rue Ahmed Pacha, à quelques minutes de la corniche. Un hôtel plus petit, au service plus calme, avec vue sur le Nil."], "cecil": ["Al Mesallah", "rue Gamal El Din Yassin, place Saad Zaghloul, Alexandrie", "Un immeuble des années 1920 sur la corniche d'Alexandrie, place Saad Zaghloul, avec vue sur la mer."], "metropole": ["Al Mesallah", "53 rue Saad Zaghloul, Alexandrie", "Dans un immeuble ancien de la rue Saad Zaghloul, près de la station Raml et de la corniche. Un vieil ascenseur, de hauts plafonds et des salons."], "windsor": ["Al Mesallah", "route El Geish, Al Mesallah, Alexandrie", "Un immeuble ancien sur la route El Geish à Al Mesallah, avec vue sur la mer et le tramway tout proche."], "hilton-green-plaza": ["Abees", "rue du 14 Mai, Abees, Alexandrie", "Dans le centre commercial Green Plaza à Abees, pratique pour les familles et le shopping, à un quart d'heure de l'aéroport."], "helnan-palestine": ["El Montazah", "jardins d'El Montazah, El Mandara, Alexandrie", "Dans les jardins d'El Montazah à l'est de la ville, entre les jardins et la mer. Un endroit calme, loin de l'animation du centre."], "hilton-corniche": ["route El Geish", "544 route El Geish, Alexandrie", "Sur la route El Geish, le long de la corniche d'Alexandrie, avec vue sur la mer et des chambres familiales."], "fs-sharm": ["Shark's Bay", "rue Sheikh Zayed, Shark's Bay, Charm el-Cheikh", "Un resort sur le plateau au-dessus de Shark's Bay, avec plage privée et récifs coralliens près du rivage."], "savoy": ["Shark's Bay", "rue Sheikh Zayed, Shark's Bay, Charm el-Cheikh", "Un resort de Shark's Bay près de l'aéroport, avec plage privée et zone de récifs."], "movenpick-sharm": ["Naama Bay", "route El Salam, Naama Bay, Charm el-Cheikh", "À Naama Bay, à quelques pas des restaurants et des commerces, avec plage privée et jardins."], "rixos-sharm": ["Nabq Bay", "route El Salam, Nabq Bay, Charm el-Cheikh", "Un resort tout compris à Nabq Bay, au nord de Charm el-Cheikh, avec plusieurs piscines et une longue plage."], "baron": ["Ras Nasrani", "rue du Baron, Ras Nasrani, Charm el-Cheikh", "À Ras Nasrani, sur une longue plage de sable, près de Naama Bay."], "domina": ["Naama Bay", "route El Salam, Naama Bay, Charm el-Cheikh", "Un grand village de vacances à Naama Bay, avec plusieurs piscines, une plage et des récifs coralliens."], "marriott-hurghada": ["Al Forsan", "rue El Sheraton, Al Forsan, Hurghada", "Sur la plage d'Al Forsan, au nord d'Hurghada, avec jardins, plage de sable et marina à proximité."], "hilton-plaza": ["El Dahar", "rue El Bahr, El Dahar, Hurghada", "À El Dahar, près du centre-ville et du port, avec vue sur la mer."], "steigenberger-aldau": ["New Town", "rue Youssef Afifi, New Town, Hurghada", "Un resort en bord de mer au sud d'Hurghada, avec piscines, plage privée et club de remise en forme."], "sunrise-holidays": ["Saqala", "rue El Sheraton, Saqala, Hurghada", "Dans le quartier de Saqala, avec piscines et plage à proximité des restaurants et des commerces."], "sheraton-miramar": ["El Gouna", "El Gouna, mer Rouge", "À El Gouna, au bord de la mer, entre les lagons et la marina. Un endroit calme, à environ une demi-heure de l'aéroport d'Hurghada."], "desert-rose": ["Sahl Hasheesh", "route de Sahl Hasheesh, au sud d'Hurghada", "Un resort à Sahl Hasheesh, au sud d'Hurghada, avec une longue plage, des piscines et des jardins."], "hilton-luxor": ["Karnak", "rue de l'hôtel Pharaon, Nag' El Taghtani, Louxor", "Sur la rive nord du Nil près de Karnak, avec de vastes jardins et des piscines."], "iberotel-luxor": ["Centre de Louxor", "rue Khaled Ibn El Walid, Louxor", "Au centre-ville, près du temple de Louxor, avec un jardin et des piscines."], "sonesta-stgeorge": ["Centre de Louxor", "rue Khaled Ibn El Walid, Louxor", "Sur le Nil au centre de Louxor, près du temple et du marché."], "jolie-ville": ["île Awameya", "rue El Gezira, île Awameya, Louxor", "Sur l'île Awameya, au milieu du Nil, avec jardins et piscines ; l'hôtel vous y emmène en bateau."], "old-cataract": ["Gabal Tagug", "rue des Hôtels, Gabal Tagug, Assouan", "Un hôtel historique sur les rochers de granit face à l'île Éléphantine, avec une large vue sur le Nil. Agatha Christie y a séjourné ; il dispose de restaurants et de piscines."], "movenpick-aswan": ["île Éléphantine", "île Éléphantine, Assouan", "Sur l'île Éléphantine, au milieu du Nil, avec jardins et piscines ; le bateau de l'hôtel vous y emmène."], "tolip-aswan": ["Saleh Gahin", "corniche du Nil, Saleh Gahin, Assouan", "Sur la corniche du Nil, dans le quartier de Saleh Gahin, avec piscines et vue sur le fleuve."], "basma": ["rue des Hôtels", "rue des Hôtels, Assouan", "Sur une colline de la rue des Hôtels, avec vue sur le Nil, près du musée nubien."]}, "it": {"fs-nile-plaza": ["Garden City", "1089 Corniche del Nilo, Garden City, Il Cairo", "Sul lungonilo a Garden City, con vista diretta sul fiume e il centro a due passi. Uno degli hotel di lusso più noti del Cairo, con diversi ristoranti e piscine interne."], "semiramis": ["Centro", "Corniche del Nilo, piazza Tahrir, Il Cairo", "Sul lungonilo in centro, a pochi passi da piazza Tahrir. Un edificio alto con vista sul Nilo e un giardino interno."], "ramses-hilton": ["Bulaq", "1115 Corniche del Nilo, Bulaq, Il Cairo", "Sul lungonilo a Bulaq, vicino al centro e alla fermata della metro. Due torri con vista sulla città e sul fiume."], "steigenberger-tahrir": ["Abdin", "2 via Champollion, Abdin, Il Cairo", "In centro, in via Champollion, a pochi passi da piazza Tahrir. Comodo per soggiorni brevi e viaggi di lavoro."], "sheraton-cairo": ["Dokki, Giza", "Ponte di Giza, Dokki, Giza", "A Dokki, sulla riva ovest del Nilo, vicino all'Opera e alla torre del Cairo. Torri, giardini e piscine."], "kempinski-nile": ["Garden City", "12 via Ahmed Pasha, Garden City, Il Cairo", "A Garden City, in via Ahmed Pasha, a pochi minuti dalla Corniche. Un hotel più piccolo, dal servizio tranquillo, con vista sul Nilo."], "cecil": ["Al Mesallah", "via Gamal El Din Yassin, piazza Saad Zaghloul, Alessandria", "Un edificio anni Venti sulla Corniche di Alessandria, in piazza Saad Zaghloul, affacciato sul mare."], "metropole": ["Al Mesallah", "53 via Saad Zaghloul, Alessandria", "In un palazzo antico di via Saad Zaghloul, vicino alla stazione Raml e alla Corniche. Un ascensore d'epoca, soffitti alti e salotti."], "windsor": ["Al Mesallah", "via El Geish, Al Mesallah, Alessandria", "Un palazzo antico su via El Geish ad Al Mesallah, con vista sul mare e il tram vicino."], "hilton-green-plaza": ["Abees", "via del 14 Maggio, Abees, Alessandria", "Dentro il centro commerciale Green Plaza ad Abees, comodo per famiglie e shopping, a un quarto d'ora dall'aeroporto."], "helnan-palestine": ["El Montazah", "giardini di El Montazah, El Mandara, Alessandria", "Dentro i giardini di El Montazah a est della città, tra i giardini e il mare. Un posto tranquillo, lontano dal traffico del centro."], "hilton-corniche": ["via El Geish", "544 via El Geish, Alessandria", "Su via El Geish lungo la Corniche di Alessandria, con vista sul mare e camere familiari."], "fs-sharm": ["Shark's Bay", "via Sheikh Zayed, Shark's Bay, Sharm el-Sheikh", "Un resort sull'altopiano sopra Shark's Bay, con spiaggia privata e barriere coralline vicine alla riva."], "savoy": ["Shark's Bay", "via Sheikh Zayed, Shark's Bay, Sharm el-Sheikh", "Un resort a Shark's Bay vicino all'aeroporto, con spiaggia privata e un'area di barriera corallina."], "movenpick-sharm": ["Naama Bay", "via El Salam, Naama Bay, Sharm el-Sheikh", "A Naama Bay, a pochi passi da ristoranti e negozi, con spiaggia privata e giardini."], "rixos-sharm": ["Nabq Bay", "via El Salam, Nabq Bay, Sharm el-Sheikh", "Un resort all inclusive a Nabq Bay, a nord di Sharm el-Sheikh, con diverse piscine e una lunga spiaggia."], "baron": ["Ras Nasrani", "via Baron, Ras Nasrani, Sharm el-Sheikh", "A Ras Nasrani su una lunga spiaggia di sabbia, vicino a Naama Bay."], "domina": ["Naama Bay", "via El Salam, Naama Bay, Sharm el-Sheikh", "Un grande villaggio vacanze a Naama Bay, con diverse piscine, spiaggia e barriere coralline."], "marriott-hurghada": ["Al Forsan", "via El Sheraton, Al Forsan, Hurghada", "Sulla spiaggia di Al Forsan a nord di Hurghada, con giardini, spiaggia di sabbia e marina vicina."], "hilton-plaza": ["El Dahar", "via El Bahr, El Dahar, Hurghada", "A El Dahar, vicino al centro e al porto, con vista sul mare."], "steigenberger-aldau": ["New Town", "via Youssef Afifi, New Town, Hurghada", "Un resort sul mare a sud di Hurghada, con piscine, spiaggia privata e centro benessere."], "sunrise-holidays": ["Saqala", "via El Sheraton, Saqala, Hurghada", "Nella zona di Saqala, con piscine e spiaggia vicino a ristoranti e negozi."], "sheraton-miramar": ["El Gouna", "El Gouna, Mar Rosso", "Dentro El Gouna sul mare, tra le lagune e la marina. Un posto tranquillo, a circa mezz'ora dall'aeroporto di Hurghada."], "desert-rose": ["Sahl Hasheesh", "via di Sahl Hasheesh, a sud di Hurghada", "Un resort a Sahl Hasheesh, a sud di Hurghada, con una lunga spiaggia, piscine e giardini."], "hilton-luxor": ["Karnak", "via dell'hotel Faraone, Nag' El Taghtani, Luxor", "Sulla riva nord del Nilo vicino a Karnak, con ampi giardini e piscine."], "iberotel-luxor": ["Centro di Luxor", "via Khaled Ibn El Walid, Luxor", "In centro, vicino al tempio di Luxor, con giardino e piscine."], "sonesta-stgeorge": ["Centro di Luxor", "via Khaled Ibn El Walid, Luxor", "Sul Nilo nel centro di Luxor, vicino al tempio e al mercato."], "jolie-ville": ["isola Awameya", "via El Gezira, isola Awameya, Luxor", "Sull'isola Awameya, in mezzo al Nilo, con giardini e piscine; l'hotel vi porta con la sua barca."], "old-cataract": ["Gabal Tagug", "via degli Hotel, Gabal Tagug, Assuan", "Un hotel storico sulle rocce di granito davanti all'isola Elefantina, con ampia vista sul Nilo. Vi soggiornò Agatha Christie; ha ristoranti e piscine."], "movenpick-aswan": ["isola Elefantina", "isola Elefantina, Assuan", "Sull'isola Elefantina, in mezzo al Nilo, con giardini e piscine; la barca dell'hotel vi porta sull'isola."], "tolip-aswan": ["Saleh Gahin", "Corniche del Nilo, Saleh Gahin, Assuan", "Sulla Corniche del Nilo nel quartiere di Saleh Gahin, con piscine e vista sul fiume."], "basma": ["via degli Hotel", "via degli Hotel, Assuan", "Su una collina in via degli Hotel con vista sul Nilo, vicino al museo nubiano."]}, "ru": {"fs-nile-plaza": ["Гарден-Сити", "набережная Нила, 1089, Гарден-Сити, Каир", "На набережной Нила в Гарден-Сити, с прямым видом на реку и близко к центру. Один из самых известных роскошных отелей Каира, с несколькими ресторанами и крытыми бассейнами."], "semiramis": ["Центр", "набережная Нила, площадь Тахрир, Каир", "На набережной Нила в центре, в короткой прогулке от площади Тахрир. Высокое здание с видом на Нил и внутренним садом."], "ramses-hilton": ["Булак", "набережная Нила, 1115, Булак, Каир", "На набережной Нила в Булаке, рядом с центром и станцией метро. Две башни с видом на город и реку."], "steigenberger-tahrir": ["Абдин", "улица Шампольона, 2, Абдин, Каир", "В центре на улице Шампольона, в нескольких шагах от площади Тахрир. Удобно для коротких поездок и командировок."], "sheraton-cairo": ["Докки, Гиза", "Гизаский мост, Докки, Гиза", "В Докки на западном берегу Нила, рядом с Оперой и Каирской башней. Башни, сады и бассейны."], "kempinski-nile": ["Гарден-Сити", "улица Ахмеда Паши, 12, Гарден-Сити, Каир", "В Гарден-Сити на улице Ахмеда Паши, в нескольких минутах от набережной. Отель меньше по размеру, с более спокойным сервисом и видом на Нил."], "cecil": ["Эль-Масалла", "улица Гамаля эль-Дина Ясина, площадь Саада Заглула, Александрия", "Здание 1920-х годов на набережной Александрии у площади Саада Заглула, с видом на море."], "metropole": ["Эль-Масалла", "улица Саада Заглула, 53, Александрия", "В старом доме на улице Саада Заглула, рядом со станцией Рамль и набережной. Старый лифт, высокие потолки и гостиные."], "windsor": ["Эль-Масалла", "дорога Эль-Гейш, Эль-Масалла, Александрия", "Старый дом на дороге Эль-Гейш в Эль-Масалле, с видом на море и трамваем рядом."], "hilton-green-plaza": ["Абис", "улица 14 Мая, Абис, Александрия", "В торговом центре Green Plaza в Абисе, удобно для семей и покупок, примерно в пятнадцати минутах от аэропорта."], "helnan-palestine": ["Эль-Монтаза", "сады Эль-Монтаза, Эль-Мандара, Александрия", "В садах Эль-Монтаза к востоку от города, между садами и морем. Тихие места вдали от центра."], "hilton-corniche": ["дорога Эль-Гейш", "дорога Эль-Гейш, 544, Александрия", "На дороге Эль-Гейш вдоль набережной Александрии, с видом на море и семейными номерами."], "fs-sharm": ["Шаркс-Бэй", "улица Шейха Зайда, Шаркс-Бэй, Шарм-эль-Шейх", "Курорт на плато над Шаркс-Бэй, со своим пляжем и коралловыми рифами у берега."], "savoy": ["Шаркс-Бэй", "улица Шейха Зайда, Шаркс-Бэй, Шарм-эль-Шейх", "Курорт в Шаркс-Бэй недалеко от аэропорта, со своим пляжем и зоной рифов."], "movenpick-sharm": ["Наама Бэй", "дорога Эль-Салам, Наама Бэй, Шарм-эль-Шейх", "В Наама Бэй, в нескольких шагах от ресторанов и магазинов, со своим пляжем и садами."], "rixos-sharm": ["Набк-Бэй", "дорога Эль-Салам, Набк-Бэй, Шарм-эль-Шейх", "Курорт «всё включено» в Набк-Бэй к северу от Шарм-эль-Шейха, с несколькими бассейнами и длинным пляжем."], "baron": ["Рас-Насрани", "улица Барона, Рас-Насрани, Шарм-эль-Шейх", "В Рас-Насрани на длинном песчаном пляже, рядом с Наама Бэй."], "domina": ["Наама Бэй", "дорога Эль-Салам, Наама Бэй, Шарм-эль-Шейх", "Большой курортный городок в Наама Бэй, с несколькими бассейнами, пляжем и коралловыми рифами."], "marriott-hurghada": ["Аль-Форсан", "улица Эль-Шератон, Аль-Форсан, Хургада", "На пляже Аль-Форсан к северу от Хургады, с садами, песчаным пляжем и мариной рядом."], "hilton-plaza": ["Эль-Дахар", "улица Эль-Бахр, Эль-Дахар, Хургада", "В Эль-Дахаре рядом с центром города и портом, с видом на море."], "steigenberger-aldau": ["Новый город", "улица Юссефа Афифи, Новый город, Хургада", "Курорт на берегу к югу от Хургады, с бассейнами, своим пляжем и оздоровительным клубом."], "sunrise-holidays": ["Сакала", "улица Эль-Шератон, Сакала, Хургада", "В районе Сакала, с бассейнами и пляжем рядом с ресторанами и магазинами."], "sheraton-miramar": ["Эль-Гуна", "Эль-Гуна, Красное море", "В Эль-Гуне у моря, среди лагун и марины. Тихие места примерно в получасе от аэропорта Хургады."], "desert-rose": ["Сахль-Хашиш", "дорога Сахль-Хашиш, к югу от Хургады", "Курорт в Сахль-Хашише к югу от Хургады, с длинным пляжем, бассейнами и садами."], "hilton-luxor": ["Карнак", "улица отеля «Фараон», Нагг-эль-Тагтани, Луксор", "На северном берегу Нила рядом с Карнаком, с большими садами и бассейнами."], "iberotel-luxor": ["Центр Луксора", "улица Халеда Ибн эль-Валида, Луксор", "В центре города рядом с Луксорским храмом, с садом и бассейнами."], "sonesta-stgeorge": ["Центр Луксора", "улица Халеда Ибн эль-Валида, Луксор", "На Ниле в центре Луксора, рядом с храмом и рынком."], "jolie-ville": ["остров Авамея", "улица Эль-Гезира, остров Авамея, Луксор", "На острове Авамея посреди Нила, с садами и бассейнами; отель перевозит гостей на своей лодке."], "old-cataract": ["Габаль-Тагуг", "улица Отелей, Габаль-Тагуг, Асуан", "Исторический отель на гранитных скалах напротив острова Элефантина, с широким видом на Нил. Здесь останавливалась Агата Кристи; есть рестораны и бассейны."], "movenpick-aswan": ["остров Элефантина", "остров Элефантина, Асуан", "На острове Элефантина посреди Нила, с садами и бассейнами; на остров перевозит лодка отеля."], "tolip-aswan": ["Саллех-Гахин", "набережная Нила, Саллех-Гахин, Асуан", "На набережной Нила в районе Саллех-Гахин, с бассейнами и видом на реку."], "basma": ["улица Отелей", "улица Отелей, Асуан", "На холме на улице Отелей с видом на Нил, рядом с Нубийским музеем."]}};
+
+function hotelLoc(h,idx){var p=HOTEL_I18N[LOCALE];var r=p&&p[h.id];return (r&&r[idx])||null;}
+function hotelName(h){return LOCALE==='ar'?hotelName(h):h.en;}
+function hotelArea(h){return hotelLoc(h,0)||hotelArea(h);}
+function hotelAddr(h){return hotelLoc(h,1)||hotelAddr(h);}
+function hotelDesc(h){return hotelLoc(h,2)||hotelDesc(h);}
+
 function t(key){
   const pack=I18N[LOCALE]||{};
   if(pack[key]!==undefined) return pack[key];
@@ -593,11 +1450,61 @@ function setLocale(loc){
   document.documentElement.dir=dirOf(loc);
   document.title=t('meta.title');
   applyStaticI18n(document);
+  if(typeof paintLang==='function') paintLang();
   if(typeof render==='function') render();
 }
-applyStaticI18n(document);
+
+const LANG_NAMES={ar:'العربية',en:'English',fr:'Français',it:'Italiano',ru:'Русский'};
+const LANG_CODES={ar:'AR',en:'EN',fr:'FR',it:'IT',ru:'RU'};
+function readLangParam(){
+  try{var p=new URLSearchParams(location.search).get('lang');if(p&&I18N[p])return p;}catch(e){}
+  try{var s=localStorage.getItem('hotels4u-lang');if(s&&I18N[s])return s;}catch(e){}
+  return 'ar';
+}
+function paintLang(){
+  var lb=document.getElementById('lang-label'); if(lb) lb.textContent=LANG_NAMES[LOCALE]||LOCALE;
+  var lc=document.getElementById('lang-code'); if(lc) lc.textContent=LANG_CODES[LOCALE]||LOCALE.toUpperCase();
+  var menu=document.getElementById('lang-menu'); if(!menu) return;
+  menu.innerHTML=LOCALES.map(function(l){
+    return '<button type="button" role="option" data-lang="'+l+'" aria-current="'+(l===LOCALE)+'">'
+      +'<span>'+LANG_NAMES[l]+'</span><span class="code">'+LANG_CODES[l]+'</span></button>';
+  }).join('');
+  menu.querySelectorAll('[data-lang]').forEach(function(b){
+    b.addEventListener('click',function(){ chooseLang(b.getAttribute('data-lang')); });
+  });
+}
+function chooseLang(l){
+  if(!I18N[l]) return;
+  setLocale(l);
+  try{localStorage.setItem('hotels4u-lang',l);}catch(e){}
+  try{
+    var u=new URL(location.href);
+    if(l==='ar'){u.searchParams.delete('lang');}else{u.searchParams.set('lang',l);}
+    history.replaceState(null,'',u.toString());
+  }catch(e){}
+  paintLang();
+  var m=document.getElementById('lang-menu'); if(m) m.classList.remove('open');
+  var b=document.getElementById('lang-btn'); if(b) b.setAttribute('aria-expanded','false');
+}
+
+LOCALE=readLangParam();
 document.documentElement.lang=LOCALE;
 document.documentElement.dir=dirOf(LOCALE);
+applyStaticI18n(document);
+document.title=t('meta.title');
+(function(){
+  var btn=document.getElementById('lang-btn'), menu=document.getElementById('lang-menu');
+  paintLang();
+  if(btn&&menu){
+    btn.addEventListener('click',function(e){
+      e.stopPropagation();
+      var open=menu.classList.toggle('open');
+      btn.setAttribute('aria-expanded',open?'true':'false');
+    });
+    document.addEventListener('click',function(e){ if(!menu.contains(e.target)&&e.target!==btn){menu.classList.remove('open');btn.setAttribute('aria-expanded','false');} });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape'){menu.classList.remove('open');btn.setAttribute('aria-expanded','false');} });
+  }
+})();
 const ICON={
  pin:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>',
  cal:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>',
@@ -716,7 +1623,7 @@ const fmt=s=>{const d=fromIso(s);return d.getDate()+' '+AR_MONTHS[d.getMonth()]+
 const nights=(a,b)=>Math.round((fromIso(b)-fromIso(a))/86400000);
 const todayIso=()=>iso(new Date());
 const waLink=t=>'https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(t);
-const guestsOpts=sel=>[1,2,3,4,5,6].map(n=>'<option value="'+n+'"'+(String(sel)===String(n)?' selected':'')+'>'+(n===1?t('common.guest1'):n===2?t('common.guest2'):n+' ضيوف')+'</option>').join('');
+const guestsOpts=sel=>[1,2,3,4,5,6].map(n=>'<option value="'+n+'"'+(String(sel)===String(n)?' selected':'')+'>'+(t('common.guest'+n)||(n+' '+t('common.guestN')))+'</option>').join('');
 
 /* ---------- أخطاء النماذج ---------- */
 function markErr(id,msg){
@@ -864,10 +1771,10 @@ function goSearch(v){
 function hotelCard(h){
   const c=cityById(h.city);
   return '<article class="hcard">'
-    +'<div class="band"><div class="mono">'+h.ar.charAt(0)+'</div><div class="cityname">'+t('city.'+c.id+'.name')+' · '+h.area+'</div></div>'
-    +'<div class="body"><h3><a href="#/hotel/'+h.id+'">'+h.ar+'</a></h3>'
+    +'<div class="band"><div class="mono">'+hotelName(h).charAt(0)+'</div><div class="cityname">'+t('city.'+c.id+'.name')+' · '+hotelArea(h)+'</div></div>'
+    +'<div class="body"><h3><a href="#/hotel/'+h.id+'">'+hotelName(h)+'</a></h3>'
     +'<div class="en">'+h.en+'</div>'
-    +'<p class="addr">'+ICON.pin+'<span>'+h.addr+'</span></p>'
+    +'<p class="addr">'+ICON.pin+'<span>'+hotelAddr(h)+'</span></p>'
     +'<div class="foot"><div class="price"><span class="tag-est">{{common.est}}</span><b>{{common.from}} '+money(h.from)+' {{common.egp}}</b> <span>{{common.perNight}}</span></div>'
     +'<a class="btn btn-navy" href="#/hotel/'+h.id+'">{{common.details}}</a></div></div></article>';
 }
@@ -879,7 +1786,7 @@ function bookingCard(h,st){
   const n=(st.in&&st.out)?nights(st.in,st.out):0;
   return '<div class="pricebox"><div class="p">{{common.from}} '+money(h.from)+' {{common.egp}} <small>{{common.perNight}}</small></div>'
     +'<div class="est">{{common.estFull}}</div>'
-    +(n>0?'<div class="tot">'+n+' ليالٍ ≈ '+money(h.from*n)+' {{common.egp}} ({{common.est}})</div>':'')
+    +(n>0?'<div class="tot">'+n+' '+t('common.nights')+' ≈ '+money(h.from*n)+' {{common.egp}} ({{common.est}})</div>':'')
     +'</div><h2>{{book.title}}</h2>'
     +'<form id="booking-form" novalidate>'
     +'<div class="field"><label for="b-name">{{common.fullName}}</label><input class="control" id="b-name" type="text" autocomplete="name" placeholder="{{book.namePh}}"><div class="err-msg" id="e-b-name"></div></div>'
@@ -931,7 +1838,7 @@ function wireBooking(root,h){
     if(a&&b&&b<=a){ markErr('e-b-out',t('search.errDates')); outB.classList.add('bad'); ok=false; first=first||outB; }
     if(!ok){ if(first)first.focus(); return; }
     const msg=t('wa.booking')+'\n'
-      +t('msg.hotel')+h.ar+'\n'
+      +t('msg.hotel')+hotelName(h)+'\n'
       +t('msg.city')+t('city.'+h.city+'.name')+'\n'
       +t('msg.in')+fmt(a)+'\n'
       +t('msg.out')+fmt(b)+' ('+nights(a,b)+' '+t('common.nights')+')\n'
@@ -949,7 +1856,7 @@ function viewHome(){
   return '<section class="hero">'
     +'<div class="hero-media" aria-hidden="true"><i class="hs hs1"></i><i class="hs hs2"></i><i class="hs hs3"></i></div>'
     +'<div class="wrap">'
-    +'<span class="eyebrow">'+ICON.pin+' '+HOTELS.length+' فندقًا حقيقيًا في '+CITIES.length+' {{hero.kickerB}}</span>'
+    +'<span class="eyebrow">'+ICON.pin+' '+HOTELS.length+' '+t('hero.kickerA')+' '+CITIES.length+' '+t('hero.kickerB')+'</span>'
     +'<h1>{{hero.title}}</h1>'
     +'<p class="lead">{{hero.lead}}</p>'
     +'<p class="cap"><span>{{hero.credit1}}</span>'
@@ -1001,7 +1908,7 @@ function viewSearch(r){
     +(st.in?'<span class="chip">'+ICON.cal+' {{common.from}} <b>'+fmt(st.in)+'</b></span>':'')
     +(st.out?'<span class="chip">'+ICON.cal+' {{common.to}} <b>'+fmt(st.out)+'</b></span>':'')
     +(n>0?'<span class="chip"><b>'+n+'</b> {{common.nights}}</span>':'')
-    +'<span class="chip">'+(st.guests==='1'?t('common.guest1'):st.guests==='2'?t('common.guest2'):st.guests+' ضيوف')+'</span>';
+    +'<span class="chip">'+(t('common.guest'+st.guests)||(st.guests+' '+t('common.guestN')))+'</span>';
   return '<section class="bar"><div class="wrap bar-in"><div class="chips">'+chips+'</div>'
     +'<div class="bar-btns">'
     +'<button type="button" class="btn btn-line only-mob" id="sf-toggle" aria-expanded="false" aria-controls="sf-wrap">'+ICON.search+'<span>{{results.edit}}</span></button>'
@@ -1025,24 +1932,24 @@ function viewHotel(r){
   const st={in:r.params.get('in')||'',out:r.params.get('out')||'',guests:r.params.get('guests')||'2'};
   return '<div class="wrap"><div class="detail">'
     +'<div class="col d-head">'
-    +'<div class="crumbs"><a href="#/">{{nav.home}}</a>'+ICON.back+'<a href="#/search?city='+c.id+'">'+t('city.'+c.id+'.name')+'</a>'+ICON.back+'<span>'+h.ar+'</span></div>'
+    +'<div class="crumbs"><a href="#/">{{nav.home}}</a>'+ICON.back+'<a href="#/search?city='+c.id+'">'+t('city.'+c.id+'.name')+'</a>'+ICON.back+'<span>'+hotelName(h)+'</span></div>'
     +'<div class="photo"><img src="'+c.img+'" alt="'+t('city.'+c.id+'.photo')+'" width="1100" height="740">'
     +'<div class="cap">{{hotel.photoCap}}'+t('city.'+c.id+'.name')+' ('+t('city.'+c.id+'.photo')+'){{hotel.photoCapEnd}}</div></div>'
-    +'<h1 class="dtitle">'+h.ar+'</h1>'
-    +'<p class="dsub"><span>'+ICON.pin+h.area+'، '+t('city.'+c.id+'.name')+'</span><span dir="ltr">'+h.en+'</span></p>'
+    +'<h1 class="dtitle">'+hotelName(h)+'</h1>'
+    +'<p class="dsub"><span>'+ICON.pin+hotelArea(h)+'، '+t('city.'+c.id+'.name')+'</span><span dir="ltr">'+h.en+'</span></p>'
     +'</div>'
     +'<aside class="col d-side"><div class="booking">'+bookingCard(h,st)+'</div></aside>'
     +'<div class="col d-body">'
-    +'<div class="block"><h2>{{hotel.about}}</h2><p>'+h.desc+'</p>'
+    +'<div class="block"><h2>{{hotel.about}}</h2><p>'+hotelDesc(h)+'</p>'
     +'<p class="fineprint">{{hotel.aboutFine}}</p></div>'
     +'<div class="block"><h2>{{hotel.amen}}</h2><ul class="amen">'+AMEN[h.amen].map(a=>'<li>'+ICON.check+a+'</li>').join('')+'</ul>'
     +'<p class="fineprint">{{hotel.amenFine}}</p></div>'
     +'<div class="block"><h2>{{hotel.loc}}</h2>'
-    +'<p class="addrline">'+ICON.pin+'<span>'+h.addr+'</span></p>'
+    +'<p class="addrline">'+ICON.pin+'<span>'+hotelAddr(h)+'</span></p>'
     +'<p class="coords">{{hotel.coords}} <span dir="ltr">'+h.lat.toFixed(4)+','+h.lon.toFixed(4)+'</span></p>'
     +'<div class="mapbtns">'
     +'<a class="btn btn-navy" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+h.lat+','+h.lon+'">'+ICON.map+' {{hotel.openMap}}</a>'
-    +'<button type="button" class="btn btn-line" id="show-map" data-lat="'+h.lat+'" data-lon="'+h.lon+'" data-title="{{hotel.mapTitle}} '+h.ar+'">{{hotel.showMap}}</button>'
+    +'<button type="button" class="btn btn-line" id="show-map" data-lat="'+h.lat+'" data-lon="'+h.lon+'" data-title="{{hotel.mapTitle}} '+hotelName(h)+'">{{hotel.showMap}}</button>'
     +'</div><div id="map-slot"></div>'
     +'<p class="fineprint">{{hotel.mapFine}}</p></div>'
     +'</div>'
