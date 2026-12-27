@@ -2557,6 +2557,7 @@ function warmHero(){
   }
 }
 var HERO_I=0, HERO_T=null;
+var HERO_EVERY=3000; /* ms بين كل صورة والتانية: 3000 = ثلاث ثوانٍ */
 function heroStop(){ if(HERO_T){ clearTimeout(HERO_T); HERO_T=null; } }
 function heroPaint(pics,caps,n){
   HERO_I=n;
@@ -2568,7 +2569,7 @@ function heroTick(pics,caps){
   if(document.hidden) return;
   var n=(HERO_I+1)%pics.length, im=pics[n].querySelector('img');
   if(im&&im.complete&&im.naturalWidth>0) heroPaint(pics,caps,n);
-  HERO_T=setTimeout(function(){ heroTick(pics,caps); },2000);
+  HERO_T=setTimeout(function(){ heroTick(pics,caps); },HERO_EVERY);
 }
 function heroStart(){
   heroStop();
@@ -2581,7 +2582,7 @@ function heroStart(){
   var start=HERO_I%pics.length, im=pics[start].querySelector('img');
   if(!im||!im.getAttribute('src')) start=0;
   heroPaint(pics,caps,start);
-  HERO_T=setTimeout(function(){ heroTick(pics,caps); },2000);
+  HERO_T=setTimeout(function(){ heroTick(pics,caps); },HERO_EVERY);
   setTimeout(warmHero,500);
 }
 document.addEventListener('visibilitychange',function(){
