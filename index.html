@@ -303,16 +303,9 @@ body{background:var(--paper)}
 
 /* hero with a rotating set of Egypt photos */
 .hero{position:relative;color:#fff;background:var(--navy);padding:58px 0 108px;overflow:hidden;display:flex;align-items:center}
-.hero .hero-media{position:absolute;inset:0;z-index:0}
-.hero-media .hs{position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat;opacity:0;animation:heroFade 27s ease-in-out infinite}
-.hero-media .hs1{background-image:url('/hero-1.webp');animation-delay:0s}
-.hero-media .hs2{animation-delay:9s}
-.hero-media .hs3{animation-delay:18s}
-@media(max-width:620px){.hero-media .hs1{background-image:url('/hero-1-s.webp')}}
-body.photos-ready .hero-media .hs2{background-image:url('/hero-2.webp')}
-body.photos-ready .hero-media .hs3{background-image:url('/hero-3.webp')}
-@media(max-width:620px){body.photos-ready .hero-media .hs2{background-image:url('/hero-2-s.webp')}body.photos-ready .hero-media .hs3{background-image:url('/hero-3-s.webp')}}
-@keyframes heroFade{0%{opacity:0}4%{opacity:1}30%{opacity:1}36%{opacity:0}100%{opacity:0}}
+.hero-media .hs{position:absolute;inset:0;opacity:0;transition:opacity .8s ease-in-out;will-change:opacity}
+.hero-media .hs.on{opacity:1}
+.hero-media .hs img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 .hero-media::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,22,36,.90) 0%,rgba(8,22,36,.72) 38%,rgba(9,23,36,.80) 66%,rgba(8,20,32,.96) 100%),radial-gradient(78% 60% at 86% 8%,rgba(219,143,58,.34),rgba(219,143,58,0) 64%)}
 .hero .wrap{position:relative;z-index:1}
 .hero .eyebrow{background:rgba(217,169,78,.20);border:1px solid rgba(217,169,78,.52);color:#f8e8c6;font-size:12.5px;padding:6px 15px;margin-bottom:20px;backdrop-filter:blur(6px)}
@@ -324,7 +317,7 @@ body.photos-ready .hero-media .hs3{background-image:url('/hero-3.webp')}
 .hero .cap span{display:inline-block;white-space:nowrap;margin-inline-end:16px}
 .hero .cap{display:flex;flex-wrap:wrap;gap:2px 0;max-width:760px}
 @media(max-width:560px){.hero{padding:44px 0 62px}.hero h1{letter-spacing:-.3px}.hero .eyebrow{margin-bottom:14px}.hero .cap{font-size:10.5px}.search-wrap{margin-top:-34px}}
-@media(prefers-reduced-motion:reduce){.hero-media .hs{animation:none}.hero-media .hs1{opacity:1}}
+@media(prefers-reduced-motion:reduce){.hero-media .hs{transition:none}}
 
 /* city cards: bigger imagery, warmer overlay */
 .cities{gap:20px}
@@ -393,7 +386,7 @@ body{background:var(--bg);color:var(--ink)}
   .hero p.lead{font-size:15px;line-height:1.75}
   .search-wrap{margin-top:14px}
 }
-@media(prefers-reduced-motion:reduce){.hero-media .hs{animation:none}.hero-media .hs1{opacity:1}}
+@media(prefers-reduced-motion:reduce){.hero-media .hs{transition:none}}
 
 /* city cards stay photo-first with a warm scrim */
 .city::after{background:linear-gradient(180deg,rgba(44,36,24,.05) 0%,rgba(44,36,24,.45) 48%,rgba(44,36,24,.88) 100%)}
@@ -552,6 +545,9 @@ body.is-search .fab{display:none}
 .site-footer .about-link + .about-link{margin-inline-start:18px}
 
 .paynotes .promiseline{color:var(--ink);font-weight:600}
+.hcap{font-size:12px;line-height:1.7;color:var(--muted);margin:12px 0 0;min-height:2.7em}
+.hcap .c{display:none}
+.hcap .c.on{display:inline}
 </style>
 </head>
 <body>
@@ -716,9 +712,12 @@ const I18N={
   "hero.lead": "اختار المدينة والتواريخ وعدد الضيوف، شوف الفنادق وأسعارها التقديرية، وابعت طلب الحجز على واتساب في دقيقة.",
   "hero.kickerA": "فندقًا في",
   "hero.kickerB": "مدن مصرية",
-  "hero.credit1": "أهرامات الجيزة — Ricardo Liberato (CC BY-SA 2.0)",
-  "hero.credit2": "خليج نعمة، شرم الشيخ — Marc Ryckaert (CC BY 3.0)",
-  "hero.credit3": "النيل عند الغروب — Merlin UK (CC BY-SA 3.0)",
+  "hero.credit1": "الغردقة — Mo Ismail (Pexels)",
+  "hero.credit2": "سفاجا — Matthis Volquardsen (Pexels)",
+  "hero.credit3": "شرم الشيخ — Vika Glitter (Pexels)",
+  "hero.credit4": "شرم الشيخ — Ivars (Pexels)",
+  "hero.credit5": "البحر الأحمر — Irina Yankovaya (Pexels)",
+  "hero.credit6": "غروب على البحر الأحمر — Mo Ismail (Pexels)",
   "home.cities.title": "اختار وجهتك",
   "home.cities.sub": "ست مدن، وفي كل مدينة فنادق بعنوانها على الخريطة.",
   "home.how.title": "كيف يعمل؟",
@@ -953,9 +952,12 @@ const I18N={
   "hero.lead": "Pick a city and your dates, see the hotels with their estimated prices, and send your booking request on WhatsApp in a minute.",
   "hero.kickerA": "hotels across",
   "hero.kickerB": "Egyptian cities",
-  "hero.credit1": "Giza pyramids — Ricardo Liberato (CC BY-SA 2.0)",
-  "hero.credit2": "Naama Bay, Sharm El Sheikh — Marc Ryckaert (CC BY 3.0)",
-  "hero.credit3": "The Nile at sunset — Merlin UK (CC BY-SA 3.0)",
+  "hero.credit1": "Hurghada — Mo Ismail (Pexels)",
+  "hero.credit2": "Safaga — Matthis Volquardsen (Pexels)",
+  "hero.credit3": "Sharm El Sheikh — Vika Glitter (Pexels)",
+  "hero.credit4": "Sharm El Sheikh — Ivars (Pexels)",
+  "hero.credit5": "The Red Sea — Irina Yankovaya (Pexels)",
+  "hero.credit6": "Red Sea sunset — Mo Ismail (Pexels)",
   "home.cities.title": "Choose your destination",
   "home.cities.sub": "Six cities, each with its hotels and their addresses on the map.",
   "home.how.title": "How it works",
@@ -1190,9 +1192,12 @@ const I18N={
   "hero.lead": "Choisissez une ville et vos dates, consultez les hôtels et leurs prix estimés, puis envoyez votre demande de réservation sur WhatsApp en une minute.",
   "hero.kickerA": "hôtels dans",
   "hero.kickerB": "villes égyptiennes",
-  "hero.credit1": "Pyramides de Gizeh — Ricardo Liberato (CC BY-SA 2.0)",
-  "hero.credit2": "Naama Bay, Charm el-Cheikh — Marc Ryckaert (CC BY 3.0)",
-  "hero.credit3": "Le Nil au coucher du soleil — Merlin UK (CC BY-SA 3.0)",
+  "hero.credit1": "Hurghada — Mo Ismail (Pexels)",
+  "hero.credit2": "Safaga — Matthis Volquardsen (Pexels)",
+  "hero.credit3": "Charm el-Cheikh — Vika Glitter (Pexels)",
+  "hero.credit4": "Charm el-Cheikh — Ivars (Pexels)",
+  "hero.credit5": "La mer Rouge — Irina Yankovaya (Pexels)",
+  "hero.credit6": "Coucher de soleil sur la mer Rouge — Mo Ismail (Pexels)",
   "home.cities.title": "Choisissez votre destination",
   "home.cities.sub": "Six villes, chacune avec ses hôtels et leurs adresses sur la carte.",
   "home.how.title": "Comment ça marche",
@@ -1427,9 +1432,12 @@ const I18N={
   "hero.lead": "Scegli la città e le date, guarda gli hotel con i prezzi stimati e invia la richiesta di prenotazione su WhatsApp in un minuto.",
   "hero.kickerA": "hotel in",
   "hero.kickerB": "città egiziane",
-  "hero.credit1": "Piramidi di Giza — Ricardo Liberato (CC BY-SA 2.0)",
-  "hero.credit2": "Naama Bay, Sharm el-Sheikh — Marc Ryckaert (CC BY 3.0)",
-  "hero.credit3": "Il Nilo al tramonto — Merlin UK (CC BY-SA 3.0)",
+  "hero.credit1": "Hurghada — Mo Ismail (Pexels)",
+  "hero.credit2": "Safaga — Matthis Volquardsen (Pexels)",
+  "hero.credit3": "Sharm el-Sheikh — Vika Glitter (Pexels)",
+  "hero.credit4": "Sharm el-Sheikh — Ivars (Pexels)",
+  "hero.credit5": "Il Mar Rosso — Irina Yankovaya (Pexels)",
+  "hero.credit6": "Tramonto sul Mar Rosso — Mo Ismail (Pexels)",
   "home.cities.title": "Scegli la destinazione",
   "home.cities.sub": "Sei città, ognuna con i suoi hotel e gli indirizzi sulla mappa.",
   "home.how.title": "Come funziona",
@@ -1664,9 +1672,12 @@ const I18N={
   "hero.lead": "Выберите город и даты, посмотрите отели с ориентировочными ценами и отправьте заявку в WhatsApp за минуту.",
   "hero.kickerA": "отелей в",
   "hero.kickerB": "городах Египта",
-  "hero.credit1": "Пирамиды Гизы — Ricardo Liberato (CC BY-SA 2.0)",
-  "hero.credit2": "Наама Бэй, Шарм-эль-Шейх — Marc Ryckaert (CC BY 3.0)",
-  "hero.credit3": "Нил на закате — Merlin UK (CC BY-SA 3.0)",
+  "hero.credit1": "Хургада — Mo Ismail (Pexels)",
+  "hero.credit2": "Сафага — Matthis Volquardsen (Pexels)",
+  "hero.credit3": "Шарм-эль-Шейх — Vika Glitter (Pexels)",
+  "hero.credit4": "Шарм-эль-Шейх — Ivars (Pexels)",
+  "hero.credit5": "Красное море — Irina Yankovaya (Pexels)",
+  "hero.credit6": "Закат на Красном море — Mo Ismail (Pexels)",
   "home.cities.title": "Выберите направление",
   "home.cities.sub": "Шесть городов, в каждом отели и их адреса на карте.",
   "home.how.title": "Как это работает",
@@ -2366,16 +2377,19 @@ function wireBooking(root,h){
 function viewHome(){
   const st={city:'',in:'',out:'',guests:'2',rooms:'1'};
   return '<section class="hero">'
-    +'<div class="hero-media" aria-hidden="true"><i class="hs hs1"></i><i class="hs hs2"></i><i class="hs hs3"></i></div>'
+    +'<div class="hero-media" aria-hidden="true">'+heroMedia()+'</div>'
     +'<div class="wrap">'
     +'<span class="eyebrow">'+ICON.pin+' '+HOTELS.length+' '+t('hero.kickerA')+' '+CITIES.length+' '+t('hero.kickerB')+'</span>'
     +'<h1>{{hero.title}}</h1>'
     +'<p class="lead">{{hero.lead}}</p>'
     +'</div></section>'
     +'<div class="search-wrap"><div class="wrap">'+searchForm(st)
-    +'<p class="cap"><span>{{hero.credit1}}</span>'
-    +'<span>{{hero.credit2}}</span>'
-    +'<span>{{hero.credit3}}</span></p>'
+    +'<p class="cap hcap"><span class="c on">{{hero.credit1}}</span>'
+    +'<span class="c">{{hero.credit2}}</span>'
+    +'<span class="c">{{hero.credit3}}</span>'
+    +'<span class="c">{{hero.credit4}}</span>'
+    +'<span class="c">{{hero.credit5}}</span>'
+    +'<span class="c">{{hero.credit6}}</span></p>'
     +'</div></div>'
     +'<section class="sec" id="cities"><div class="wrap">'
     +'<div class="head-row"><div><h2>{{home.cities.title}}</h2><p class="sub">{{home.cities.sub}}</p></div></div>'
@@ -2521,6 +2535,59 @@ function parseHash(){
   const parts=h.split('?');
   return {path:parts[0]||'/',anchor:anchor,params:new URLSearchParams(parts[1]||'')};
 }
+/* ---------- الشريط العلوي: ست صور من البحر الأحمر، صورة كل ثانيتين ---------- */
+const HERO_PHOTOS=['hero-1','hero-2','hero-3','hero-4','hero-5','hero-6'];
+function heroMedia(){
+  var out='';
+  for(var i=0;i<HERO_PHOTOS.length;i++){
+    var n=HERO_PHOTOS[i], soon=(i<2);
+    out+='<picture class="hs'+(i===0?' on':'')+'">'
+      +'<source media="(max-width:620px)" '+(soon?'srcset="/'+n+'-s.webp"':'data-srcset="/'+n+'-s.webp"')+'>'
+      +'<img '+(soon?'src="/'+n+'.webp"':'data-src="/'+n+'.webp"')+' alt="" width="1440" height="532" decoding="async"'+(i===0?' fetchpriority="high"':'')+'>'
+      +'</picture>';
+  }
+  return out;
+}
+function warmHero(){
+  var pics=document.querySelectorAll('.hero-media .hs');
+  for(var i=2;i<pics.length;i++){
+    var s=pics[i].querySelector('source'), im=pics[i].querySelector('img');
+    if(s&&s.getAttribute('data-srcset')){ s.setAttribute('srcset',s.getAttribute('data-srcset')); s.removeAttribute('data-srcset'); }
+    if(im&&im.getAttribute('data-src')){ im.setAttribute('src',im.getAttribute('data-src')); im.removeAttribute('data-src'); }
+  }
+}
+var HERO_I=0, HERO_T=null;
+function heroStop(){ if(HERO_T){ clearTimeout(HERO_T); HERO_T=null; } }
+function heroPaint(pics,caps,n){
+  HERO_I=n;
+  for(var k=0;k<pics.length;k++) pics[k].classList.toggle('on',k===n);
+  for(var c=0;c<caps.length;c++) caps[c].classList.toggle('on',c===n);
+}
+function heroTick(pics,caps){
+  HERO_T=null;
+  if(document.hidden) return;
+  var n=(HERO_I+1)%pics.length, im=pics[n].querySelector('img');
+  if(im&&im.complete&&im.naturalWidth>0) heroPaint(pics,caps,n);
+  HERO_T=setTimeout(function(){ heroTick(pics,caps); },2000);
+}
+function heroStart(){
+  heroStop();
+  var box=document.querySelector('.hero-media');
+  if(!box) return;
+  var pics=[].slice.call(box.querySelectorAll('.hs'));
+  if(pics.length<2) return;
+  var caps=[].slice.call(document.querySelectorAll('.hcap .c'));
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){ heroPaint(pics,caps,0); return; }
+  var start=HERO_I%pics.length, im=pics[start].querySelector('img');
+  if(!im||!im.getAttribute('src')) start=0;
+  heroPaint(pics,caps,start);
+  HERO_T=setTimeout(function(){ heroTick(pics,caps); },2000);
+  setTimeout(warmHero,500);
+}
+document.addEventListener('visibilitychange',function(){
+  if(document.hidden) heroStop(); else heroStart();
+});
+
 function render(){
   const r=parseHash();
   let html;
@@ -2532,6 +2599,7 @@ function render(){
   app.innerHTML=tr(html);
   document.body.classList.toggle('is-hotel', r.path.indexOf('/hotel/')===0);
   document.body.classList.toggle('is-search', r.path==='/search');
+  heroStart();
   if(app.querySelector('#search-form')) wireSearch(app,goSearch);
   if(r.path==='/search'){
     const qi=app.querySelector('#q-in'), qo=app.querySelector('#q-out'), qa=app.querySelector('#q-apply');
@@ -2606,7 +2674,7 @@ function staticLinks(){
 
 /* ---------- بدء ---------- */
 window.addEventListener('load',function(){
-  setTimeout(function(){ document.body.classList.add('photos-ready'); },1200);
+  setTimeout(warmHero,700);
 });
 window.addEventListener('hashchange',render);
 staticLinks();
