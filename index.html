@@ -20,7 +20,7 @@ const WHATSAPP_NUMBER = "201098609035";
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>فنادق فور يو | احجز فندقك في مصر</title>
 <meta name="description" content="فنادق حقيقية في القاهرة والإسكندرية وشرم الشيخ والغردقة والأقصر وأسوان. اختر المدينة والتواريخ وعدد الضيوف، وأرسل طلب الحجز على واتساب في دقيقة.">
-<meta name="theme-color" content="#12B3AE">
+<meta name="theme-color" content="#132C4E">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
@@ -550,13 +550,45 @@ body.is-search .fab{display:none}
 .hcap{font-size:12px;line-height:1.7;color:var(--muted);margin:12px 0 0;min-height:2.7em}
 .hcap .c{display:none}
 .hcap .c.on{display:inline}
+/* ---------- brand: navy + gold, taken from the app icon ---------- */
+.site-header{background:rgba(19,44,78,.97);border-bottom:1px solid rgba(246,198,80,.3)}
+.site-header .brand b{color:#fff}
+.site-header .brand i{color:#F6C650;opacity:.9}
+.brand-mark{width:40px;height:40px;flex:0 0 auto;border-radius:11px;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.nav{color:rgba(255,255,255,.9)}
+.nav a:hover{color:#F6C650}
+.lang-btn{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.26);color:#fff}
+.lang-btn:hover{border-color:#F6C650}
+.lang-btn svg{color:#F6C650}
+.lang-code{color:#F6C650}
+.lang-menu{border-color:rgba(246,198,80,.35)}
+.lang-menu button[aria-current="true"]{background:rgba(246,198,80,.2);color:#6E5206}
+.site-footer{background:#132C4E;color:rgba(255,255,255,.86)}
+.site-footer b{color:#fff}
+.site-footer a,.site-footer ul a,.site-footer .credits a,.site-footer .about-link{color:#F6C650}
+.site-footer a:hover,.site-footer ul a:hover,.site-footer .credits a:hover,.site-footer .about-link:hover{color:#fff}
+.site-footer .contact-list a{color:#fff;border-bottom-color:rgba(255,255,255,.4)}
+.site-footer .contact-line{color:rgba(255,255,255,.72)}
+.site-footer .credits{color:rgba(255,255,255,.62);border-top-color:rgba(255,255,255,.16)}
+.site-footer .contact-block{border-top-color:rgba(255,255,255,.16)}
+.site-footer .about-block{border-top-color:rgba(255,255,255,.16)}
+.site-footer .about-block p,.site-footer .about-reply,.site-footer .about-block .contact-line{color:rgba(255,255,255,.8)!important}
+.site-footer .about-block .contact-list a{color:#F6C650}
+
+/* very narrow phones: keep the logo and the nav on one row */
+@media(max-width:380px){
+  .hd{gap:8px}
+  .brand{gap:8px;min-width:0}
+  .brand-mark{width:34px;height:34px;border-radius:9px}
+  .nav{gap:8px}
+}
 </style>
 </head>
 <body>
 <header class="site-header">
   <div class="wrap hd">
     <a class="brand" href="#/" aria-label="فنادق فور يو — الصفحة الرئيسية" data-i18n-aria="brand.home">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#12B3AE"/><path d="M11.5 29V17.5a8.5 8.5 0 0 1 17 0V29" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/><path d="M20 9.2l1.55 3.3 3.6.5-2.6 2.55.65 3.6L20 17.45l-3.2 1.7.65-3.6-2.6-2.55 3.6-.5z" fill="#ffffff"/></svg>
+      <img class="brand-mark" src="/logo-mark.png" width="40" height="40" alt="">
       <span><b data-i18n="brand.name">فنادق فور يو</b><i>HOTELS4U</i></span>
     </a>
     <nav class="nav">
