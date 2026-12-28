@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.hotels4u.app",
+      "sha256_cert_fingerprints": [
+        "BA:10:46:3E:F2:45:93:59:8D:9C:8F:C3:73:52:05:CF:80:43:52:DA:42:0A:E5:5A:27:D5:3D:DD:32:9A:4D:82"
+      ]
+    }
+  }
+]
