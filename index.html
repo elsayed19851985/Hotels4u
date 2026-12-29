@@ -550,17 +550,43 @@ body.is-search .fab{display:none}
 .hcap{font-size:12px;line-height:1.7;color:var(--muted);margin:12px 0 0;min-height:2.7em}
 .hcap .c{display:none}
 .hcap .c.on{display:inline}
-/* ---------- brand: navy + gold, taken from the app icon ---------- */
-.site-header{background:rgba(19,44,78,.97);border-bottom:1px solid rgba(246,198,80,.3)}
+/* ---------- header: navy + gold, one deliberate piece ---------- */
+.site-header{background:linear-gradient(135deg,#1B3C68 0%,#132C4E 58%,#0F2543 100%);
+  border-bottom:1px solid rgba(246,198,80,.34);box-shadow:0 8px 22px rgba(9,22,38,.14)}
 .site-header .brand b{color:#fff}
-.site-header .brand i{color:#F6C650;opacity:.9}
-.brand-mark{width:40px;height:40px;flex:0 0 auto;border-radius:11px;box-shadow:0 2px 10px rgba(0,0,0,.3)}
-.nav{color:rgba(255,255,255,.9)}
+.site-header .brand i{color:rgba(246,198,80,.92)}
+.brand{gap:11px;min-width:0;align-items:center}
+.brand > span{display:block;min-width:0}
+.brand-mark{width:34px;height:34px;padding:3px;box-sizing:content-box;flex:0 0 auto;
+  background:#132C4E;border:1px solid rgba(246,198,80,.45);border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.nav{color:rgba(255,255,255,.88)}
 .nav a:hover{color:#F6C650}
-.lang-btn{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.26);color:#fff}
-.lang-btn:hover{border-color:#F6C650}
+.lang-btn{background:transparent;border:1.5px solid rgba(246,198,80,.45);color:#fff;border-radius:11px}
+.lang-btn:hover{background:rgba(246,198,80,.16);border-color:#F6C650}
 .lang-btn svg{color:#F6C650}
 .lang-code{color:#F6C650}
+/* the header WhatsApp CTA sits in the palette but stays unmistakably WhatsApp */
+#hd-wa.btn-wa{background:#F6C650;color:#0F2543;border:1px solid rgba(255,255,255,.14);font-weight:800;
+  border-radius:11px;box-shadow:0 6px 16px rgba(246,198,80,.2)}
+#hd-wa.btn-wa:hover{background:#FFD86B}
+#hd-wa.btn-wa::before{content:"";width:15px;height:15px;flex:0 0 auto;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230F2543'%3E%3Cpath d='M17.472%2014.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94%201.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.05-.52-.099-.148-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198%200-.52.074-.792.372-.272.297-1.04%201.016-1.04%202.479%200%201.462%201.065%202.875%201.213%203.074.149.198%202.096%203.2%205.077%204.487.709.306%201.262.489%201.694.625.712.227%201.36.195%201.871.118.571-.085%201.758-.719%202.006-1.413.248-.694.248-1.29.173-1.414-.074-.124-.272-.198-.57-.347m-5.421%207.403h-.004a9.87%209.87%200%2001-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86%209.86%200%2001-1.51-5.26c.001-5.45%204.436-9.884%209.888-9.884%202.64%200%205.122%201.03%206.988%202.898a9.825%209.825%200%20012.893%206.994c-.003%205.45-4.437%209.884-9.885%209.884m8.413-18.297A11.815%2011.815%200%200012.05%200C5.495%200%20.16%205.335.157%2011.892c0%202.096.547%204.142%201.588%205.945L.057%2024l6.305-1.654a11.882%2011.882%200%20005.683%201.448h.005c6.554%200%2011.89-5.335%2011.893-11.893a11.821%2011.821%200%2000-3.48-8.413z'/%3E%3C/svg%3E") center/contain no-repeat}
+@media(max-width:560px){
+  .site-header .hd{gap:10px;height:auto;min-height:62px;padding-block:9px}
+  .site-header .brand{flex:1 1 auto;gap:9px;overflow:hidden}
+  .site-header .brand b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .site-header .brand-mark{width:29px;height:29px;padding:2.5px;border-radius:10px}
+  .site-header .nav{flex:0 0 auto;gap:7px}
+  .site-header .lang-btn{min-height:40px;padding:7px 10px;font-size:13px;gap:6px}
+  .site-header #hd-wa{min-height:40px;padding:8px 13px;font-size:13.5px;border-radius:10px}
+  .site-header #hd-wa.btn-wa::before{width:14px;height:14px}
+}
+@media(max-width:380px){
+  .site-header .brand b{font-size:13.5px}
+  .site-header .brand-mark{width:27px;height:27px;padding:2px}
+  .site-header .lang-btn{padding:6px 8px;gap:5px}
+  .site-header #hd-wa{padding:7px 11px;font-size:13px}
+}
 .lang-menu{border-color:rgba(246,198,80,.35)}
 .lang-menu button[aria-current="true"]{background:rgba(246,198,80,.2);color:#6E5206}
 .site-footer{background:#132C4E;color:rgba(255,255,255,.86)}
@@ -1874,19 +1900,19 @@ const HOTEL_I18N={"en": {"fs-nile-plaza": ["Garden City", "1089 Nile Corniche, G
 
 const WHO_I18N={
  ar:{"who.title":"مين وراء فنادق فور يو",
-     "who.body":"فنادق فور يو منصة مصرية صغيرة، بتعرض فنادق مصرية حقيقية في 6 مدن. إنت بتختار الفندق والتواريخ، وطلبك بيوصلنا على واتساب، والسعر النهائي بيتأكد مع الفندق قبل أي دفع. المسؤول عن الموقع: Elsayed Nabil.",
+     "who.body":"فنادق فور يو منصة مصرية صغيرة، بتعرض فنادق مصرية حقيقية في 6 مدن. إنت بتختار الفندق والتواريخ، وطلبك بيوصلنا على واتساب، والسعر النهائي بيتأكد مع الفندق قبل أي دفع. المسؤول عن الموقع: Mr. Elsayed Nabil.",
      "who.c1":"بدون حساب","who.c2":"بدون كارت","who.c3":"مفيش فلوس قبل تأكيد الفندق للسعر"},
  en:{"who.title":"Who runs Hotels4u",
-     "who.body":"Hotels4u is a small Egyptian platform listing real hotels in six Egyptian cities. You choose the hotel and the dates, your request reaches us on WhatsApp, and the final price is confirmed with the hotel before anything is paid. Run by Elsayed Nabil.",
+     "who.body":"Hotels4u is a small Egyptian platform listing real hotels in six Egyptian cities. You choose the hotel and the dates, your request reaches us on WhatsApp, and the final price is confirmed with the hotel before anything is paid. Run by Mr. Elsayed Nabil.",
      "who.c1":"No account","who.c2":"No card","who.c3":"No money until the hotel confirms the price"},
  fr:{"who.title":"Qui gère Hotels4u",
-     "who.body":"Hotels4u est une petite plateforme égyptienne qui référence de vrais hôtels dans six villes d'Égypte. Vous choisissez l'hôtel et les dates, votre demande nous arrive sur WhatsApp, et le prix final est confirmé avec l'hôtel avant tout paiement. Géré par Elsayed Nabil.",
+     "who.body":"Hotels4u est une petite plateforme égyptienne qui référence de vrais hôtels dans six villes d'Égypte. Vous choisissez l'hôtel et les dates, votre demande nous arrive sur WhatsApp, et le prix final est confirmé avec l'hôtel avant tout paiement. Géré par M. Elsayed Nabil.",
      "who.c1":"Sans compte","who.c2":"Sans carte","who.c3":"Aucun paiement avant confirmation de l'hôtel"},
  it:{"who.title":"Chi gestisce Hotels4u",
-     "who.body":"Hotels4u è una piccola piattaforma egiziana che elenca hotel reali in sei città egiziane. Scegli l'hotel e le date, la richiesta ci arriva su WhatsApp e il prezzo finale viene confermato con l'hotel prima di qualsiasi pagamento. Gestito da Elsayed Nabil.",
+     "who.body":"Hotels4u è una piccola piattaforma egiziana che elenca hotel reali in sei città egiziane. Scegli l'hotel e le date, la richiesta ci arriva su WhatsApp e il prezzo finale viene confermato con l'hotel prima di qualsiasi pagamento. Gestito dal Sig. Elsayed Nabil.",
      "who.c1":"Nessun account","who.c2":"Nessuna carta","who.c3":"Nessun pagamento prima della conferma dell'hotel"},
  ru:{"who.title":"Кто стоит за Hotels4u",
-     "who.body":"Hotels4u — небольшая египетская платформа с реальными отелями в шести городах Египта. Вы выбираете отель и даты, заявка приходит к нам в WhatsApp, а итоговая цена подтверждается у отеля до любой оплаты. Проектом занимается Elsayed Nabil.",
+     "who.body":"Hotels4u — небольшая египетская платформа с реальными отелями в шести городах Египта. Вы выбираете отель и даты, заявка приходит к нам в WhatsApp, а итоговая цена подтверждается у отеля до любой оплаты. Проектом занимается г-н Elsayed Nabil.",
      "who.c1":"Без аккаунта","who.c2":"Без карты","who.c3":"Оплата только после подтверждения отеля"}
 };
 Object.keys(WHO_I18N).forEach(function(l){ if(!I18N[l]) return; Object.keys(WHO_I18N[l]).forEach(function(k){ I18N[l][k]=WHO_I18N[l][k]; }); });
