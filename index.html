@@ -2671,7 +2671,7 @@ function viewSearch(r){
     +'<section class="sec tight"><div class="wrap">'
     +'<div class="sf-wrap" id="sf-wrap">'+searchForm(st)+'</div>'
     +'<div class="head-row" style="margin-top:26px"><div><h2>'+(c?t('results.hotelsPrefix')+t('city.'+c.id+'.name'):t('results.allHotels'))+'</h2>'
-    +'<p class="sub">'+resultsSub(list.length,c?t('city.'+c.id+'.name'):'')+'</p></div></div>'
+    +(list.length?'<p class="sub">'+resultsSub(list.length,c?t('city.'+c.id+'.name'):'')+'</p>':'')+'</div></div>'
     +(list.length?'<div class="hotels">'+list.map(function(h){return hotelCard(h,st);}).join('')+'</div>':'<div class="empty">{{results.empty}}</div>')
     +'<div class="notice" style="margin-top:24px"><b>{{results.noteB}}</b> {{results.note}}</div>'
     +'</div></section>';
