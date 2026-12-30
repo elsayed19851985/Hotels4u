@@ -445,6 +445,10 @@ body{background:var(--bg);color:var(--ink)}
 .booking .pricebox .p small{color:var(--sky-ink)}
 .booking .pricebox .est{color:#7A4E00}
 .booking .pricebox .tot{color:var(--ink);border-top-color:rgba(23,87,107,.28)}
+.booking .pricebox .sup{font-size:13px;font-weight:700;color:#7A4E00;margin-top:6px}
+.booking .pricebox .grand{font-size:15px;font-weight:800;color:var(--ink);margin-top:4px}
+.booking .pricebox .supnote{font-size:11.5px;color:#4a6b7a;margin-top:8px;line-height:1.7}
+.rate-note.sup-flag{background:rgba(23,87,107,.06);border-inline-start:3px solid var(--turq);padding:8px 10px;border-radius:6px}
 
 /* ---------- footer on the light surface ---------- */
 .site-footer{color:var(--ink)}
@@ -2100,6 +2104,12 @@ ar:{"photo.real":"صور الفندق",
  "rate.cancelLate":"أقل من 7 أيام أو يوم الوصول: قيمة الإقامة كاملة، زي عدم الحضور.",
  "rate.times":"الوصول من 15:00، والمغادرة 12:00.",
  "rate.confirm":"السعر النهائي والتوافر بيتأكدوا مع الفندق قبل أي دفع.",
+ "sup.line":"ليالي الأعياد والعطلات والويك إند عليها زيادة، والسعر النهائي يتأكد قبل الدفع.",
+ "sup.weekendLbl":"زيادة الويك إند (الخميس والجمعة)",
+ "sup.grand":"الإجمالي مع الزيادة",
+ "book.lead7":"الحجز في أقل من 7 أيام قبل الوصول يتأكد على الواتساب قبل الدفع.",
+ "msg.sup":"زيادة الويك إند: ",
+ "msg.lead7":"الحجز في أقل من 7 أيام قبل الوصول: يتأكد على الواتساب قبل الدفع.",
  "rate.roomType":"نوع الغرفة",
  "view.city":"إطلالة على المدينة",
  "view.pool":"إطلالة على المسبح",
@@ -2135,6 +2145,12 @@ en:{"photo.real":"Hotel photos",
  "rate.cancelLate":"Under 7 days or on the day: the full stay, the same as a no-show.",
  "rate.times":"Check-in from 15:00, check-out 12:00.",
  "rate.confirm":"The final price and availability are confirmed with the hotel before anything is paid.",
+ "sup.line":"Holiday, peak-season and weekend nights carry a supplement, and the final price is confirmed before you pay.",
+ "sup.weekendLbl":"Weekend supplement (Thursday and Friday)",
+ "sup.grand":"Total with the supplement",
+ "book.lead7":"A booking made less than 7 days before arrival is confirmed on WhatsApp before you pay.",
+ "msg.sup":"Weekend supplement: ",
+ "msg.lead7":"Less than 7 days before arrival: confirmed on WhatsApp before payment.",
  "rate.roomType":"Room type",
  "view.city":"City view",
  "view.pool":"Pool view",
@@ -2170,6 +2186,12 @@ fr:{"photo.real":"Photos de l'hôtel",
  "rate.cancelLate":"Moins de 7 jours ou le jour même : la totalité du séjour, comme en cas de non-présentation.",
  "rate.times":"Arrivée à partir de 15h00, départ à 12h00.",
  "rate.confirm":"Le prix final et la disponibilité sont confirmés avec l'hôtel avant tout paiement.",
+ "sup.line":"Les nuits de week-end, de fêtes et de haute saison ont un supplément, et le prix final est confirmé avant tout paiement.",
+ "sup.weekendLbl":"Supplément week-end (jeudi et vendredi)",
+ "sup.grand":"Total avec supplément",
+ "book.lead7":"Une réservation à moins de 7 jours de l'arrivée est confirmée sur WhatsApp avant tout paiement.",
+ "msg.sup":"Supplément week-end : ",
+ "msg.lead7":"Moins de 7 jours avant l'arrivée : confirmé sur WhatsApp avant paiement.",
  "rate.roomType":"Type de chambre",
  "view.city":"Vue ville",
  "view.pool":"Vue piscine",
@@ -2205,6 +2227,12 @@ it:{"photo.real":"Foto dell'hotel",
  "rate.cancelLate":"Meno di 7 giorni o il giorno stesso: l'intero soggiorno, come per un no-show.",
  "rate.times":"Check-in dalle 15:00, check-out alle 12:00.",
  "rate.confirm":"Il prezzo finale e la disponibilità sono confermati con l'hotel prima di qualsiasi pagamento.",
+ "sup.line":"Le notti di week-end, di festa e di alta stagione hanno un supplemento, e il prezzo finale è confermato prima di qualsiasi pagamento.",
+ "sup.weekendLbl":"Supplemento week-end (giovedì e venerdì)",
+ "sup.grand":"Totale con supplemento",
+ "book.lead7":"Una prenotazione a meno di 7 giorni dall'arrivo è confermata su WhatsApp prima del pagamento.",
+ "msg.sup":"Supplemento week-end: ",
+ "msg.lead7":"Meno di 7 giorni prima dell'arrivo: confermato su WhatsApp prima del pagamento.",
  "rate.roomType":"Tipo di camera",
  "view.city":"Vista città",
  "view.pool":"Vista piscina",
@@ -2240,6 +2268,12 @@ ru:{"photo.real":"Фотографии отеля",
  "rate.cancelLate":"Менее 7 дней или в день заезда: стоимость всего проживания, как при неявке.",
  "rate.times":"Заезд с 15:00, выезд в 12:00.",
  "rate.confirm":"Итоговая цена и наличие подтверждаются у отеля до любой оплаты.",
+ "sup.line":"На выходные, праздники и высокий сезон действует доплата, а итоговая цена подтверждается до оплаты.",
+ "sup.weekendLbl":"Доплата за выходные (чт и пт)",
+ "sup.grand":"Итого с доплатой",
+ "book.lead7":"Бронирование менее чем за 7 дней до заезда подтверждается в WhatsApp до оплаты.",
+ "msg.sup":"Доплата за выходные: ",
+ "msg.lead7":"Менее 7 дней до заезда: подтверждение в WhatsApp до оплаты.",
  "rate.roomType":"Тип номера",
  "view.city":"Вид на город",
  "view.pool":"Вид на бассейн",
@@ -2474,7 +2508,7 @@ const HOTELS=[
  desc:'على كورنيش النيل في أسوان، بمسابح وإطلالة نيلية.'},
 {id:'basma',city:'aswan',ar:'باسما هوتيل',en:'Basma Hotel Aswan',area:'شارع الفنادق',addr:'1 شارع الفنادق، أمام المتحف النوبي، أسوان',lat:24.0779213,lon:32.8875375,from:1900,amen:'pool',
  desc:'على تلة تطل على النيل، وقريب من المتحف النوبي.'},
-{id:'delmar-matrouh',city:'matrouh',ar:'فندق دلمار مطروح',en:'Delmar Hotel Marsa Matrouh',area:'كورنيش مرسى مطروح',addr:'27 شارع الكورنيش، مرسى مطروح',lat:31.3569312,lon:27.2320582,from:2600,amen:['wifi','halfboard','taxes','seaview','pool','restaurant','ac','parking','nearBeach','airport'],
+{id:'delmar-matrouh',city:'matrouh',ar:'فندق دلمار مطروح',en:'Delmar Hotel Marsa Matrouh',area:'كورنيش مرسى مطروح',addr:'27 شارع الكورنيش، مرسى مطروح',lat:31.3569312,lon:27.2320582,from:2600,weekendSup:300,amen:['wifi','halfboard','taxes','seaview','pool','restaurant','ac','parking','nearBeach','airport'],
  desc:'فندق على كورنيش مرسى مطروح، على 3 كم من المطار و5 دقايق مشي من شاطئ العوام. الغرف بإطلالات على المدينة أو المسبح أو البحر، وفيه مطعم ومسبح وواي فاي مجاني وموقف سيارات مجاني، والسعر على أساس نصف إقامة.',
  photos:['/delmar-1.webp','/delmar-2.webp','/delmar-3.webp','/delmar-4.webp'],
  photoThumb:'/delmar-card.webp',
@@ -2747,9 +2781,11 @@ function bookingCard(h,st){
   const n=(st.in&&st.out&&st.out>st.in)?nights(st.in,st.out):0;
   const rooms=roomsOf(st.rooms);
   const base=fromPrice(h);
+  const sup=n>0?supOf(h,st.in,st.out,rooms):{amount:0,n:0,per:0};
   return '<div class="pricebox"><div class="p">{{common.from}} '+money(base)+' {{common.egp}} <small>{{common.perNight}}</small></div>'
     +'<div class="est">'+(h.rates?t('rate.basis'):t('common.estFull'))+'</div>'
-    +'<div class="tot'+(n>0?'':' muted')+'">'+(n>0?stayTotal(base,n,rooms):t('common.pickDatesTotal'))+'</div>'
+    +'<div class="breakdown">'+breakdownHTML(base,n,rooms,sup)+'</div>'
+    +'<div class="supnote">'+t('sup.line')+'</div>'
     +'<div class="egpnote">{{common.pricesEgp}}</div>'
     +'</div><h2>{{book.title}}</h2>'
     +'<form id="booking-form" novalidate>'
@@ -2768,6 +2804,7 @@ function bookingCard(h,st){
     +'</div>'
     +'<button type="submit" class="btn btn-wa btn-block">'+ICON.wa+' {{book.btn}}</button>'
     +'<p class="hint">{{book.hint}}</p>'
+    +'<p class="hint lead7">{{book.lead7}}</p>'
     +'</form>';
 }
 function updateTotal(form,h){
@@ -2778,10 +2815,10 @@ function updateTotal(form,h){
   const rs=form.querySelector('#b-rooms');
   const rooms=roomsOf(rs?rs.value:1);
   const price=priceOf(h,form);
-  let el=box.querySelector('.tot');
-  if(!el){ el=document.createElement('div'); el.className='tot'; const note=box.querySelector('.egpnote'); box.insertBefore(el,note||null); }
-  el.textContent=n>0?stayTotal(price,n,rooms):t('common.pickDatesTotal');
-  el.classList.toggle('muted',!(n>0));
+  const sup=n>0?supOf(h,a,b,rooms):{amount:0,n:0,per:0};
+  let bd=box.querySelector('.breakdown');
+  if(!bd){ bd=document.createElement('div'); bd.className='breakdown'; const note=box.querySelector('.egpnote'); box.insertBefore(bd,note||null); }
+  bd.innerHTML=breakdownHTML(price,n,rooms,sup);
 }
 function wireBooking(root,h){
   const form=root.querySelector('#booking-form'); if(!form)return;
@@ -2832,7 +2869,12 @@ function wireBooking(root,h){
       +t('msg.out')+fmt(b)+' ('+nights(a,b)+' '+t('common.nights')+')\n'
       +t('msg.guests')+form.querySelector('#b-guests').value+'\n'
       +(h.rates?t('msg.room')+rateLabel(h.rates[Number(form.querySelector('#b-room').value)||0])+'\n':'')
-      +t('msg.total')+stayTotalPlain(priceOf(h,form),nights(a,b),roomsOf(form.querySelector('#b-rooms').value))+'\n'
+      +(function(){
+        var nn=nights(a,b), rm=roomsOf(form.querySelector('#b-rooms').value), pr=priceOf(h,form), sp=supOf(h,a,b,rm);
+        return t('msg.total')+money(pr*nn*rm+sp.amount)+' '+t('common.egp')+' \u00b7 '+nn+' '+t('common.nights')+' \u00b7 '+roomLabel(rm)+'\n'
+          +(sp.amount?t('msg.sup')+sp.n+' \u00d7 '+money(sp.per)+' = '+money(sp.amount)+' '+t('common.egp')+'\n':'')
+          +(daysTo(a)<7?t('msg.lead7')+'\n':'');
+      })()
       +t('msg.name')+name.value.trim()+'\n'
       +t('msg.phone')+phoneFull(cc,phone.value.trim())+'\n\n'
       +t('msg.footer');
@@ -2976,6 +3018,26 @@ function priceOf(h,form){
   const r=h.rates[i]||h.rates[0];
   return r.egp;
 }
+function weekendNights(a,b){
+  if(!a||!b||b<=a) return 0;
+  var d=fromIso(a), end=fromIso(b), n=0, guard=0;
+  while(d<end && guard++<400){ var wd=d.getDay(); if(wd===4||wd===5) n++; d.setDate(d.getDate()+1); }
+  return n;
+}
+function supOf(h,a,b,rooms){
+  var wn=weekendNights(a,b), per=(h&&h.weekendSup)||0;
+  return {n:wn, per:per, amount:wn*per*rooms};
+}
+function daysTo(isoStr){ if(!isoStr) return 999; return Math.round((fromIso(isoStr)-fromIso(todayIso()))/86400000); }
+function breakdownHTML(base,n,rooms,sup){
+  if(!(n>0)) return '<div class="tot muted">'+t('common.pickDatesTotal')+'</div>';
+  var html='<div class="tot">'+stayTotal(base,n,rooms)+'</div>';
+  if(sup&&sup.amount){
+    html+='<div class="sup">'+t('sup.weekendLbl')+': '+sup.n+' × '+money(sup.per)+' = '+money(sup.amount)+' '+t('common.egp')+'</div>';
+    html+='<div class="grand">'+t('sup.grand')+': '+money(base*n*rooms+sup.amount)+' '+t('common.egp')+'</div>';
+  }
+  return html;
+}
 function hotelGallery(h){
   const thumbs=h.photos.map(function(src,i){
     return '<button type="button" data-src="'+src+'" aria-pressed="'+(i===0?'true':'false')+'" aria-label="'+hotelName(h)+' '+(i+1)+'"><img src="'+src.replace(/\.webp$/,'-s.webp')+'" alt="" loading="lazy" width="400" height="267"></button>';
@@ -3019,6 +3081,7 @@ function ratesHTML(h){
   const usd=(h.usd||[]).map(function(u){ return t('view.'+u[0])+' · '+t('occ.'+u[1])+': '+money(u[2])+' '+t('common.usd'); }).join(' · ');
   return '<div class="block" id="rates"><h2>'+t('rate.title')+'</h2>'
     +'<span class="badge-basis">'+t('rate.basis')+'</span>'
+    +'<p class="rate-note sup-flag"><b>'+t('sup.line')+'</b></p>'
     +'<div class="rates"><table><thead><tr><th>'+t('rate.thOcc')+'</th><th>'+t('rate.thPrice')+'</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
     +'<p class="rate-note">'+t('rate.valid')+'</p>'
     +(usd?'<p class="rate-note"><b>'+t('rate.usdTitle')+'</b> '+usd+'</p>':'')
