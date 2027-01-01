@@ -662,6 +662,20 @@ body{background:var(--bg);color:var(--ink)}
   .hcard .foot .acts .btn{flex:1 1 0;min-width:0;padding-inline:10px;font-size:13.5px;min-height:44px}
 }
 .fab:focus-visible{outline:3px solid #F6C650;outline-offset:3px}
+/* ---------- 2027: promo reel on the home hero ---------- */
+.hero .hero-media{position:relative}
+.reel{position:absolute;left:14px;bottom:14px;z-index:3;width:104px;aspect-ratio:9/16;padding:0;border:2px solid rgba(255,253,248,.92);border-radius:15px;overflow:hidden;background:#0d2437;box-shadow:0 12px 28px rgba(6,16,26,.45);display:block;cursor:pointer}
+.reel-v{display:block;width:100%;height:100%;object-fit:cover}
+.reel-play{position:absolute;inset:0;display:grid;place-items:center;color:#fff;background:radial-gradient(circle at 50% 50%,rgba(8,20,32,.45),rgba(8,20,32,.05) 62%);pointer-events:none;transition:opacity .25s}
+.reel-play svg{filter:drop-shadow(0 3px 10px rgba(0,0,0,.5))}
+.reel-tag{position:absolute;left:5px;right:5px;bottom:5px;padding:2px 0;text-align:center;font-size:10px;font-weight:800;line-height:1.6;color:#fff;background:rgba(8,20,32,.66);border-radius:999px;pointer-events:none}
+.reel.is-playing .reel-play{opacity:0}
+@media(min-width:561px){.reel{width:132px;left:18px;bottom:18px}}
+@media(max-width:360px){.reel{width:92px;left:10px;bottom:10px}}
+.reel-modal{position:fixed;inset:0;z-index:200;background:rgba(6,14,22,.94);display:grid;place-items:center;padding:16px}
+.reel-modal video{max-width:min(92vw,460px);max-height:84vh;width:auto;height:auto;border-radius:14px;background:#000;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.reel-x{position:absolute;top:12px;right:12px;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;font-size:21px;line-height:1}
+body.reel-open{overflow:hidden}
 </style>
 <!-- Vercel Web Analytics: visitors and page views, no cookies, no personal data -->
 <script>
@@ -914,6 +928,9 @@ const I18N={
  "msg.night": "• سعر الليلة: ",
  "wa.search": "مرحبًا، عايز أحجز فندق:",
  "wa.card": "احجز على واتساب",
+ "hero.videoTag": "شاهد بالصوت",
+ "hero.videoAria": "شاهد فيديو فنادق فور يو",
+ "video.close": "إغلاق الفيديو",
   "wa.booking": "مرحبًا، أرغب في حجز غرفة:",
   "wa.general": "مرحبًا، عندي استفسار عن حجز فندق من موقع فنادق فور يو.",
   "credits.photos": "الصور من ويكيميديا كومنز:",
@@ -1182,6 +1199,9 @@ const I18N={
  "msg.night": "• Nightly price: ",
  "wa.search": "Hello, I would like to book a hotel:",
  "wa.card": "Book on WhatsApp",
+ "hero.videoTag": "Sound on",
+ "hero.videoAria": "Watch the Hotels4u video",
+ "video.close": "Close video",
   "wa.booking": "Hello, I would like to book a room:",
   "wa.general": "Hello, I have a question about booking a hotel from the Hotels4u site.",
   "credits.photos": "Photos from Wikimedia Commons:",
@@ -1450,6 +1470,9 @@ const I18N={
  "msg.night": "• Prix par nuit : ",
  "wa.search": "Bonjour, je voudrais réserver un hôtel :",
  "wa.card": "Réserver sur WhatsApp",
+ "hero.videoTag": "Avec son",
+ "hero.videoAria": "Voir la vidéo Hotels4u",
+ "video.close": "Fermer la vidéo",
   "wa.booking": "Bonjour, je souhaite réserver une chambre :",
   "wa.general": "Bonjour, j'ai une question sur une réservation d'hôtel depuis le site Hotels4u.",
   "credits.photos": "Photos de Wikimedia Commons :",
@@ -1718,6 +1741,9 @@ const I18N={
  "msg.night": "• Prezzo per notte: ",
  "wa.search": "Ciao, vorrei prenotare un hotel:",
  "wa.card": "Prenota su WhatsApp",
+ "hero.videoTag": "Con audio",
+ "hero.videoAria": "Guarda il video di Hotels4u",
+ "video.close": "Chiudi il video",
   "wa.booking": "Buongiorno, vorrei prenotare una camera:",
   "wa.general": "Buongiorno, ho una domanda su una prenotazione dal sito Hotels4u.",
   "credits.photos": "Foto da Wikimedia Commons:",
@@ -1986,6 +2012,9 @@ const I18N={
  "msg.night": "• Цена за ночь: ",
  "wa.search": "Здравствуйте, хочу забронировать отель:",
  "wa.card": "Забронировать в WhatsApp",
+ "hero.videoTag": "Со звуком",
+ "hero.videoAria": "Смотреть видео Hotels4u",
+ "video.close": "Закрыть видео",
   "wa.booking": "Здравствуйте, хочу забронировать номер:",
   "wa.general": "Здравствуйте, у меня вопрос о бронировании отеля на сайте Hotels4u.",
   "credits.photos": "Фотографии с Wikimedia Commons:",
@@ -2412,6 +2441,7 @@ const ICON={
  search:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>',
  check:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>',
  wa:'<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.94.53 3.75 1.46 5.3L2 22l4.98-1.6a9.9 9.9 0 0 0 5.06 1.38c5.43 0 9.84-4.4 9.84-9.84C21.89 6.4 17.47 2 12.04 2zm5.7 13.9c-.24.68-1.4 1.3-1.94 1.36-.5.05-1.13.08-1.82-.12-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.8-4.18-4.95-4.38-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.02-2.41.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.57.81 1.97.88 2.11.07.14.12.31.02.5-.09.2-.14.32-.28.49-.14.17-.29.38-.42.51-.14.14-.28.29-.12.57.16.28.72 1.19 1.55 1.93 1.06.95 1.96 1.24 2.24 1.38.28.14.44.12.6-.07.17-.19.7-.82.89-1.1.19-.28.38-.23.64-.14.26.1 1.65.78 1.94.92.28.14.47.21.54.33.07.12.07.68-.17 1.36z"/></svg>',
+ play:'<svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.2 5.4v13.2a1 1 0 0 0 1.53.85l10.2-6.6a1 1 0 0 0 0-1.7L9.73 4.55a1 1 0 0 0-1.53.85z"/></svg>',
  back:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
  map:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4l6 2 6-2v14l-6 2-6-2-6 2V6l6-2z"/><path d="M9 4v14M15 6v14"/></svg>'
 };
@@ -2938,7 +2968,13 @@ function wireBooking(root,h){
 function viewHome(){
   const st={city:'',in:'',out:'',guests:'2',rooms:'1'};
   return '<section class="hero">'
-    +'<div class="hero-media" aria-hidden="true">'+heroMedia()+'</div>'
+    +'<div class="hero-media">'+heroMedia()
+    +'<button type="button" class="reel" id="reel-open" aria-label="'+t('hero.videoAria')+'">'
+    +'<video id="reel-video" class="reel-v" muted loop playsinline preload="none" poster="/promo-poster.jpg" aria-hidden="true"></video>'
+    +'<span class="reel-play" aria-hidden="true">'+ICON.play+'</span>'
+    +'<span class="reel-tag">'+t('hero.videoTag')+'</span>'
+    +'</button>'
+    +'</div>'
     +'<div class="wrap">'
     +'<span class="eyebrow">'+ICON.pin+' '+HOTELS.length+' '+t('hero.kickerA')+' '+CITIES.length+' '+t('hero.kickerB')+'</span>'
     +'<h1>{{hero.title}}</h1>'
@@ -3195,7 +3231,7 @@ function heroMedia(){
   var out='';
   for(var i=0;i<HERO_PHOTOS.length;i++){
     var n=HERO_PHOTOS[i], soon=(i<2);
-    out+='<picture class="hs'+(i===0?' on':'')+'">'
+    out+='<picture class="hs'+(i===0?' on':'')+'" aria-hidden="true">'
       +'<source media="(max-width:620px)" '+(soon?'srcset="/'+n+'-s.webp"':'data-srcset="/'+n+'-s.webp"')+'>'
       +'<img '+(soon?'src="/'+n+'.webp"':'data-src="/'+n+'.webp"')+' alt="" width="1440" height="532" decoding="async"'+(i===0?' fetchpriority="high"':'')+'>'
       +'</picture>';
@@ -3256,6 +3292,54 @@ function paintFab(r){
   }
   el.href=waLink(msg);
 }
+/* ---------- فيديو الهوم: البوستر الأول، والملف يتحمّل بعد ما الصفحة تخلص ---------- */
+var REEL_SRC='/promo.mp4';
+function wireReel(){
+  var btn=document.getElementById('reel-open'), v=document.getElementById('reel-video');
+  if(!btn||!v) return;
+  btn.classList.remove('is-playing');
+  function load(){ if(!v.getAttribute('src')){ v.setAttribute('src',REEL_SRC); v.load(); } }
+  function playMuted(){ load(); var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
+  v.addEventListener('playing',function(){ btn.classList.add('is-playing'); });
+  v.addEventListener('pause',function(){ btn.classList.remove('is-playing'); });
+  btn.addEventListener('click',function(ev){ ev.preventDefault(); openReel(v); });
+  var conn=navigator.connection||{};
+  if(conn.saveData||(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  function arm(){
+    if(!('IntersectionObserver' in window)){ playMuted(); return; }
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(en){ if(en.isIntersecting){ io.disconnect(); playMuted(); } });
+    },{threshold:0.5});
+    io.observe(btn);
+  }
+  if(document.readyState==='complete') setTimeout(arm,400);
+  else window.addEventListener('load',function(){ setTimeout(arm,400); });
+}
+function openReel(v){
+  if(document.getElementById('reel-modal')) return;
+  var box=document.createElement('div'); box.className='reel-modal'; box.id='reel-modal';
+  var x=document.createElement('button'); x.type='button'; x.className='reel-x';
+  x.setAttribute('aria-label',t('video.close')); x.textContent='\u2715';
+  box.appendChild(x);
+  var home=v.parentNode, next=v.nextSibling;
+  document.body.appendChild(box); box.appendChild(v);
+  document.body.classList.add('reel-open');
+  v.muted=false; v.loop=false; v.controls=true; v.setAttribute('aria-hidden','false');
+  if(!v.getAttribute('src')) v.setAttribute('src',REEL_SRC);
+  var p=v.play(); if(p&&p.catch) p.catch(function(){});
+  function close(){
+    v.pause(); v.controls=false; v.loop=true; v.muted=true; v.setAttribute('aria-hidden','true');
+    if(next&&home) home.insertBefore(v,next); else if(home) home.appendChild(v);
+    if(box.parentNode) box.parentNode.removeChild(box);
+    document.body.classList.remove('reel-open');
+    document.removeEventListener('keydown',onKey);
+    var q=v.play(); if(q&&q.catch) q.catch(function(){});
+  }
+  function onKey(e){ if(e.key==='Escape') close(); }
+  document.addEventListener('keydown',onKey);
+  x.addEventListener('click',close);
+  box.addEventListener('click',function(e){ if(e.target===box) close(); });
+}
 function render(){
   const r=parseHash();
   let html;
@@ -3268,6 +3352,7 @@ function render(){
   document.body.classList.toggle('is-hotel', r.path.indexOf('/hotel/')===0);
   document.body.classList.toggle('is-search', r.path==='/search');
   heroStart();
+  wireReel();
   paintFab(r);
   if(app.querySelector('#search-form')) wireSearch(app,goSearch);
   if(r.path==='/search'){
