@@ -267,13 +267,12 @@ main{display:block}
 @media(max-width:560px){.site-footer .contact-list{flex-direction:column;gap:2px}.site-footer .contact-list a{padding:9px 0;min-height:40px}}
 
 /* ---------- floating whatsapp ---------- */
-.fab{position:fixed;bottom:18px;left:18px;z-index:70;width:54px;height:54px;border-radius:50%;background:#1faa59;color:#fff;display:grid;place-items:center;box-shadow:0 12px 26px rgba(9,60,32,.35)}
+.fab{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom,0px));left:18px;z-index:70;width:56px;height:56px;border-radius:50%;background:#1faa59;color:#fff;display:grid;place-items:center;box-shadow:0 12px 26px rgba(9,60,32,.35)}
 .fab:hover{background:#199a4f}
 @media(min-width:961px){.fab{display:none}}
 
 /* ---------- mobile refinements ---------- */
 .only-mob{display:none}
-body.is-hotel .fab{display:none}
 @media(max-width:760px){
   .only-mob{display:inline-flex}
   .sf-wrap{display:none}
@@ -508,8 +507,6 @@ body{background:var(--bg);color:var(--ink)}
 .only-mob{display:inline-flex}
 
 /* ---------- phone: credits, select arrows, floating button, international phone ---------- */
-body.is-search .fab{display:none}
-.fab{display:none}
 .hero .cap{margin:14px 0 0;max-width:100%}
 .hero .cap span{white-space:normal}
 .booking .row2 select.control{padding-left:34px;padding-right:8px}
@@ -656,6 +653,15 @@ body.is-search .fab{display:none}
 .rate-list{margin:6px 0 0;padding-inline-start:18px;font-size:13.5px;color:#33485c;line-height:1.8}
 .badge-basis{display:inline-block;background:var(--turq);color:#fff;font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px}
 @media(max-width:560px){.gal .thumbs img{height:48px}.vids video{width:calc(50% - 5px)}}
+/* ---------- 2027: WhatsApp everywhere ---------- */
+.hcard .foot .acts{display:flex;gap:8px;flex:0 0 auto}
+.hcard .foot .acts .btn{white-space:nowrap}
+.hcard .foot .acts .btn-wa{gap:7px}
+@media(max-width:560px){
+  .hcard .foot .acts{flex:1 1 100%}
+  .hcard .foot .acts .btn{flex:1 1 0;min-width:0;padding-inline:10px;font-size:13.5px;min-height:44px}
+}
+.fab:focus-visible{outline:3px solid #F6C650;outline-offset:3px}
 </style>
 <!-- Vercel Web Analytics: visitors and page views, no cookies, no personal data -->
 <script>
@@ -904,6 +910,10 @@ const I18N={
   "msg.guests": "• عدد الضيوف: ",
   "msg.name": "• الاسم: ",
   "msg.phone": "• الهاتف: ",
+ "msg.rooms": "• عدد الغرف: ",
+ "msg.night": "• سعر الليلة: ",
+ "wa.search": "مرحبًا، عايز أحجز فندق:",
+ "wa.card": "احجز على واتساب",
   "wa.booking": "مرحبًا، أرغب في حجز غرفة:",
   "wa.general": "مرحبًا، عندي استفسار عن حجز فندق من موقع فنادق فور يو.",
   "credits.photos": "الصور من ويكيميديا كومنز:",
@@ -1168,6 +1178,10 @@ const I18N={
   "msg.guests": "• Guests: ",
   "msg.name": "• Name: ",
   "msg.phone": "• Phone: ",
+ "msg.rooms": "• Rooms: ",
+ "msg.night": "• Nightly price: ",
+ "wa.search": "Hello, I would like to book a hotel:",
+ "wa.card": "Book on WhatsApp",
   "wa.booking": "Hello, I would like to book a room:",
   "wa.general": "Hello, I have a question about booking a hotel from the Hotels4u site.",
   "credits.photos": "Photos from Wikimedia Commons:",
@@ -1432,6 +1446,10 @@ const I18N={
   "msg.guests": "• Voyageurs : ",
   "msg.name": "• Nom : ",
   "msg.phone": "• Téléphone : ",
+ "msg.rooms": "• Chambres : ",
+ "msg.night": "• Prix par nuit : ",
+ "wa.search": "Bonjour, je voudrais réserver un hôtel :",
+ "wa.card": "Réserver sur WhatsApp",
   "wa.booking": "Bonjour, je souhaite réserver une chambre :",
   "wa.general": "Bonjour, j'ai une question sur une réservation d'hôtel depuis le site Hotels4u.",
   "credits.photos": "Photos de Wikimedia Commons :",
@@ -1696,6 +1714,10 @@ const I18N={
   "msg.guests": "• Ospiti: ",
   "msg.name": "• Nome: ",
   "msg.phone": "• Telefono: ",
+ "msg.rooms": "• Camere: ",
+ "msg.night": "• Prezzo per notte: ",
+ "wa.search": "Ciao, vorrei prenotare un hotel:",
+ "wa.card": "Prenota su WhatsApp",
   "wa.booking": "Buongiorno, vorrei prenotare una camera:",
   "wa.general": "Buongiorno, ho una domanda su una prenotazione dal sito Hotels4u.",
   "credits.photos": "Foto da Wikimedia Commons:",
@@ -1960,6 +1982,10 @@ const I18N={
   "msg.guests": "• Гостей: ",
   "msg.name": "• Имя: ",
   "msg.phone": "• Телефон: ",
+ "msg.rooms": "• Номера: ",
+ "msg.night": "• Цена за ночь: ",
+ "wa.search": "Здравствуйте, хочу забронировать отель:",
+ "wa.card": "Забронировать в WhatsApp",
   "wa.booking": "Здравствуйте, хочу забронировать номер:",
   "wa.general": "Здравствуйте, у меня вопрос о бронировании отеля на сайте Hotels4u.",
   "credits.photos": "Фотографии с Wikimedia Commons:",
@@ -2765,7 +2791,8 @@ function hotelCard(h,st){
     +'<div class="foot"><div class="price"><span class="tag-est">'+(h.rates?t('rate.short'):'{{common.est}}')+'</span> <b>{{common.from}} '+money(h.from)+' {{common.egp}}</b> <span>{{common.perNight}}</span>'
     +(n>0?'<span class="stay">'+stayTotal(h.from,n,rooms)+'</span>':'')
     +'</div>'
-    +'<a class="btn btn-navy" href="'+href+'">{{common.details}}</a></div></div></article>';
+    +'<div class="acts"><a class="btn btn-wa" href="'+waBookingLink(h,st,{})+'" target="_blank" rel="noopener" aria-label="'+t('wa.card')+' \u2014 '+hotelName(h)+'">'+ICON.wa+'<span>'+t('wa.card')+'</span></a>'
+    +'<a class="btn btn-navy" href="'+href+'">{{common.details}}</a></div></div></div></article>';
 }
 function bbox(h){
   const dl=0.006,dla=0.004;
@@ -2777,6 +2804,37 @@ function nextSteps(){
     +rows.map(function(r){return '<li><span class="n">'+t(r[0])+'</span><span>'+t(r[1])+'</span></li>';}).join('')
     +'</ol></div>';
 }
+/* رسالة واتساب واحدة لكل مكان: الفندق أو نتائج البحث أو الزرار العائم */
+function bookingText(h,st,opts){
+  opts=opts||{};
+  var a=st&&st.in, b=st&&st.out;
+  var n=(a&&b&&b>a)?nights(a,b):0;
+  var rooms=roomsOf(st&&st.rooms);
+  var rate=(h&&h.rates)?(h.rates[Number(opts.roomIdx)||0]||h.rates[0]):null;
+  var price=rate?rate.egp:(h?fromPrice(h):0);
+  var sup=(h&&n>0)?supOf(h,a,b,rooms):{amount:0,n:0,per:0};
+  var out=(h?t('wa.booking'):t('wa.search'))+'\n';
+  if(h){
+    out+=t('msg.hotel')+hotelName(h)+'\n';
+    out+=t('msg.city')+t('city.'+h.city+'.name')+'\n';
+  } else if(st&&st.city){
+    out+=t('msg.city')+t('city.'+st.city+'.name')+'\n';
+  }
+  if(a) out+=t('msg.in')+fmt(a)+'\n';
+  if(b) out+=t('msg.out')+fmt(b)+(n>0?' ('+n+' '+t('common.nights')+')':'')+'\n';
+  if(st&&st.guests) out+=t('msg.guests')+st.guests+'\n';
+  if(st&&st.rooms) out+=t('msg.rooms')+roomLabel(rooms)+'\n';
+  if(rate) out+=t('msg.room')+rateLabel(rate)+'\n';
+  if(h) out+=t('msg.night')+money(price)+' '+t('common.egp')+'\n';
+  if(h&&n>0) out+=t('msg.total')+money(price*n*rooms+sup.amount)+' '+t('common.egp')+' \u00b7 '+n+' '+t('common.nights')+' \u00b7 '+roomLabel(rooms)+'\n';
+  if(sup.amount) out+=t('msg.sup')+sup.n+' \u00d7 '+money(sup.per)+' = '+money(sup.amount)+' '+t('common.egp')+'\n';
+  if(a&&daysTo(a)<7) out+=t('msg.lead7')+'\n';
+  if(opts.name) out+=t('msg.name')+opts.name+'\n';
+  if(opts.phone) out+=t('msg.phone')+opts.phone+'\n';
+  out+='\n'+t('msg.footer');
+  return out;
+}
+function waBookingLink(h,st,opts){ return waLink(bookingText(h,st,opts)); }
 function bookingCard(h,st){
   const n=(st.in&&st.out&&st.out>st.in)?nights(st.in,st.out):0;
   const rooms=roomsOf(st.rooms);
@@ -2854,30 +2912,17 @@ function wireBooking(root,h){
     e.preventDefault();
     let ok=true,first=null;
     [['e-b-name',name],['e-b-phone',phone],['e-b-in',inB],['e-b-out',outB]].forEach(function(p){ markErr(p[0],''); p[1].classList.remove('bad'); });
-    if(name.value.trim().length<3){ markErr('e-b-name',t('book.errName')); name.classList.add('bad'); ok=false; first=first||name; }
+    if(name.value.trim()&&name.value.trim().length<3){ markErr('e-b-name',t('book.errName')); name.classList.add('bad'); ok=false; first=first||name; }
     const ccSel=form.querySelector('#b-cc'), cc=ccSel?ccSel.value:'EG';
-    if(!phoneOk(cc,phone.value.trim())){ markErr('e-b-phone',cc==='EG'?t('book.errPhone'):t('book.errPhoneInt')); phone.classList.add('bad'); ok=false; first=first||phone; }
+    if(phone.value.trim()&&!phoneOk(cc,phone.value.trim())){ markErr('e-b-phone',cc==='EG'?t('book.errPhone'):t('book.errPhoneInt')); phone.classList.add('bad'); ok=false; first=first||phone; }
     const a=inB.dataset.date,b=outB.dataset.date;
     if(!a){ markErr('e-b-in',t('common.pickCheckin')); inB.classList.add('bad'); ok=false; first=first||inB; }
     if(!b){ markErr('e-b-out',t('common.pickCheckout')); outB.classList.add('bad'); ok=false; first=first||outB; }
     if(a&&b&&b<=a){ markErr('e-b-out',t('search.errDates')); outB.classList.add('bad'); ok=false; first=first||outB; }
     if(!ok){ if(first)first.focus(); return; }
-    const msg=t('wa.booking')+'\n'
-      +t('msg.hotel')+hotelName(h)+'\n'
-      +t('msg.city')+t('city.'+h.city+'.name')+'\n'
-      +t('msg.in')+fmt(a)+'\n'
-      +t('msg.out')+fmt(b)+' ('+nights(a,b)+' '+t('common.nights')+')\n'
-      +t('msg.guests')+form.querySelector('#b-guests').value+'\n'
-      +(h.rates?t('msg.room')+rateLabel(h.rates[Number(form.querySelector('#b-room').value)||0])+'\n':'')
-      +(function(){
-        var nn=nights(a,b), rm=roomsOf(form.querySelector('#b-rooms').value), pr=priceOf(h,form), sp=supOf(h,a,b,rm);
-        return t('msg.total')+money(pr*nn*rm+sp.amount)+' '+t('common.egp')+' \u00b7 '+nn+' '+t('common.nights')+' \u00b7 '+roomLabel(rm)+'\n'
-          +(sp.amount?t('msg.sup')+sp.n+' \u00d7 '+money(sp.per)+' = '+money(sp.amount)+' '+t('common.egp')+'\n':'')
-          +(daysTo(a)<7?t('msg.lead7')+'\n':'');
-      })()
-      +t('msg.name')+name.value.trim()+'\n'
-      +t('msg.phone')+phoneFull(cc,phone.value.trim())+'\n\n'
-      +t('msg.footer');
+    const roomSel=form.querySelector('#b-room');
+    const msg=bookingText(h,{in:a,out:b,guests:form.querySelector('#b-guests').value,rooms:form.querySelector('#b-rooms').value},
+      {roomIdx:roomSel?roomSel.value:0,name:name.value.trim(),phone:phone.value.trim()?phoneFull(cc,phone.value.trim()):''});
     window.open(waLink(msg),'_blank','noopener');
   });
 }
@@ -3191,6 +3236,19 @@ document.addEventListener('visibilitychange',function(){
   if(document.hidden) heroStop(); else heroStart();
 });
 
+function paintFab(r){
+  var el=document.getElementById('fab-wa'); if(!el) return;
+  var msg=t('wa.general');
+  if(r.path.indexOf('/hotel/')===0){
+    var h=hotelById(r.path.split('/')[2]);
+    if(h){
+      msg=bookingText(h,{in:r.params.get('in')||'',out:r.params.get('out')||'',guests:r.params.get('guests')||'2',rooms:r.params.get('rooms')||'1'},{});
+    }
+  } else if(r.path==='/search'){
+    msg=bookingText(null,{city:r.params.get('city')||'',in:r.params.get('in')||'',out:r.params.get('out')||'',guests:r.params.get('guests')||'2',rooms:r.params.get('rooms')||'1'},{});
+  }
+  el.href=waLink(msg);
+}
 function render(){
   const r=parseHash();
   let html;
@@ -3203,6 +3261,7 @@ function render(){
   document.body.classList.toggle('is-hotel', r.path.indexOf('/hotel/')===0);
   document.body.classList.toggle('is-search', r.path==='/search');
   heroStart();
+  paintFab(r);
   if(app.querySelector('#search-form')) wireSearch(app,goSearch);
   if(r.path==='/search'){
     const qi=app.querySelector('#q-in'), qo=app.querySelector('#q-out'), qa=app.querySelector('#q-apply');
@@ -3269,7 +3328,7 @@ const PHOTOS=[
 ];
 function staticLinks(){
   const msg=t('wa.general');
-  ['hd-wa','fab-wa','ft-wa','lh-wa'].forEach(function(id){
+  ['hd-wa','ft-wa','lh-wa'].forEach(function(id){
     const el=document.getElementById(id);
     if(el) el.href=waLink(msg);
   });
