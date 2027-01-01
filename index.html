@@ -2810,7 +2810,12 @@ function bookingText(h,st,opts){
   var a=st&&st.in, b=st&&st.out;
   var n=(a&&b&&b>a)?nights(a,b):0;
   var rooms=roomsOf(st&&st.rooms);
-  var rate=(h&&h.rates)?(h.rates[Number(opts.roomIdx)||0]||h.rates[0]):null;
+  var ri=(opts.roomIdx===undefined||opts.roomIdx===null)?-1:Number(opts.roomIdx);
+  if(ri<0&&h&&h.rates&&st&&st.guests){
+    ri=0;
+    for(var k=0;k<h.rates.length;k++){ if(String(h.rates[k].occ)===String(st.guests)){ ri=k; break; } }
+  }
+  var rate=(h&&h.rates)?(h.rates[ri]||h.rates[0]):null;
   var price=rate?rate.egp:(h?fromPrice(h):0);
   var sup=(h&&n>0)?supOf(h,a,b,rooms):{amount:0,n:0,per:0};
   var out=(h?t('wa.booking'):t('wa.search'))+'\n';
