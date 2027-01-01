@@ -2969,13 +2969,11 @@ function viewHome(){
   const st={city:'',in:'',out:'',guests:'2',rooms:'1'};
   return '<section class="hero">'
     +'<div class="hero-media">'+heroMedia()
-    +(LOCALE==='ar'
-      ?'<button type="button" class="reel" id="reel-open" aria-label="'+t('hero.videoAria')+'">'
-        +'<video id="reel-video" class="reel-v" muted loop playsinline preload="none" poster="/promo-poster.jpg" aria-hidden="true"></video>'
-        +'<span class="reel-play" aria-hidden="true">'+ICON.play+'</span>'
-        +'<span class="reel-tag">'+t('hero.videoTag')+'</span>'
-        +'</button>'
-      :'')
+    +'<button type="button" class="reel" id="reel-open" aria-label="'+t('hero.videoAria')+'">'
+    +'<video id="reel-video" class="reel-v" muted loop playsinline preload="none" poster="'+reelAsset().poster+'" aria-hidden="true"></video>'
+    +'<span class="reel-play" aria-hidden="true">'+ICON.play+'</span>'
+    +'<span class="reel-tag">'+t('hero.videoTag')+'</span>'
+    +'</button>'
     +'</div>'
     +'<div class="wrap">'
     +'<span class="eyebrow">'+ICON.pin+' '+HOTELS.length+' '+t('hero.kickerA')+' '+CITIES.length+' '+t('hero.kickerB')+'</span>'
@@ -3295,12 +3293,20 @@ function paintFab(r){
   el.href=waLink(msg);
 }
 /* ---------- فيديو الهوم: البوستر الأول، والملف يتحمّل بعد ما الصفحة تخلص ---------- */
-var REEL_SRC='/promo.mp4';
+/* فيديو كل لغة على حدة: نفس الكارت ونفس السلوك، وكل لغة بتشوف فيديوها */
+var REEL_ASSETS={
+  ar:{src:'/promo.mp4',poster:'/promo-poster.jpg'},
+  en:{src:'/promo-en.mp4',poster:'/promo-en-poster.jpg'},
+  fr:{src:'/promo-fr.mp4',poster:'/promo-fr-poster.jpg'},
+  it:{src:'/promo-it.mp4',poster:'/promo-it-poster.jpg'},
+  ru:{src:'/promo-ru.mp4',poster:'/promo-ru-poster.jpg'}
+};
+function reelAsset(){ return REEL_ASSETS[LOCALE]||REEL_ASSETS.ar; }
 function wireReel(){
   var btn=document.getElementById('reel-open'), v=document.getElementById('reel-video');
   if(!btn||!v) return;
   btn.classList.remove('is-playing');
-  function load(){ if(!v.getAttribute('src')){ v.setAttribute('src',REEL_SRC); v.load(); } }
+  function load(){ if(!v.getAttribute('src')){ v.setAttribute('src',reelAsset().src); v.load(); } }
   function playMuted(){ load(); var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
   v.addEventListener('playing',function(){ btn.classList.add('is-playing'); });
   v.addEventListener('pause',function(){ btn.classList.remove('is-playing'); });
@@ -3327,7 +3333,7 @@ function openReel(v){
   document.body.appendChild(box); box.appendChild(v);
   document.body.classList.add('reel-open');
   v.muted=false; v.loop=false; v.controls=true; v.setAttribute('aria-hidden','false');
-  if(!v.getAttribute('src')) v.setAttribute('src',REEL_SRC);
+  if(!v.getAttribute('src')) v.setAttribute('src',reelAsset().src);
   var p=v.play(); if(p&&p.catch) p.catch(function(){});
   function close(){
     v.pause(); v.controls=false; v.loop=true; v.muted=true; v.setAttribute('aria-hidden','true');
