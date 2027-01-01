@@ -2841,6 +2841,8 @@ function bookingText(h,st,opts){
 }
 function waBookingLink(h,st,opts){ return waLink(bookingText(h,st,opts)); }
 function bookingCard(h,st){
+  let ratePick=-1;
+  if(h.rates&&st.guests){ for(let q=0;q<h.rates.length;q++){ if(String(h.rates[q].occ)===String(st.guests)){ ratePick=q; break; } } }
   const n=(st.in&&st.out&&st.out>st.in)?nights(st.in,st.out):0;
   const rooms=roomsOf(st.rooms);
   const base=fromPrice(h);
@@ -2858,7 +2860,7 @@ function bookingCard(h,st){
     +'<input class="control" id="b-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="'+(ccDefault()==='EG'?'01012345678':t('book.phoneIntPh'))+'"></div>'
     +'<div class="err-msg" id="e-b-phone"></div></div>'
     +(h.rates?'<div class="field"><label for="b-room">'+t('rate.roomType')+'</label><select class="control" id="b-room">'
-      +h.rates.map(function(r,i){return '<option value="'+i+'">'+rateLabel(r)+' · '+money(r.egp)+' '+t('common.egp')+'</option>';}).join('')
+      +h.rates.map(function(r,i){return '<option value="'+i+'"'+(i===ratePick?' selected':'')+'>'+rateLabel(r)+' · '+money(r.egp)+' '+t('common.egp')+'</option>';}).join('')
       +'</select></div>':'')
     +'<div class="row2">'+dateField('b-in',t('common.arrival'),st.in)+dateField('b-out',t('common.departure'),st.out)+'</div>'
     +'<div class="row2">'
