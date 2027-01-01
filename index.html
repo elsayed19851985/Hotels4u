@@ -2969,11 +2969,13 @@ function viewHome(){
   const st={city:'',in:'',out:'',guests:'2',rooms:'1'};
   return '<section class="hero">'
     +'<div class="hero-media">'+heroMedia()
-    +'<button type="button" class="reel" id="reel-open" aria-label="'+t('hero.videoAria')+'">'
-    +'<video id="reel-video" class="reel-v" muted loop playsinline preload="none" poster="/promo-poster.jpg" aria-hidden="true"></video>'
-    +'<span class="reel-play" aria-hidden="true">'+ICON.play+'</span>'
-    +'<span class="reel-tag">'+t('hero.videoTag')+'</span>'
-    +'</button>'
+    +(LOCALE==='ar'
+      ?'<button type="button" class="reel" id="reel-open" aria-label="'+t('hero.videoAria')+'">'
+        +'<video id="reel-video" class="reel-v" muted loop playsinline preload="none" poster="/promo-poster.jpg" aria-hidden="true"></video>'
+        +'<span class="reel-play" aria-hidden="true">'+ICON.play+'</span>'
+        +'<span class="reel-tag">'+t('hero.videoTag')+'</span>'
+        +'</button>'
+      :'')
     +'</div>'
     +'<div class="wrap">'
     +'<span class="eyebrow">'+ICON.pin+' '+HOTELS.length+' '+t('hero.kickerA')+' '+CITIES.length+' '+t('hero.kickerB')+'</span>'
