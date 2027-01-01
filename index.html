@@ -2845,7 +2845,7 @@ function bookingCard(h,st){
   if(h.rates&&st.guests){ for(let q=0;q<h.rates.length;q++){ if(String(h.rates[q].occ)===String(st.guests)){ ratePick=q; break; } } }
   const n=(st.in&&st.out&&st.out>st.in)?nights(st.in,st.out):0;
   const rooms=roomsOf(st.rooms);
-  const base=fromPrice(h);
+  const base=(ratePick>=0&&h.rates)?h.rates[ratePick].egp:fromPrice(h);
   const sup=n>0?supOf(h,st.in,st.out,rooms):{amount:0,n:0,per:0};
   return '<div class="pricebox"><div class="p">{{common.from}} '+money(base)+' {{common.egp}} <small>{{common.perNight}}</small></div>'
     +'<div class="est">'+(h.rates?t('rate.basis'):t('common.estFull'))+'</div>'
